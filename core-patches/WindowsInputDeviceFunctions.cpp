@@ -98,14 +98,14 @@ static LRESULT CALLBACK clientBlockMouseHookLL( int nCode, WPARAM wParam, LPARAM
 		const auto* p = reinterpret_cast<const MSLLHOOKSTRUCT*>( lParam );
 		if( p )
 		{
-			// Allow injected remote control events (e.g. UltraVNC / SendInput / mouse_event)
-			// LLMHF_INJECTED = 0x01, LLMHF_LOWER_IL_INJECTED = 0x02, DWEXTRA_VNC_REMOTE = 0x564e4300
-			if( ( p->flags & 0x01 ) != 0 || ( p->flags & 0x02 ) != 0 || p->dwExtraInfo == 0x564e4300 )
+			// Golden Rule: Allow injected remote control events from teacher (UltraVNC / SendInput / mouse_event)
+			const bool isRemoteInjected = ( ( p->flags & 0x01 ) != 0 ) || ( p->dwExtraInfo == 0x564e4300 );
+			if( isRemoteInjected )
 			{
 				return CallNextHookEx( s_clientBlockMouseHook, nCode, wParam, lParam );
 			}
 
-			// Drop all physical hardware mouse / touchpad / touchscreen movements and clicks from student
+			// Drop all physical hardware mouse movements, clicks, wheels, touchpad gestures from student
 			return 1;
 		}
 	}
@@ -119,14 +119,15 @@ static LRESULT CALLBACK clientBlockKeyboardHookLL( int nCode, WPARAM wParam, LPA
 		const auto* p = reinterpret_cast<const KBDLLHOOKSTRUCT*>( lParam );
 		if( p )
 		{
-			// Allow injected remote control events (e.g. UltraVNC / SendInput / keybd_event)
-			// LLKHF_INJECTED = 0x10, LLKHF_LOWER_IL_INJECTED = 0x02, DWEXTRA_VNC_REMOTE = 0x564e4300
-			if( ( p->flags & 0x10 ) != 0 || ( p->flags & 0x02 ) != 0 || p->dwExtraInfo == 0x564e4300 )
+			// Golden Rule: Injected remote control events from teacher (UltraVNC / SendInput) MUST be permitted!
+			const bool isRemoteInjected = ( ( p->flags & 0x10 ) != 0 ) || ( p->dwExtraInfo == 0x564e4300 );
+			if( isRemoteInjected )
 			{
 				return CallNextHookEx( s_clientBlockKeyboardHook, nCode, wParam, lParam );
 			}
 
-			// Drop all physical keystrokes from student (including WinKey, Alt+Tab, Alt+F4, Ctrl+Esc, etc.)
+			// Drop all physical hardware keystrokes from student without exception
+			// Drops: standard keys, Windows keys (LWIN/RWIN), Alt+Tab, Alt+Esc, Alt+Space, Alt+F4, Ctrl+Esc, etc.
 			return 1;
 		}
 	}
@@ -202,7 +203,10 @@ void WindowsInputDeviceFunctions::enableInputDevices()
 	// 1. Release mouse cursor lock
 	ClipCursor( NULL );
 
-	// 2. Unblock physical inputs
+	// 2. Release universal low-level hooks
+	blockClientInput( false );
+
+	// 3. Unblock physical inputs
 	BlockInput( FALSE );
 
 	// 3. Re-enable drivers & services
@@ -225,7 +229,10 @@ void WindowsInputDeviceFunctions::disableInputDevices()
 		RECT lockRect = { 0, 0, 1, 1 };
 		ClipCursor( &lockRect );
 
-		// 2. Block physical keyboard and mouse input events
+		// 2. Install universal low-level hooks to drop all physical student input
+		blockClientInput( true );
+
+		// 3. Block physical keyboard and mouse input events
 		BlockInput( TRUE );
 
 		// 3. Driver & hardware device disablement

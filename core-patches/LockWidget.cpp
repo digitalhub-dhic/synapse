@@ -151,6 +151,7 @@ LockWidget::LockWidget( Mode mode, const QPixmap& background, QWidget* parent, c
 
 	VeyonCore::platform().coreFunctions().setSystemUiState( false );
 	VeyonCore::platform().inputDeviceFunctions().disableInputDevices();
+	VeyonCore::platform().inputDeviceFunctions().blockClientInput( true );
 
 	setWindowTitle( {} );
 
@@ -209,6 +210,7 @@ LockWidget::~LockWidget()
 	BlockInput( FALSE );
 #endif
 
+	VeyonCore::platform().inputDeviceFunctions().blockClientInput( false );
 	VeyonCore::platform().inputDeviceFunctions().enableInputDevices();
 	VeyonCore::platform().coreFunctions().setSystemUiState( true );
 
@@ -226,14 +228,14 @@ void LockWidget::closeEvent( QCloseEvent *event )
 
 void LockWidget::keyPressEvent( QKeyEvent *event )
 {
-	event->ignore();
+	event->accept();
 }
 
 
 
 void LockWidget::keyReleaseEvent( QKeyEvent *event )
 {
-	event->ignore();
+	event->accept();
 }
 
 

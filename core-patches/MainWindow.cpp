@@ -2008,8 +2008,11 @@ void MainWindow::addFeaturesToToolBar()
 		btnMeasureFont.setPixelSize( 11 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
 		btn->setIconSize( QSize( 16, 16 ) );
-		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 32;
-		btn->setFixedSize( btnWidth, 40 );
+		const int textAdv = QFontMetrics( btnMeasureFont ).horizontalAdvance( text );
+		const int btnWidth = textAdv + 46;
+		btn->setMinimumWidth( btnWidth );
+		btn->setFixedHeight( 40 );
+		btn->setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Fixed );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
