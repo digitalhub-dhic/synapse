@@ -123,14 +123,10 @@ def evaluate_image(image_path, base_url, model, timeout, categories):
     content = result["choices"][0]["message"]["content"]
     parsed = parse_response_object(content)
     category = str(parsed.get("category", "unclear")).strip().lower()
+    if category not in categories:
+        category = "unclear"
     misuse = parsed.get("misuse") is True and category in DISTRACTIONS
-    if misuse and category in DISTRACTIONS:
-        predicted = category
-    elif category == "productive" and not misuse:
-        predicted = "productive"
-    else:
-        predicted = "unclear"
-    return predicted, (time.monotonic() - started) * 1000.0
+    return category, misuse, (time.monotonic() - started) * 1000.0
 
 
 def load_samples(samples_dir):
@@ -176,12 +172,15 @@ def main():
         return 2
 
     matrix = defaultdict(Counter)
+    misuse_matrix = Counter()
     latencies = []
     errors = Counter()
     for image_path, expected in samples:
         try:
-            predicted, latency = evaluate_image(image_path, base_url, args.model, timeout, CATEGORIES)
+            predicted, predicted_misuse, latency = evaluate_image(image_path, base_url, args.model, timeout, CATEGORIES)
             matrix[expected][predicted] += 1
+            expected_misuse = expected in DISTRACTIONS
+            misuse_matrix[(expected_misuse, predicted_misuse)] += 1
             latencies.append(latency)
         except Exception as exc:
             if isinstance(exc, urllib.error.URLError):
@@ -202,7 +201,13 @@ def main():
     correct = sum(matrix[label][label] for label in CATEGORIES)
     print(f"Samples: {total}; completed: {completed}; errors: {total - completed}")
     if completed:
-        print(f"Accuracy: {correct / completed:.1%}")
+        print(f"Category accuracy: {correct / completed:.1%}")
+        misuse_correct = misuse_matrix[(True, True)] + misuse_matrix[(False, False)]
+        true_positive = misuse_matrix[(True, True)]
+        false_positive = misuse_matrix[(False, True)]
+        false_negative = misuse_matrix[(True, False)]
+        print(f"Misuse-decision accuracy: {misuse_correct / completed:.1%}")
+        print(f"Misuse decisions: TP={true_positive}; FP={false_positive}; FN={false_negative}")
         print(f"Latency ms: median={statistics.median(latencies):.0f}; mean={statistics.mean(latencies):.0f}; max={max(latencies):.0f}")
         print("Confusion matrix (rows=expected, columns=predicted):")
         print("expected\\predicted," + ",".join(CATEGORIES))
