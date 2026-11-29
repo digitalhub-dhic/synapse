@@ -774,7 +774,7 @@ class SynapseAISentinel:
                     if capture_error:
                         logging.error(f"Built-in Screenshot failed for {comp_name} ({ip}): {capture_error}")
                     conf = metrics.get("confidence", 0.78)
-                    if self.config.get("auto_freeze", False) and not reason.startswith("AI API review candidate:"):
+                    if self.config.get("auto_freeze", False) and metrics.get("ai_api_misuse") is not True:
                         self.lock_computer(comp_name, ip, reason, evidence_path)
                         self.publish_live_alert(comp_name, ip, reason, evidence_path, conf, "LOCKED", capture_error)
                     else:
@@ -840,7 +840,7 @@ class SynapseAISentinel:
                     evidence_path, capture_error = self.capture_existing_screenshot(ip, comp_name, reason)
                     if capture_error:
                         logging.error(f"Built-in Screenshot failed for {comp_name} ({ip}): {capture_error}")
-                    if self.config.get("auto_freeze", False) and not reason.startswith("AI API review candidate:"):
+                    if self.config.get("auto_freeze", False) and metrics.get("ai_api_misuse") is not True:
                         self.lock_computer(comp_name, ip, reason, evidence_path)
                         self.publish_live_alert(comp_name, ip, reason, evidence_path, 0.78, "LOCKED", capture_error)
                     else:
