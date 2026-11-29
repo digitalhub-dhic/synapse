@@ -829,10 +829,10 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 
 	auto* subHeader = new QFrame( ui->centralWidget );
 	subHeader->setObjectName( QStringLiteral("monitoringSubHeader") );
-	subHeader->setFixedHeight( 42 );
+	subHeader->setFixedHeight( 40 );
 	subHeader->setStyleSheet( QStringLiteral("QFrame#monitoringSubHeader { background-color: #101114; border-bottom: 1px solid #252830; }") );
 	auto* subHeaderLayout = new QHBoxLayout( subHeader );
-	subHeaderLayout->setContentsMargins( 14, 4, 14, 4 );
+	subHeaderLayout->setContentsMargins( 14, 0, 14, 0 );
 	subHeaderLayout->setSpacing( 8 );
 
 	auto* dotOnline = new QLabel( QStringLiteral("●"), subHeader );
