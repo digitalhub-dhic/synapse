@@ -118,7 +118,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	m_headerToolBar->setObjectName( QStringLiteral("headerToolBar") );
 	m_headerToolBar->setMovable( false );
 	m_headerToolBar->setFloatable( false );
-	m_headerToolBar->setFixedHeight( 52 );
+	m_headerToolBar->setFixedHeight( 46 );
 	addToolBar( Qt::TopToolBarArea, m_headerToolBar );
 	addToolBarBreak( Qt::TopToolBarArea );
 
@@ -741,11 +741,11 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	m_headerToolBar->setMovable( false );
 	m_headerToolBar->setFloatable( false );
 	m_headerToolBar->setVisible( true );
-	m_headerToolBar->setFixedHeight( 52 );
+	m_headerToolBar->setFixedHeight( 46 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
-	ui->toolBar->setFixedHeight( 74 );
+	ui->toolBar->setFixedHeight( 46 );
 
 	// add widgets to status bar
 	auto* readyWidget = new QWidget( ui->statusBar );
@@ -850,7 +850,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 
 	auto* subHeader = new QFrame( ui->centralWidget );
 	subHeader->setObjectName( QStringLiteral("monitoringSubHeader") );
-	subHeader->setFixedHeight( 40 );
+	subHeader->setFixedHeight( 36 );
 	subHeader->setStyleSheet( QStringLiteral("QFrame#monitoringSubHeader { background-color: #101114; border-bottom: 1px solid #252830; }") );
 	auto* subHeaderLayout = new QHBoxLayout( subHeader );
 	subHeaderLayout->setContentsMargins( 14, 0, 14, 0 );
@@ -1989,6 +1989,14 @@ void MainWindow::addFeaturesToToolBar()
 		if( k.contains( QStringLiteral("powerdown") ) )
 		{
 			btn->setProperty( "role", QStringLiteral("dangerCommand") );
+		}
+		else if( k.contains( QStringLiteral("monitor") ) )
+		{
+			btn->setProperty( "role", QStringLiteral("primaryCommand") );
+		}
+		else
+		{
+			btn->setProperty( "role", QStringLiteral("secondaryCommand") );
 		}
 		QFont btnMeasureFont = btn->font();
 		btnMeasureFont.setPixelSize( 11 );
