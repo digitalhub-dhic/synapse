@@ -582,8 +582,9 @@ class SynapseAISentinel:
                 ]}],
                 "stream": False,
                 "response_format": {"type": "json_object"},
+                "reasoning_effort": "none",
                 "temperature": 0,
-                "max_tokens": 120,
+                "max_tokens": 160,
             }
             body = json.dumps(payload).encode("utf-8")
             request = urllib.request.Request(

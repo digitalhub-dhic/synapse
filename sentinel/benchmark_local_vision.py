@@ -104,8 +104,9 @@ def evaluate_image(image_path, base_url, model, timeout, categories):
         ]}],
         "stream": False,
         "response_format": {"type": "json_object"},
+        "reasoning_effort": "none",
         "temperature": 0,
-        "max_tokens": 120,
+        "max_tokens": 160,
     }
     request = urllib.request.Request(
         base_url + "/chat/completions",
