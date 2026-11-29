@@ -475,11 +475,9 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   color: #D0D4DC;"
 		"   font-weight: 500;"
 		"   font-size: 11px;"
-		"   padding: 0px 7px;"
-		"   min-width: 0px;"
-		"   max-width: 140px;"
-		"   min-height: 34px;"
-		"   max-height: 34px;"
+		"   padding: 0px 5px;"
+		"   min-height: 38px;"
+		"   max-height: 38px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
 		"   background-color: #232731;"
@@ -753,7 +751,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
-	ui->toolBar->setFixedHeight( 48 );
+	ui->toolBar->setFixedHeight( 52 );
 
 	// add widgets to status bar
 	auto* readyWidget = new QWidget( ui->statusBar );
@@ -1370,8 +1368,8 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->layout()->setSpacing( 4 );
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
-	ui->toolBar->setIconSize( QSize( 15, 15 ) );
-	ui->toolBar->setFixedHeight( 48 );
+	ui->toolBar->setIconSize( QSize( 16, 16 ) );
+	ui->toolBar->setFixedHeight( 52 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
@@ -2009,10 +2007,9 @@ void MainWindow::addFeaturesToToolBar()
 		QFont btnMeasureFont = btn->font();
 		btnMeasureFont.setPixelSize( 11 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
-		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 28;
-		btn->setMinimumSize( btnWidth, 34 );
-		btn->setMaximumWidth( btnWidth + 4 );
-		btn->setFixedHeight( 34 );
+		btn->setIconSize( QSize( 16, 16 ) );
+		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 26;
+		btn->setFixedSize( btnWidth, 38 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
@@ -2145,7 +2142,7 @@ void MainWindow::addFeaturesToToolBar()
 					auto* sep = new QFrame( ui->toolBar );
 					sep->setFrameShape( QFrame::VLine );
 					sep->setFixedWidth( 1 );
-					sep->setFixedHeight( 20 );
+					sep->setFixedHeight( 24 );
 					sep->setStyleSheet( QStringLiteral("QFrame { background-color: #282C36; border: none; margin: 0px 4px; }") );
 					ui->toolBar->addWidget( sep );
 					continue;
