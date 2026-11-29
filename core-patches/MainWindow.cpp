@@ -118,7 +118,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	m_headerToolBar->setObjectName( QStringLiteral("headerToolBar") );
 	m_headerToolBar->setMovable( false );
 	m_headerToolBar->setFloatable( false );
-	m_headerToolBar->setFixedHeight( 46 );
+	m_headerToolBar->setFixedHeight( 52 );
 	addToolBar( Qt::TopToolBarArea, m_headerToolBar );
 	addToolBarBreak( Qt::TopToolBarArea );
 
@@ -188,17 +188,18 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	) );
 
 	auto* titleWidget = new QWidget( m_headerToolBar );
-	titleWidget->setMinimumSize( 240, 40 );
+	titleWidget->setMinimumSize( 240, 36 );
+	titleWidget->setFixedHeight( 36 );
 	titleWidget->setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Fixed );
 	auto* titleLayout = new QVBoxLayout( titleWidget );
-	titleLayout->setContentsMargins( 10, 3, 0, 3 );
-	titleLayout->setSpacing( 2 );
+	titleLayout->setContentsMargins( 10, 0, 0, 0 );
+	titleLayout->setSpacing( 1 );
 	auto* appTitle = new QLabel( QStringLiteral("Synapse Command"), titleWidget );
 	appTitle->setFixedHeight( 18 );
 	appTitle->setStyleSheet( QStringLiteral("font-size: 13px; font-weight: 700; color: #FAFAFA; letter-spacing: 0.2px; background: transparent;") );
-	auto* appSub = new QLabel( QStringLiteral("One network  •  Every classroom"), titleWidget );
+	auto* appSub = new QLabel( QStringLiteral("One network · Every classroom"), titleWidget );
 	appSub->setFixedHeight( 14 );
-	appSub->setStyleSheet( QStringLiteral("font-size: 10px; font-weight: 500; color: #A1A1AA; letter-spacing: 0.2px; background: transparent;") );
+	appSub->setStyleSheet( QStringLiteral("font-size: 10px; font-weight: 500; color: #9298A2; letter-spacing: 0.2px; background: transparent;") );
 	titleLayout->addWidget( appTitle );
 	titleLayout->addWidget( appSub );
 
@@ -272,7 +273,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		menu->setAttribute( Qt::WA_DeleteOnClose );
 		menu->setStyleSheet( QStringLiteral(
 			"QMenu { background-color: #191B20; border: 1px solid #20232B; border-radius: 6px; padding: 6px; color: #FAFAFA; }"
-			"QMenu::item { padding: 6px 12px; border-radius: 4px; font-size: 11px; }"
+			"QMenu::item { padding: 4px 12px; border-radius: 4px; font-size: 11px; }"
 			"QMenu::item:selected { background-color: #20232B; }"
 		) );
 
@@ -458,7 +459,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QToolBar {"
 		"   background-color: #101114;"
 		"   border-bottom: 1px solid #252830;"
-		"   padding: 6px 12px;"
+		"   padding: 4px 12px;"
 		"   spacing: 4px;"
 		"}"
 		"QToolBar QToolButton#qt_toolbar_ext_button {"
@@ -741,11 +742,11 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	m_headerToolBar->setMovable( false );
 	m_headerToolBar->setFloatable( false );
 	m_headerToolBar->setVisible( true );
-	m_headerToolBar->setFixedHeight( 46 );
+	m_headerToolBar->setFixedHeight( 52 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
-	ui->toolBar->setFixedHeight( 46 );
+	ui->toolBar->setFixedHeight( 48 );
 
 	// add widgets to status bar
 	auto* readyWidget = new QWidget( ui->statusBar );
@@ -1363,7 +1364,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 15, 15 ) );
-	ui->toolBar->setFixedHeight( 46 );
+	ui->toolBar->setFixedHeight( 48 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
