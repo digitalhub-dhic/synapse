@@ -464,8 +464,8 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   padding: 0px 8px;"
 		"   min-width: 0px;"
 		"   max-width: 220px;"
-		"   min-height: 32px;"
-		"   max-height: 32px;"
+		"   min-height: 36px;"
+		"   max-height: 36px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
 		"   background-color: #222630;"
@@ -1337,12 +1337,12 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		ui->filterPoweredOnComputersButton->setIcon(QIcon(QStringLiteral(":/master/powered-on-dark.png")));
 	}
 
-	// create the main toolbar (48px sleek horizontal command bar)
+	// create the main toolbar (52px sleek horizontal command bar)
 	ui->toolBar->layout()->setSpacing( 6 );
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 15, 15 ) );
-	ui->toolBar->setFixedHeight( 48 );
+	ui->toolBar->setFixedHeight( 52 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
