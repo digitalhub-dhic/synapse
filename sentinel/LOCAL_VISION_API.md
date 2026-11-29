@@ -38,5 +38,26 @@ in the JSON config.
 4. The endpoint must use HTTP on a loopback or private IP. Public IPs, public
    hostnames, and credentials embedded in the URL are rejected.
 
+## Labeled sample benchmark
+
+`benchmark_local_vision.py` evaluates an explicit folder of approved, labeled
+images. It never reads `/frames`, writes image copies, or prints filenames.
+Requests go only to a loopback or private IP. Sentinel monitoring does not need
+to be enabled to run this separate benchmark.
+
+Create a local folder containing `samples.csv` with columns `image,category`
+and one row per image. Categories are `sports_streams`, `movies_streaming`,
+`video_games`, `social_media_reels`, `productive`, or `unclear`. Keep that
+folder outside Git and use images approved for testing.
+
+```powershell
+python C:\Users\administrator\projects\synapse\sentinel\benchmark_local_vision.py `
+  --samples C:\SynapseAISentinel\approved-test-samples
+```
+
+The report prints aggregate accuracy, a confusion matrix, latency statistics,
+and error counts. It does not change Sentinel settings. Run it only when the
+local Ollama tunnel is available and the approved sample set is ready.
+
 This integration is not activated by default and has not been deployed to the
 Sentinel installation or student computers.
