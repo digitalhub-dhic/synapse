@@ -30,8 +30,9 @@ in the JSON config.
    scan loop so a slow response cannot pause scans. Results are for evaluation
    and do not create alerts or screenshots.
 3. Review alerts require a separate `ai_api_alerts_enabled` opt-in and two
-   separate positive API evaluations by default. Rate-limited scan cycles keep a
-   candidate pending for up to 35 seconds; an explicit negative result clears it.
+   separate positive API evaluations by default. Candidates stay pending long
+   enough for one cooldown plus one full API timeout (45 seconds with the default
+   settings); an explicit negative result clears the candidate.
    API-generated candidates are always sent to teacher review; they cannot
    trigger an automatic lock.
 4. The endpoint must use HTTP on a loopback or private IP. Public IPs, public

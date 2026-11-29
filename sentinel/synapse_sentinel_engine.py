@@ -28,6 +28,7 @@ import urllib.request
 import urllib.parse
 import ipaddress
 import io
+import re
 from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageStat
 import numpy as np
 
@@ -72,7 +73,7 @@ DEFAULT_CONFIG = {
     "ai_api_model": "qwen3.5:0.8b",
     "ai_api_timeout_seconds": 35.0,
     "ai_api_min_interval_seconds": 10.0,
-    "ai_api_candidate_expiry_seconds": 35.0,
+    "ai_api_candidate_expiry_seconds": 45.0,
     "ai_api_key_env": "SYNAPSE_VISION_API_KEY",
     "detection_targets": {
         "sports_streams": True,
@@ -482,15 +483,19 @@ class SynapseAISentinel:
             return {}
 
         now = time.monotonic()
+        self.prune_local_api_futures(now)
         future = self._ai_api_futures.get(ip)
         if future is not None:
             if not future.done():
                 return {}
+            submitted_at = self._ai_api_last_call.get(ip, now)
             self._ai_api_futures.pop(ip, None)
             # Cool down from completion, not submission, so a slow model cannot
             # monopolize a worker and other computers get a chance to be checked.
             self._ai_api_last_call[ip] = now
             try:
+                if now - submitted_at > self.api_candidate_expiry_seconds():
+                    return {"ai_api_error": "StaleResult"}
                 return future.result()
             except Exception as e:
                 logging.debug(f"Private vision API inference failed: {e}")
@@ -534,6 +539,22 @@ class SynapseAISentinel:
         )
         return {}
 
+    def prune_local_api_futures(self, now=None):
+        """Release expired completed requests, including for disconnected hosts."""
+        now = time.monotonic() if now is None else now
+        expiry = self.api_candidate_expiry_seconds()
+        for host, future in list(self._ai_api_futures.items()):
+            if future.done() and now - self._ai_api_last_call.get(host, now) > expiry:
+                self._ai_api_futures.pop(host, None)
+                self._ai_api_last_call.pop(host, None)
+
+    def api_candidate_expiry_seconds(self):
+        """Keep a candidate through one cooldown plus one full API timeout."""
+        configured = max(1.0, float(self.config.get("ai_api_candidate_expiry_seconds", 35.0)))
+        interval = max(1.0, float(self.config.get("ai_api_min_interval_seconds", 10.0)))
+        timeout = max(1.0, min(60.0, float(self.config.get("ai_api_timeout_seconds", 35.0))))
+        return max(configured, interval + timeout)
+
     def _perform_local_api_request(self, base_url, categories, config, frame_rgb):
         """Run one already-validated private vision API request in a worker."""
         prompt = (
@@ -546,9 +567,11 @@ class SynapseAISentinel:
         )
         try:
             buffer = io.BytesIO()
-            with frame_rgb.copy() as image:
-                image.thumbnail((448, 448), Image.Resampling.LANCZOS)
-                image.save(buffer, format="JPEG", quality=65, optimize=True)
+            with frame_rgb.copy() as source_image:
+                image = source_image.convert("RGB")
+                with image:
+                    image.thumbnail((448, 448), Image.Resampling.LANCZOS)
+                    image.save(buffer, format="JPEG", quality=65, optimize=True)
             data_url = "data:image/jpeg;base64," + __import__("base64").b64encode(buffer.getvalue()).decode("ascii")
             endpoint = base_url + "/chat/completions"
             payload = {
@@ -576,7 +599,29 @@ class SynapseAISentinel:
             content = result["choices"][0]["message"]["content"]
             if isinstance(content, list):
                 content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
-            parsed_result = json.loads(str(content).strip())
+            content = str(content).strip()
+            fenced_json = re.search(r"```(?:json)?\s*(.*?)\s*```", content, re.IGNORECASE | re.DOTALL)
+            if fenced_json:
+                content = fenced_json.group(1).strip()
+            try:
+                parsed_result = json.loads(content)
+            except json.JSONDecodeError:
+                parsed_result = None
+                decoder = json.JSONDecoder()
+                for offset, char in enumerate(content):
+                    if char != "{":
+                        continue
+                    try:
+                        candidate, _ = decoder.raw_decode(content[offset:])
+                    except json.JSONDecodeError:
+                        continue
+                    if isinstance(candidate, dict):
+                        parsed_result = candidate
+                        break
+                if parsed_result is None:
+                    raise ValueError("Model response did not contain a JSON object")
+            if not isinstance(parsed_result, dict):
+                raise ValueError("Model response JSON was not an object")
             category = str(parsed_result.get("category", "unclear")).strip().lower()
             if category not in categories + ["productive", "unclear"]:
                 category = "unclear"
@@ -599,7 +644,7 @@ class SynapseAISentinel:
             return False
         if "ai_api_misuse" in metrics:
             return False
-        expiry = max(1.0, float(self.config.get("ai_api_candidate_expiry_seconds", 35.0)))
+        expiry = self.api_candidate_expiry_seconds()
         return time.monotonic() - candidate.get("last_eval", 0.0) <= expiry
 
     def save_evidence_image(self, comp_name, ip, reason, screen_crop, full_master_img=None):
@@ -694,6 +739,7 @@ class SynapseAISentinel:
         """Processes direct per-computer framebuffers from veyon-master (no 7x5 crop)."""
         import base64
         from io import BytesIO
+        self.prune_local_api_futures()
         if not self.config.get("enabled", True):
             return
 
@@ -741,6 +787,7 @@ class SynapseAISentinel:
 
     def scan_cycle(self, master_screenshot):
         """Processes one frame of the Synapse Command window grid."""
+        self.prune_local_api_futures()
         if not self.config.get("enabled", True):
             return
 
