@@ -426,6 +426,20 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QMainWindow, QWidget#centralWidget {"
 		"   background-color: #101114;"
 		"}"
+		"QTreeView::indicator, QCheckBox::indicator {"
+		"   width: 14px;"
+		"   height: 14px;"
+		"   border-radius: 3px;"
+		"   border: 1px solid #3F4451;"
+		"   background-color: #191B20;"
+		"}"
+		"QTreeView::indicator:hover, QCheckBox::indicator:hover {"
+		"   border-color: #657B35;"
+		"}"
+		"QTreeView::indicator:checked, QCheckBox::indicator:checked {"
+		"   background-color: #35C982;"
+		"   border-color: #35C982;"
+		"}"
 		"QToolBar#headerToolBar {"
 		"   background-color: #101114;"
 		"   border-bottom: 1px solid #252830;"
@@ -464,8 +478,8 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   padding: 0px 8px;"
 		"   min-width: 0px;"
 		"   max-width: 220px;"
-		"   min-height: 32px;"
-		"   max-height: 32px;"
+		"   min-height: 36px;"
+		"   max-height: 36px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
 		"   background-color: #222630;"
@@ -1337,12 +1351,12 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		ui->filterPoweredOnComputersButton->setIcon(QIcon(QStringLiteral(":/master/powered-on-dark.png")));
 	}
 
-	// create the main toolbar (48px sleek horizontal command bar)
+	// create the main toolbar (52px sleek horizontal command bar)
 	ui->toolBar->layout()->setSpacing( 6 );
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 15, 15 ) );
-	ui->toolBar->setFixedHeight( 48 );
+	ui->toolBar->setFixedHeight( 52 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
@@ -1968,10 +1982,10 @@ void MainWindow::addFeaturesToToolBar()
 		QFont btnMeasureFont = btn->font();
 		btnMeasureFont.setPixelSize( 11 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
-		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 48;
-		btn->setMinimumSize( btnWidth, 32 );
-		btn->setMaximumWidth( qMax( 160, btnWidth + 16 ) );
-		btn->setFixedHeight( 32 );
+		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 38;
+		btn->setMinimumSize( btnWidth, 36 );
+		btn->setMaximumWidth( qMax( 140, btnWidth + 10 ) );
+		btn->setFixedHeight( 36 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
