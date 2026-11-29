@@ -169,27 +169,27 @@ public:
 		painter->setRenderHint( QPainter::Antialiasing, true );
 		if( checkState == Qt::Checked )
 		{
-			painter->setBrush( QColor( 0xF4, 0xF4, 0xF5 ) );
-			painter->setPen( QColor( 0x27, 0x27, 0x2A ) );
+			painter->setBrush( QColor( 0x24, 0x2B, 0x19 ) );
+			painter->setPen( QPen( QColor( 0xB7, 0xE3, 0x4B ), 1.2 ) );
 			painter->drawRoundedRect( cbRect, 3, 3 );
 
-			painter->setPen( QPen( Qt::white, 1.8, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin ) );
+			painter->setPen( QPen( QColor( 0xB7, 0xE3, 0x4B ), 1.8, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin ) );
 			painter->drawLine( cbRect.left() + 3, cbRect.top() + 7, cbRect.left() + 6, cbRect.top() + 10 );
 			painter->drawLine( cbRect.left() + 6, cbRect.top() + 10, cbRect.left() + 11, cbRect.top() + 4 );
 		}
 		else if( checkState == Qt::PartiallyChecked )
 		{
-			painter->setBrush( QColor( 23, 37, 84 ) );
-			painter->setPen( QPen( QColor( 96, 165, 250 ), 1.4 ) );
+			painter->setBrush( QColor( 0x24, 0x2B, 0x19 ) );
+			painter->setPen( QPen( QColor( 0x65, 0x7B, 0x35 ), 1.2 ) );
 			painter->drawRoundedRect( cbRect, 3, 3 );
 
-			painter->setPen( QPen( Qt::white, 2.2, Qt::SolidLine, Qt::RoundCap ) );
+			painter->setPen( QPen( QColor( 0xB7, 0xE3, 0x4B ), 2.0, Qt::SolidLine, Qt::RoundCap ) );
 			painter->drawLine( cbRect.left() + 3, cbRect.top() + 7, cbRect.right() - 3, cbRect.top() + 7 );
 		}
 		else
 		{
-			painter->setBrush( QColor( 13, 17, 23, 200 ) );
-			painter->setPen( QPen( QColor( 80, 95, 115 ), 1.2 ) );
+			painter->setBrush( QColor( 0x19, 0x1B, 0x20 ) );
+			painter->setPen( QPen( QColor( 0x3F, 0x44, 0x51 ), 1.1 ) );
 			painter->drawRoundedRect( cbRect, 3, 3 );
 		}
 		painter->restore();

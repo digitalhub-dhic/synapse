@@ -1358,12 +1358,12 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		ui->filterPoweredOnComputersButton->setIcon(QIcon(QStringLiteral(":/master/powered-on-dark.png")));
 	}
 
-	// create the main toolbar (52px sleek horizontal command bar)
-	ui->toolBar->layout()->setSpacing( 6 );
+	// create the main toolbar (46px Enterprise Operations command bar)
+	ui->toolBar->layout()->setSpacing( 4 );
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 15, 15 ) );
-	ui->toolBar->setFixedHeight( 52 );
+	ui->toolBar->setFixedHeight( 46 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
@@ -1986,13 +1986,17 @@ void MainWindow::addFeaturesToToolBar()
 								   feature.shortcut() );
 		btn->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 		btn->setIconSize( QSize( 15, 15 ) );
+		if( k.contains( QStringLiteral("powerdown") ) )
+		{
+			btn->setProperty( "role", QStringLiteral("dangerCommand") );
+		}
 		QFont btnMeasureFont = btn->font();
 		btnMeasureFont.setPixelSize( 11 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
-		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 38;
-		btn->setMinimumSize( btnWidth, 36 );
+		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 40;
+		btn->setMinimumSize( btnWidth, 32 );
 		btn->setMaximumWidth( qMax( 140, btnWidth + 10 ) );
-		btn->setFixedHeight( 36 );
+		btn->setFixedHeight( 32 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
