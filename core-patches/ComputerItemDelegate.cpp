@@ -241,24 +241,18 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 		const int cx = previewRect.center().x();
 		const int cy = previewRect.center().y() - 14;
 
-		// Modern sleek monitor glyph with clean contrast
-		painter->setPen(QPen(QColor(161, 161, 170), 1.5));
-		painter->setBrush(QColor(28, 30, 36));
-		painter->drawRoundedRect(QRect(cx - 16, cy - 10, 32, 20), 2, 2);
-		// Stand & Base
-		painter->drawLine(cx, cy + 10, cx, cy + 14);
-		painter->drawLine(cx - 8, cy + 14, cx + 8, cy + 14);
+		// Sleek minimalist monitor glyph with enterprise contrast
+		painter->setPen(QPen(QColor(90, 96, 108), 1.3));
+		painter->setBrush(QColor(22, 24, 28));
+		painter->drawRoundedRect(QRect(cx - 15, cy - 8, 30, 18), 2.5, 2.5);
+		painter->drawLine(cx, cy + 10, cx, cy + 13);
+		painter->drawLine(cx - 6, cy + 13, cx + 6, cy + 13);
 
-		// Status text - High contrast and crystal clear readability
-		painter->setFont(QFont(QStringLiteral("Segoe UI"), 9, QFont::DemiBold));
-		painter->setPen(QColor(241, 245, 249));
-		painter->drawText(QRect(previewRect.left(), cy + 18, previewRect.width(), 16),
-						  Qt::AlignCenter, tr("Computer Offline"));
-
-		painter->setFont(QFont(QStringLiteral("Segoe UI"), 8));
+		// Status text - Clean, subtle, non-repetitive
+		painter->setFont(QFont(QStringLiteral("Segoe UI"), 8, QFont::DemiBold));
 		painter->setPen(QColor(161, 161, 170));
-		painter->drawText(QRect(previewRect.left(), cy + 35, previewRect.width(), 14),
-						  Qt::AlignCenter, tr("Standby • Ready for WOL"));
+		painter->drawText(QRect(previewRect.left(), cy + 18, previewRect.width(), 16),
+						  Qt::AlignCenter, tr("Standby · Ready for WOL"));
 	}
 
 	// Quick action hover overlay bar over bottom of preview if hovered
@@ -286,7 +280,7 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 		}
 		else
 		{
-			painter->drawText(hoverBar, Qt::AlignCenter, tr("⚡ Power On (WOL)"));
+			painter->drawText(hoverBar, Qt::AlignCenter, tr("Power On (WOL)"));
 		}
 	}
 
@@ -391,11 +385,11 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 	{
 		if (!user.isEmpty())
 		{
-			detailsText = QStringLiteral("%1 • %2").arg(user, ip);
+			detailsText = QStringLiteral("%1 · %2").arg(user, ip);
 		}
 		else if (!ip.isEmpty())
 		{
-			detailsText = QStringLiteral("Online • %1").arg(ip);
+			detailsText = QStringLiteral("Online · %1").arg(ip);
 		}
 		else
 		{
@@ -406,7 +400,7 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 	{
 		if (!ip.isEmpty())
 		{
-			detailsText = QStringLiteral("Connecting • %1").arg(ip);
+			detailsText = QStringLiteral("Connecting · %1").arg(ip);
 		}
 		else
 		{
@@ -417,7 +411,7 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 	{
 		if (!ip.isEmpty())
 		{
-			detailsText = QStringLiteral("Offline • %1").arg(ip);
+			detailsText = QStringLiteral("Offline · %1").arg(ip);
 		}
 		else
 		{
