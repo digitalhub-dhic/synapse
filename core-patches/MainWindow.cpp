@@ -459,7 +459,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QToolBar {"
 		"   background-color: #101114;"
 		"   border-bottom: 1px solid #252830;"
-		"   padding: 6px 12px;"
+		"   padding: 7px 12px;"
 		"   spacing: 4px;"
 		"}"
 		"QToolBar QToolButton#qt_toolbar_ext_button {"
@@ -469,51 +469,51 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   border: none; background: transparent; padding: 0px; margin: 0px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {"
-		"   background-color: #191B20;"
-		"   border: 1px solid #282C36;"
+		"   background-color: #222630;"
+		"   border: 1px solid #383E4E;"
 		"   border-radius: 6px;"
-		"   color: #D0D4DC;"
+		"   color: #E2E5EB;"
 		"   font-weight: 500;"
 		"   font-size: 11px;"
-		"   padding: 0px 5px;"
-		"   min-height: 38px;"
-		"   max-height: 38px;"
+		"   padding: 0px 6px;"
+		"   min-height: 40px;"
+		"   max-height: 40px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
-		"   background-color: #232731;"
-		"   border: 1px solid #3A4050;"
+		"   background-color: #2D3342;"
+		"   border: 1px solid #4F586E;"
 		"   color: #FFFFFF;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:pressed, QToolBar#toolBar QToolButton:pressed {"
-		"   background-color: #2A2E3B;"
-		"   border: 1px solid #485064;"
+		"   background-color: #1A1D24;"
+		"   border: 1px solid #636D88;"
 		"   color: #FFFFFF;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:checked, QToolBar#toolBar QToolButton:checked {"
-		"   background-color: #242B19;"
-		"   border: 1px solid #4E5F2E;"
+		"   background-color: #242E18;"
+		"   border: 1px solid #587326;"
 		"   color: #B7E34B;"
 		"   font-weight: 600;"
 		"}"
 		"QToolBar#mainToolBar QToolButton[role=\"dangerCommand\"], QToolBar#toolBar QToolButton[role=\"dangerCommand\"] {"
-		"   background-color: #1F191B;"
-		"   border: 1px solid #3A2529;"
-		"   color: #E89A9A;"
+		"   background-color: #2B1D20;"
+		"   border: 1px solid #5C323B;"
+		"   color: #F87171;"
 		"}"
 		"QToolBar#mainToolBar QToolButton[role=\"dangerCommand\"]:hover, QToolBar#toolBar QToolButton[role=\"dangerCommand\"]:hover {"
-		"   background-color: #2D1D22;"
-		"   border: 1px solid #5C323B;"
-		"   color: #FCA5A5;"
+		"   background-color: #38242A;"
+		"   border: 1px solid #7A3F4C;"
+		"   color: #FFA3A3;"
 		"}"
 		"QToolBar#mainToolBar QToolButton[role=\"dangerCommand\"]:pressed, QToolBar#toolBar QToolButton[role=\"dangerCommand\"]:pressed {"
-		"   background-color: #38242A;"
-		"   border: 1px solid #753B47;"
+		"   background-color: #482B33;"
+		"   border: 1px solid #994757;"
 		"   color: #FFFFFF;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:disabled, QToolBar#toolBar QToolButton:disabled {"
-		"   background-color: #131417;"
-		"   border: 1px solid #1C1E23;"
-		"   color: #555A64;"
+		"   background-color: #15171C;"
+		"   border: 1px solid #20232B;"
+		"   color: #4B5160;"
 		"}"
 				"QToolBar::separator {"
 		"   width: 1px;"
@@ -679,7 +679,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   border-color: #343844;"
 		"   color: #191B20;"
 		"}"
-		"QPushButton:checked { background: #FAFAFA; color: #191B20; font-weight: bold; border-color: #343844; }"
+		"QPushButton:checked { background: #242E18; color: #B7E34B; font-weight: bold; border: 1px solid #587326; }"
 		"QScrollBar:vertical {"
 		"   background: #101114;"
 		"   width: 6px;"
@@ -751,7 +751,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
-	ui->toolBar->setFixedHeight( 52 );
+	ui->toolBar->setFixedHeight( 56 );
 
 	// add widgets to status bar
 	auto* readyWidget = new QWidget( ui->statusBar );
@@ -796,14 +796,14 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->autoAdjustComputerIconSizeButton->setStyleSheet( QStringLiteral(
 		"QToolButton { background: #191B20; border: 1px solid #252830; border-radius: 4px; color: #D4D4D8; font-size: 10px; font-weight: 600; padding: 2px 6px; }"
 		"QToolButton:hover { border-color: #20232B; color: #191B20; }"
-		"QToolButton:checked { background: #FAFAFA; color: #191B20; border-color: #20232B; }"
+		"QToolButton:checked { background: #242E18; color: #B7E34B; border: 1px solid #587326; }"
 	) );
 	ui->gridSizeSlider->show();
 	ui->gridSizeSlider->setFixedWidth( 110 );
 	ui->gridSizeSlider->setStyleSheet( QStringLiteral(
 		"QSlider::groove:horizontal { height: 4px; background: #252830; border-radius: 2px; }"
-		"QSlider::sub-page:horizontal { background: #FAFAFA; border-radius: 2px; }"
-		"QSlider::handle:horizontal { width: 12px; height: 12px; margin: -4px 0; background: #20232B; border-radius: 6px; }"
+		"QSlider::sub-page:horizontal { background: #B7E34B; border-radius: 2px; }"
+		"QSlider::handle:horizontal { width: 12px; height: 12px; margin: -4px 0; background: #E2E5EB; border-radius: 6px; }"
 	) );
 	ui->statusBar->addPermanentWidget( ui->autoAdjustComputerIconSizeButton );
 	ui->statusBar->addPermanentWidget( ui->gridSizeSlider );
@@ -1369,7 +1369,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 16, 16 ) );
-	ui->toolBar->setFixedHeight( 52 );
+	ui->toolBar->setFixedHeight( 56 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
@@ -1938,7 +1938,7 @@ void MainWindow::addFeaturesToToolBar()
 		QString text = feature.displayName();
 		if( k.contains( QStringLiteral("monitor") ) )
 		{
-			text = tr( "Monitoring" );
+			text = tr( "Monitor" );
 		}
 		else if( k.contains( QStringLiteral("demo") ) )
 		{
@@ -1946,7 +1946,7 @@ void MainWindow::addFeaturesToToolBar()
 		}
 		else if( k.contains( QStringLiteral("timedlock") ) || k.contains( QStringLiteral("timedfreeze") ) )
 		{
-			text = tr( "Timed lock" );
+			text = tr( "Timer" );
 		}
 		else if( k.contains( QStringLiteral("freeze") ) || k.contains( QStringLiteral("lock") ) )
 		{
@@ -1958,7 +1958,7 @@ void MainWindow::addFeaturesToToolBar()
 		}
 		else if( k.contains( QStringLiteral("powerdown") ) )
 		{
-			text = tr( "Power down" );
+			text = tr( "Power off" );
 		}
 		else if( k.contains( QStringLiteral("poweron") ) )
 		{
@@ -1978,11 +1978,11 @@ void MainWindow::addFeaturesToToolBar()
 		}
 		else if( k.contains( QStringLiteral("textmessage") ) )
 		{
-			text = tr( "Text message" );
+			text = tr( "Message" );
 		}
 		else if( k.contains( QStringLiteral("startapplication") ) || k.contains( QStringLiteral("startapp") ) )
 		{
-			text = tr( "Start app" );
+			text = tr( "Launch" );
 		}
 
 		auto btn = new ToolButton( richIcon,
@@ -2008,8 +2008,8 @@ void MainWindow::addFeaturesToToolBar()
 		btnMeasureFont.setPixelSize( 11 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
 		btn->setIconSize( QSize( 16, 16 ) );
-		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 26;
-		btn->setFixedSize( btnWidth, 38 );
+		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 32;
+		btn->setFixedSize( btnWidth, 40 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
