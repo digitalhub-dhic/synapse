@@ -1,4 +1,4 @@
-/*
+﻿/*
  * ComputerInspectorPanel.cpp - Modern docked inspector with Public (Global) and Separate Computer modes
  *
  * Part of Synapse Master
@@ -119,8 +119,8 @@ ComputerInspectorPanel::ComputerInspectorPanel( VeyonMaster& master, QWidget* pa
 
 void ComputerInspectorPanel::setupUi()
 {
-	setMinimumWidth( 220 );
-	setMaximumWidth( 320 );
+	setMinimumWidth( 260 );
+	setMaximumWidth( 360 );
 	setStyleSheet( QStringLiteral(
 		"ComputerInspectorPanel, QWidget#ComputerInspectorPanel {"
 		"   background-color: #101114;"
@@ -307,7 +307,7 @@ void ComputerInspectorPanel::updateQuickStats()
 		if( m_detailIpVal ) m_detailIpVal->setText( tr("Batch Mode") );
 		if( m_detailUserVal ) m_detailUserVal->setText( tr("Multiple") );
 		if( m_detailStateVal ) m_detailStateVal->setText( tr("%1 Online / %2 Total").arg( online ).arg( total ) );
-		if( m_detailScreensVal ) m_detailScreensVal->setText( QStringLiteral("—") );
+		if( m_detailScreensVal ) m_detailScreensVal->setText( QStringLiteral("â€”") );
 	}
 	else
 	{
@@ -417,7 +417,7 @@ QWidget* ComputerInspectorPanel::createGlobalTabWidget()
 		bLayout->setContentsMargins( 6, 0, 6, 0 );
 		auto* txt = new QLabel( titleText, btn );
 		txt->setStyleSheet( QStringLiteral( "font-size: 11px; font-weight: 500; color: #E4E4E7; border: none; background: transparent;" ) );
-		auto* arr = new QLabel( QStringLiteral( "›" ), btn );
+		auto* arr = new QLabel( QStringLiteral( "â€º" ), btn );
 		arr->setStyleSheet( QStringLiteral( "font-size: 13px; color: #71717A; font-weight: 600; border: none; background: transparent;" ) );
 
 		bLayout->addWidget( txt );
@@ -561,7 +561,7 @@ void ComputerInspectorPanel::rebuildComputerTab()
 		eLayout->setSpacing( 8 );
 		eLayout->setAlignment( Qt::AlignCenter );
 
-		auto* eIcon = new QLabel( QStringLiteral( "🖥" ), emptyCard );
+		auto* eIcon = new QLabel( QStringLiteral( "ðŸ–¥" ), emptyCard );
 		eIcon->setAlignment( Qt::AlignCenter );
 		eIcon->setStyleSheet( QStringLiteral( "font-size: 36px; color: #35C982; border: none; padding-bottom: 4px;" ) );
 
@@ -574,7 +574,7 @@ void ComputerInspectorPanel::rebuildComputerTab()
 		eDesc->setWordWrap( true );
 		eDesc->setStyleSheet( QStringLiteral( "font-size: 11px; color: #D4D4D8; border: none;" ) );
 
-		auto* btnGlobalSwitch = new QPushButton( tr( "🌐 View Global Lab Stats" ), emptyCard );
+		auto* btnGlobalSwitch = new QPushButton( tr( "ðŸŒ View Global Lab Stats" ), emptyCard );
 		btnGlobalSwitch->setFixedHeight( 32 );
 		btnGlobalSwitch->setCursor( Qt::PointingHandCursor );
 		btnGlobalSwitch->setStyleSheet( QStringLiteral(
@@ -627,9 +627,9 @@ void ComputerInspectorPanel::rebuildComputerTab()
 			const auto& ctrl = m_selectedInterfaces[i];
 			const QString cName = ctrl->computerName().isEmpty() ? tr( "Computer %1" ).arg( i + 1 ) : ctrl->computerName();
 			const QString status = ( ctrl->state() == ComputerControlInterface::State::Connected ) ? QStringLiteral( "Online" ) : QStringLiteral( "Offline" );
-			m_computerSelectorCombo->addItem( QStringLiteral( "💻 %1 (%2)" ).arg( cName, status ), i );
+			m_computerSelectorCombo->addItem( QStringLiteral( "ðŸ’» %1 (%2)" ).arg( cName, status ), i );
 		}
-		m_computerSelectorCombo->addItem( tr( "👥 All Selected (%1 Computers)" ).arg( m_selectedInterfaces.size() ), -1 );
+		m_computerSelectorCombo->addItem( tr( "ðŸ‘¥ All Selected (%1 Computers)" ).arg( m_selectedInterfaces.size() ), -1 );
 
 		if( m_currentComputerIndex >= m_selectedInterfaces.size() )
 		{
@@ -702,10 +702,10 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* powerGrid = new QGridLayout();
 	powerGrid->setSpacing( 6 );
 
-	auto* btnWOL = new QPushButton( tr( "⚡ Power On" ), powerCard );
-	auto* btnReboot = new QPushButton( tr( "🔄 Reboot" ), powerCard );
-	auto* btnPowerDown = new QPushButton( tr( "⏻ Shut Down" ), powerCard );
-	auto* btnTimed = new QPushButton( tr( "⏱ Timed Power Down" ), powerCard );
+	auto* btnWOL = new QPushButton( tr( "âš¡ Power On" ), powerCard );
+	auto* btnReboot = new QPushButton( tr( "ðŸ”„ Reboot" ), powerCard );
+	auto* btnPowerDown = new QPushButton( tr( "â» Shut Down" ), powerCard );
+	auto* btnTimed = new QPushButton( tr( "â± Timed Power Down" ), powerCard );
 
 	const QString actionBtnStyle = QStringLiteral(
 		"QPushButton {"
@@ -737,10 +737,10 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* freezeGrid = new QGridLayout();
 	freezeGrid->setSpacing( 6 );
 
-	auto* btnFreeze = new QPushButton( tr( "❄️ Freeze Screen" ), freezeCard );
-	auto* btnTimedLock = new QPushButton( tr( "⏱️ Timed Lock" ), freezeCard );
-	auto* btnInputLock = new QPushButton( tr( "🔒 Lock Inputs Only" ), freezeCard );
-	auto* btnUnfreeze = new QPushButton( tr( "🟢 Unfreeze" ), freezeCard );
+	auto* btnFreeze = new QPushButton( tr( "â„ï¸ Freeze Screen" ), freezeCard );
+	auto* btnTimedLock = new QPushButton( tr( "â±ï¸ Timed Lock" ), freezeCard );
+	auto* btnInputLock = new QPushButton( tr( "ðŸ”’ Lock Inputs Only" ), freezeCard );
+	auto* btnUnfreeze = new QPushButton( tr( "ðŸŸ¢ Unfreeze" ), freezeCard );
 
 	for( auto* b : { btnFreeze, btnTimedLock, btnInputLock, btnUnfreeze } )
 	{
@@ -765,8 +765,8 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* remoteGrid = new QGridLayout();
 	remoteGrid->setSpacing( 6 );
 
-	auto* btnRemoteCtrl = new QPushButton( tr( "🖥 Remote Control" ), remoteCard );
-	auto* btnRemoteView = new QPushButton( tr( "👁 Remote View" ), remoteCard );
+	auto* btnRemoteCtrl = new QPushButton( tr( "ðŸ–¥ Remote Control" ), remoteCard );
+	auto* btnRemoteView = new QPushButton( tr( "ðŸ‘ Remote View" ), remoteCard );
 
 	for( auto* b : { btnRemoteCtrl, btnRemoteView } )
 	{
@@ -787,9 +787,9 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* toolsGrid = new QGridLayout();
 	toolsGrid->setSpacing( 6 );
 
-	auto* btnMsg = new QPushButton( tr( "💬 Send Message" ), toolsCard );
-	auto* btnFiles = new QPushButton( tr( "📁 Distribute Files" ), toolsCard );
-	auto* btnLogoff = new QPushButton( tr( "🚪 Log Off User" ), toolsCard );
+	auto* btnMsg = new QPushButton( tr( "ðŸ’¬ Send Message" ), toolsCard );
+	auto* btnFiles = new QPushButton( tr( "ðŸ“ Distribute Files" ), toolsCard );
+	auto* btnLogoff = new QPushButton( tr( "ðŸšª Log Off User" ), toolsCard );
 
 	for( auto* b : { btnMsg, btnFiles, btnLogoff } )
 	{
@@ -854,9 +854,9 @@ QWidget* ComputerInspectorPanel::createDetailsTabWidget()
 	addDetailRow( tr( "Engine Version" ), m_detailVersionVal, VeyonCore::versionString(), QStringLiteral( "#35C982" ) );
 	addDetailRow( tr( "Active Target" ), m_detailTargetVal, tr( "Global Fleet" ), QStringLiteral( "#FAFAFA" ) );
 	addDetailRow( tr( "Host Address" ), m_detailIpVal, tr( "All Subnets" ), QStringLiteral( "#20232B" ) );
-	addDetailRow( tr( "Logged-In User" ), m_detailUserVal, QStringLiteral( "—" ), QStringLiteral( "#FAFAFA" ) );
+	addDetailRow( tr( "Logged-In User" ), m_detailUserVal, QStringLiteral( "â€”" ), QStringLiteral( "#FAFAFA" ) );
 	addDetailRow( tr( "Link State" ), m_detailStateVal, tr( "Monitoring" ), QStringLiteral( "#35C982" ) );
-	addDetailRow( tr( "Displays" ), m_detailScreensVal, QStringLiteral( "—" ), QStringLiteral( "#252830" ) );
+	addDetailRow( tr( "Displays" ), m_detailScreensVal, QStringLiteral( "â€”" ), QStringLiteral( "#252830" ) );
 	updateQuickStats();
 
 	layout->addWidget( telemCard );
@@ -986,7 +986,7 @@ QWidget* ComputerInspectorPanel::createActiveOperationSummaryCard( QWidget* pare
 		"font-size: 11px; font-weight: 700; color: #FAFAFA; letter-spacing: 0.5px; border: none; background: transparent;"
 	) );
 
-	auto* statusTag = new QLabel( tr( "● Active" ), card );
+	auto* statusTag = new QLabel( tr( "â— Active" ), card );
 	statusTag->setStyleSheet( QStringLiteral(
 		"font-size: 9px; font-weight: 600; color: #E0A34A; background-color: #382F19; border: 1px solid #E0A34A; border-radius: 4px; padding: 1px 5px;"
 	) );
@@ -1012,7 +1012,7 @@ QWidget* ComputerInspectorPanel::createActiveOperationSummaryCard( QWidget* pare
 		"font-size: 11px; font-weight: 600; color: #FAFAFA; border: none; background: transparent;"
 	) );
 
-	auto* pendingLbl = new QLabel( tr( "● %1 pending" ).arg( numComputers ), card );
+	auto* pendingLbl = new QLabel( tr( "â— %1 pending" ).arg( numComputers ), card );
 	pendingLbl->setStyleSheet( QStringLiteral(
 		"font-size: 10px; font-weight: 500; color: #E0A34A; border: none; background: transparent;"
 	) );
@@ -1234,7 +1234,7 @@ QWidget* ComputerInspectorPanel::createCountdownCard( QWidget* parent, const Cou
 		"font-size: 11px; font-weight: 700; color: #FAFAFA; letter-spacing: 0.5px; border: none; background: transparent;"
 	) );
 
-	auto* statusTag = new QLabel( tr( "● Pending" ), card );
+	auto* statusTag = new QLabel( tr( "â— Pending" ), card );
 	statusTag->setStyleSheet( QStringLiteral(
 		"font-size: 9px; font-weight: 600; color: #E0A34A; background-color: #382F19; border: 1px solid #E0A34A; border-radius: 4px; padding: 1px 5px;"
 	) );
@@ -1452,7 +1452,7 @@ QWidget* ComputerInspectorPanel::createMachineInfoCard( QWidget* parent, const C
 	nameLbl->setStyleSheet( QStringLiteral( "font-size: 14px; font-weight: bold; color: #FAFAFA; border: none;" ) );
 
 	const bool isConnected = controlInterface && controlInterface->state() == ComputerControlInterface::State::Connected;
-	auto* statusBadge = new QLabel( isConnected ? tr( "● Online" ) : tr( "○ Offline" ), card );
+	auto* statusBadge = new QLabel( isConnected ? tr( "â— Online" ) : tr( "â—‹ Offline" ), card );
 	statusBadge->setStyleSheet( isConnected
 		? QStringLiteral( "background: rgba(52, 211, 153, 0.15); color: #FAFAFA; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; border: 1px solid #4A5B28;" )
 		: QStringLiteral( "background: rgba(248, 113, 113, 0.15); color: #F87171; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; border: 1px solid #F87171;" ) );
@@ -1838,7 +1838,7 @@ void ComputerInspectorPanel::updateCountdownDisplay()
 			{
 				if( !uiSet.titleLabel.isNull() )
 				{
-					uiSet.titleLabel->setText( tr( "● %1 pending" ).arg( m_activeCountdowns.size() ) );
+					uiSet.titleLabel->setText( tr( "â— %1 pending" ).arg( m_activeCountdowns.size() ) );
 				}
 				if( !uiSet.timeLabel.isNull() )
 				{
@@ -1961,3 +1961,4 @@ void ComputerInspectorPanel::executeFeatureByName( const QString& featureName, c
 		}
 	}
 }
+
