@@ -24,6 +24,7 @@
 
 class VeyonMaster;
 class QScrollArea;
+class FleetHealthBarWidget;
 
 class ComputerInspectorPanel : public QWidget
 {
@@ -117,6 +118,11 @@ private:
 	QLabel* m_statOnlineVal{};
 	QLabel* m_statOfflineVal{};
 	QLabel* m_statIdleVal{};
+	FleetHealthBarWidget* m_fleetHealthBar{};
+	QLabel* m_fleetPercentLabel{};
+	QLabel* m_fleetLegendOnline{};
+	QLabel* m_fleetLegendStandby{};
+	QLabel* m_fleetLegendOffline{};
 
 	// Computer Tab Components
 	QWidget* m_computerContentContainer{};

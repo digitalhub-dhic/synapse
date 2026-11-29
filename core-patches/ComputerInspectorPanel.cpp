@@ -26,6 +26,79 @@
 #include <QMessageBox>
 #include <QStackedWidget>
 
+
+// Custom painted segmented fleet health bar matching ChatGPT Spec §4B
+class FleetHealthBarWidget : public QWidget
+{
+public:
+	explicit FleetHealthBarWidget( QWidget* parent = nullptr ) : QWidget( parent )
+	{
+		setFixedHeight( 14 );
+	}
+
+	void setFleetCounts( int online, int idle, int offline )
+	{
+		m_online = online;
+		m_idle = idle;
+		m_offline = offline;
+		update();
+	}
+
+protected:
+	void paintEvent( QPaintEvent* ) override
+	{
+		QPainter p( this );
+		p.setRenderHint( QPainter::Antialiasing );
+
+		const int total = m_online + m_idle + m_offline;
+		const int barH = 7;
+		const int barY = ( height() - barH ) / 2;
+		const int w = width();
+
+		// Background / base track
+		p.setBrush( QColor( 0x25, 0x28, 0x30 ) );
+		p.setPen( Qt::NoPen );
+		p.drawRoundedRect( 0, barY, w, barH, 3.5, 3.5 );
+
+		if( total <= 0 || w <= 4 )
+		{
+			return;
+		}
+
+		const double onlineRatio = double( m_online ) / total;
+		const double idleRatio = double( m_idle ) / total;
+
+		int onlineW = qRound( onlineRatio * w );
+		int idleW = qRound( idleRatio * w );
+		int offlineW = w - onlineW - idleW;
+
+		QPainterPath clipPath;
+		clipPath.addRoundedRect( 0, barY, w, barH, 3.5, 3.5 );
+		p.setClipPath( clipPath );
+
+		int curX = 0;
+		if( onlineW > 0 )
+		{
+			p.fillRect( QRect( curX, barY, onlineW, barH ), QColor( 0x35, 0xC9, 0x82 ) ); // Online green
+			curX += onlineW;
+		}
+		if( idleW > 0 )
+		{
+			p.fillRect( QRect( curX, barY, idleW, barH ), QColor( 0xB7, 0xE3, 0x4B ) ); // Standby lime
+			curX += idleW;
+		}
+		if( offlineW > 0 )
+		{
+			p.fillRect( QRect( curX, barY, offlineW, barH ), QColor( 0x34, 0x39, 0x43 ) ); // Offline dark grey
+		}
+	}
+
+private:
+	int m_online{0};
+	int m_idle{0};
+	int m_offline{0};
+};
+
 // Custom painted laptop illustration widget matching the mockup
 class InspectorIllustrationWidget : public QWidget
 {
@@ -282,10 +355,32 @@ void ComputerInspectorPanel::updateQuickStats()
 		}
 	}
 
-	if( m_statTotalVal ) m_statTotalVal->setText( QString::number( total ) );
+		if( m_statTotalVal ) m_statTotalVal->setText( QString::number( total ) );
 	if( m_statOnlineVal ) m_statOnlineVal->setText( QString::number( online ) );
 	if( m_statIdleVal ) m_statIdleVal->setText( QString::number( idle ) );
 	if( m_statOfflineVal ) m_statOfflineVal->setText( QString::number( offline ) );
+
+	if( m_fleetHealthBar )
+	{
+		m_fleetHealthBar->setFleetCounts( online, idle, offline );
+	}
+	if( m_fleetPercentLabel )
+	{
+		const int pct = total > 0 ? qRound( ( double( online ) / total ) * 100.0 ) : 0;
+		m_fleetPercentLabel->setText( tr( "%1% Online" ).arg( pct ) );
+	}
+	if( m_fleetLegendOnline )
+	{
+		m_fleetLegendOnline->setText( tr( "● Online: %1" ).arg( online ) );
+	}
+	if( m_fleetLegendStandby )
+	{
+		m_fleetLegendStandby->setText( tr( "● Standby: %1" ).arg( idle ) );
+	}
+	if( m_fleetLegendOffline )
+	{
+		m_fleetLegendOffline->setText( tr( "● Offline: %1" ).arg( offline ) );
+	}
 
 	// Refresh live Details Tab telemetry
 	if( m_detailVersionVal )
@@ -342,11 +437,11 @@ QWidget* ComputerInspectorPanel::createGlobalTabWidget()
 	layout->addWidget( m_globalCountdownsContainer );
 	rebuildGlobalTab();
 
-	// B. "Fleet Overview" 2x2 Stat Tiles (continuous surface, no harsh outer box)
+	// B. "Fleet Overview" 2x2 Stat Tiles (ChatGPT Spec §4A)
 	auto* statsSection = new QWidget( container );
 	auto* statsLayout = new QVBoxLayout( statsSection );
-	statsLayout->setContentsMargins( 10, 4, 10, 10 );
-	statsLayout->setSpacing( 8 );
+	statsLayout->setContentsMargins( 10, 4, 10, 8 );
+	statsLayout->setSpacing( 6 );
 
 	auto* statsTitle = new QLabel( tr( "FLEET OVERVIEW" ), statsSection );
 	statsTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 600; color: #9298A2; letter-spacing: 0.6px;" ) );
@@ -390,6 +485,45 @@ QWidget* ComputerInspectorPanel::createGlobalTabWidget()
 	};
 	addSectionDivider();
 
+	// B.2 Fleet Availability & Health Bar (ChatGPT Spec §4B)
+	auto* availSection = new QWidget( container );
+	auto* availLayout = new QVBoxLayout( availSection );
+	availLayout->setContentsMargins( 10, 6, 10, 8 );
+	availLayout->setSpacing( 4 );
+
+	auto* availHeader = new QHBoxLayout();
+	auto* availTitle = new QLabel( tr( "FLEET AVAILABILITY" ), availSection );
+	availTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 600; color: #9298A2; letter-spacing: 0.6px;" ) );
+	m_fleetPercentLabel = new QLabel( tr( "0% Online" ), availSection );
+	m_fleetPercentLabel->setStyleSheet( QStringLiteral( "font-size: 11px; font-weight: 600; color: #35C982;" ) );
+	availHeader->addWidget( availTitle );
+	availHeader->addStretch( 1 );
+	availHeader->addWidget( m_fleetPercentLabel );
+	availLayout->addLayout( availHeader );
+
+	m_fleetHealthBar = new FleetHealthBarWidget( availSection );
+	availLayout->addWidget( m_fleetHealthBar );
+
+	auto* legendLayout = new QHBoxLayout();
+	legendLayout->setContentsMargins( 0, 2, 0, 0 );
+	legendLayout->setSpacing( 8 );
+
+	m_fleetLegendOnline = new QLabel( tr( "● Online: 0" ), availSection );
+	m_fleetLegendOnline->setStyleSheet( QStringLiteral( "font-size: 10px; color: #35C982; font-weight: 500;" ) );
+	m_fleetLegendStandby = new QLabel( tr( "● Standby: 0" ), availSection );
+	m_fleetLegendStandby->setStyleSheet( QStringLiteral( "font-size: 10px; color: #B7E34B; font-weight: 500;" ) );
+	m_fleetLegendOffline = new QLabel( tr( "● Offline: 0" ), availSection );
+	m_fleetLegendOffline->setStyleSheet( QStringLiteral( "font-size: 10px; color: #9298A2; font-weight: 500;" ) );
+
+	legendLayout->addWidget( m_fleetLegendOnline );
+	legendLayout->addWidget( m_fleetLegendStandby );
+	legendLayout->addWidget( m_fleetLegendOffline );
+	legendLayout->addStretch( 1 );
+	availLayout->addLayout( legendLayout );
+
+	layout->addWidget( availSection );
+	addSectionDivider();
+
 	// C. "Common Actions" (clean monochrome rows with subtle hover fill)
 	auto* actionsSection = new QWidget( container );
 	auto* actionsLayout = new QVBoxLayout( actionsSection );
@@ -417,8 +551,8 @@ QWidget* ComputerInspectorPanel::createGlobalTabWidget()
 		bLayout->setContentsMargins( 6, 0, 6, 0 );
 		auto* txt = new QLabel( titleText, btn );
 		txt->setStyleSheet( QStringLiteral( "font-size: 11px; font-weight: 500; color: #E4E4E7; border: none; background: transparent;" ) );
-		auto* arr = new QLabel( QStringLiteral( "â€º" ), btn );
-		arr->setStyleSheet( QStringLiteral( "font-size: 13px; color: #71717A; font-weight: 600; border: none; background: transparent;" ) );
+		auto* arr = new QLabel( QStringLiteral( ">" ), btn );
+		arr->setStyleSheet( QStringLiteral( "font-size: 12px; color: #71717A; font-weight: 600; border: none; background: transparent;" ) );
 
 		bLayout->addWidget( txt );
 		bLayout->addStretch( 1 );
@@ -548,48 +682,43 @@ void ComputerInspectorPanel::rebuildComputerTab()
 		delete child;
 	}
 
-	// Empty State: No computer selected
+	// Empty State: No computer selected (Refined dark enterprise container)
 	if( m_selectedInterfaces.isEmpty() )
 	{
 		auto* emptyCard = new QFrame( m_computerContentContainer );
 		emptyCard->setStyleSheet( QStringLiteral(
 			"QFrame {"
-			"   background-color: #191B20; border: 1px dashed #252830; border-radius: 6px; padding: 20px;"
+			"   background-color: #191B20; border: 1px solid #252830; border-radius: 8px; padding: 24px 16px;"
 			"}"
 		) );
 		auto* eLayout = new QVBoxLayout( emptyCard );
-		eLayout->setSpacing( 8 );
+		eLayout->setSpacing( 10 );
 		eLayout->setAlignment( Qt::AlignCenter );
-
-		auto* eIcon = new QLabel( QStringLiteral( "" ), emptyCard );
-		eIcon->setAlignment( Qt::AlignCenter );
-		eIcon->setStyleSheet( QStringLiteral( "font-size: 36px; color: #35C982; border: none; padding-bottom: 4px;" ) );
 
 		auto* eTitle = new QLabel( tr( "No Computer Selected" ), emptyCard );
 		eTitle->setAlignment( Qt::AlignCenter );
-		eTitle->setStyleSheet( QStringLiteral( "font-size: 14px; font-weight: bold; color: #FAFAFA; border: none;" ) );
+		eTitle->setStyleSheet( QStringLiteral( "font-size: 13px; font-weight: 600; color: #FAFAFA; border: none;" ) );
 
-		auto* eDesc = new QLabel( tr( "Click on any computer in the grid to inspect its separate live controls, countdown timer, and screen telemetry." ), emptyCard );
+		auto* eDesc = new QLabel( tr( "Click any workstation in the grid to view live display telemetry, power controls, and session actions." ), emptyCard );
 		eDesc->setAlignment( Qt::AlignCenter );
 		eDesc->setWordWrap( true );
-		eDesc->setStyleSheet( QStringLiteral( "font-size: 11px; color: #D4D4D8; border: none;" ) );
+		eDesc->setStyleSheet( QStringLiteral( "font-size: 11px; color: #9298A2; line-height: 1.4; border: none;" ) );
 
-		auto* btnGlobalSwitch = new QPushButton( tr( "View Global Fleet" ), emptyCard );
-		btnGlobalSwitch->setFixedHeight( 32 );
+		auto* btnGlobalSwitch = new QPushButton( tr( "Switch to Fleet Overview" ), emptyCard );
+		btnGlobalSwitch->setFixedHeight( 30 );
 		btnGlobalSwitch->setCursor( Qt::PointingHandCursor );
 		btnGlobalSwitch->setStyleSheet( QStringLiteral(
 			"QPushButton {"
-			"   background-color: #35C982; color: #191B20; font-weight: bold; font-size: 11px;"
-			"   border: none; border-radius: 6px; padding: 4px 12px; margin-top: 6px;"
+			"   background-color: #242B19; color: #B7E34B; font-weight: 600; font-size: 11px;"
+			"   border: 1px solid #46552A; border-radius: 6px; padding: 4px 14px; margin-top: 8px;"
 			"}"
-			"QPushButton:hover { background-color: #35C982; }"
+			"QPushButton:hover { background-color: #2E3720; border-color: #617737; color: #D4F478; }"
 		) );
 		connect( btnGlobalSwitch, &QPushButton::clicked, this, [this]() { switchTab( InspectorTab::Global ); } );
 
-		eLayout->addWidget( eIcon );
 		eLayout->addWidget( eTitle );
 		eLayout->addWidget( eDesc );
-		eLayout->addWidget( btnGlobalSwitch );
+		eLayout->addWidget( btnGlobalSwitch, 0, Qt::AlignCenter );
 
 		m_computerContentLayout->addWidget( emptyCard );
 		m_computerContentLayout->addStretch( 1 );
@@ -1452,10 +1581,10 @@ QWidget* ComputerInspectorPanel::createMachineInfoCard( QWidget* parent, const C
 	nameLbl->setStyleSheet( QStringLiteral( "font-size: 14px; font-weight: bold; color: #FAFAFA; border: none;" ) );
 
 	const bool isConnected = controlInterface && controlInterface->state() == ComputerControlInterface::State::Connected;
-	auto* statusBadge = new QLabel( isConnected ? tr( "â— Online" ) : tr( "â—‹ Offline" ), card );
+	auto* statusBadge = new QLabel( isConnected ? tr( "● Live" ) : tr( "Offline" ), card );
 	statusBadge->setStyleSheet( isConnected
-		? QStringLiteral( "background: rgba(52, 211, 153, 0.15); color: #FAFAFA; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; border: 1px solid #4A5B28;" )
-		: QStringLiteral( "background: rgba(248, 113, 113, 0.15); color: #F87171; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 4px; border: 1px solid #F87171;" ) );
+		? QStringLiteral( "background: #172820; color: #35C982; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px; border: 1px solid #28543E;" )
+		: QStringLiteral( "background: #22252B; color: #9298A2; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 5px; border: 1px solid #343943;" ) );
 
 	topRow->addWidget( nameLbl );
 	topRow->addStretch( 1 );
