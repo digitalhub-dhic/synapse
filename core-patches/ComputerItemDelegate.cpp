@@ -67,18 +67,18 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 
 	// 1. Draw Card Surface & Border (surface hierarchy over harsh outlines)
 	QPainterPath cardPath;
-	cardPath.addRoundedRect(rect, 8, 8);
+	cardPath.addRoundedRect(rect, 9, 9);
 
 	if (isSelected)
 	{
-		painter->fillPath(cardPath, QColor(34, 39, 27)); // #22271B subtle lime-tinted surface
-		painter->setPen(QPen(QColor(101, 123, 53), 1.2)); // #657B35 restrained accent border
+		painter->fillPath(cardPath, QColor(32, 37, 27)); // #20251B subtle lime-tinted surface
+		painter->setPen(QPen(QColor(183, 227, 75), 1.0)); // #B7E34B 1px restrained accent border
 		painter->drawPath(cardPath);
 	}
 	else if (isHovered)
 	{
-		painter->fillPath(cardPath, QColor(31, 34, 41)); // #1F2229 elevated hover
-		painter->setPen(QPen(QColor(52, 57, 68), 1.0)); // #343944
+		painter->fillPath(cardPath, QColor(29, 32, 38)); // #1D2026 elevated hover
+		painter->setPen(QPen(QColor(65, 71, 81), 1.0)); // #414751
 		painter->drawPath(cardPath);
 	}
 	else if (isConnecting)
@@ -90,15 +90,22 @@ void ComputerItemDelegate::paint(QPainter* painter, const QStyleOptionViewItem& 
 	else if (!isOnline)
 	{
 		painter->fillPath(cardPath, QColor(23, 25, 29)); // #17191D quieter offline surface
-		painter->setPen(QPen(QColor(37, 40, 48), 1.0)); // #252830
+		painter->setPen(QPen(QColor(41, 45, 52), 1.0)); // #292D34
 		painter->drawPath(cardPath);
 	}
 	else
 	{
 		painter->fillPath(cardPath, QColor(25, 27, 32)); // #191B20 surface
-		painter->setPen(QPen(QColor(37, 40, 48), 1.0)); // #252830 subtle border
+		painter->setPen(QPen(QColor(48, 58, 50), 1.0)); // #303A32 subtle live border
 		painter->drawPath(cardPath);
 	}
+
+	// Subtle 2px top status indicator clipped inside the card's rounded top edge
+	painter->save();
+	painter->setClipPath(cardPath);
+	const QColor topBarColor = isOnline ? QColor(53, 201, 130) : (isConnecting ? QColor(183, 227, 75) : QColor(52, 57, 67));
+	painter->fillRect(QRect(rect.left(), rect.top(), rect.width(), 2), topBarColor);
+	painter->restore();
 
 	QString compName = index.data(Qt::DisplayRole).toString();
 	if (compName.isEmpty() && controlInterface)
