@@ -459,7 +459,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QToolBar {"
 		"   background-color: #101114;"
 		"   border-bottom: 1px solid #252830;"
-		"   padding: 4px 12px;"
+		"   padding: 6px 12px;"
 		"   spacing: 4px;"
 		"}"
 		"QToolBar QToolButton#qt_toolbar_ext_button {"
@@ -469,46 +469,53 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   border: none; background: transparent; padding: 0px; margin: 0px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {"
-		"   background-color: transparent;"
-		"   border: 1px solid transparent;"
-		"   border-radius: 7px;"
-		"   color: #C5C9D1;"
+		"   background-color: #191B20;"
+		"   border: 1px solid #282C36;"
+		"   border-radius: 6px;"
+		"   color: #D0D4DC;"
 		"   font-weight: 500;"
 		"   font-size: 11px;"
-		"   padding: 0px 10px;"
+		"   padding: 0px 7px;"
 		"   min-width: 0px;"
-		"   max-width: 220px;"
-		"   min-height: 32px;"
-		"   max-height: 32px;"
+		"   max-width: 140px;"
+		"   min-height: 34px;"
+		"   max-height: 34px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
-		"   background-color: #191B20;"
-		"   border: 1px solid #252830;"
+		"   background-color: #232731;"
+		"   border: 1px solid #3A4050;"
 		"   color: #FFFFFF;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:pressed, QToolBar#toolBar QToolButton:pressed {"
-		"   background-color: #252830;"
-		"   border: 1px solid #343943;"
+		"   background-color: #2A2E3B;"
+		"   border: 1px solid #485064;"
 		"   color: #FFFFFF;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:checked, QToolBar#toolBar QToolButton:checked {"
 		"   background-color: #242B19;"
-		"   border: 1px solid #46552A;"
+		"   border: 1px solid #4E5F2E;"
 		"   color: #B7E34B;"
 		"   font-weight: 600;"
 		"}"
 		"QToolBar#mainToolBar QToolButton[role=\"dangerCommand\"], QToolBar#toolBar QToolButton[role=\"dangerCommand\"] {"
-		"   color: #D68B8B;"
+		"   background-color: #1F191B;"
+		"   border: 1px solid #3A2529;"
+		"   color: #E89A9A;"
 		"}"
 		"QToolBar#mainToolBar QToolButton[role=\"dangerCommand\"]:hover, QToolBar#toolBar QToolButton[role=\"dangerCommand\"]:hover {"
-		"   background-color: #2B1D20;"
-		"   border: 1px solid #573139;"
+		"   background-color: #2D1D22;"
+		"   border: 1px solid #5C323B;"
 		"   color: #FCA5A5;"
 		"}"
+		"QToolBar#mainToolBar QToolButton[role=\"dangerCommand\"]:pressed, QToolBar#toolBar QToolButton[role=\"dangerCommand\"]:pressed {"
+		"   background-color: #38242A;"
+		"   border: 1px solid #753B47;"
+		"   color: #FFFFFF;"
+		"}"
 		"QToolBar#mainToolBar QToolButton:disabled, QToolBar#toolBar QToolButton:disabled {"
-		"   background-color: transparent;"
-		"   border-color: transparent;"
-		"   color: #656A73;"
+		"   background-color: #131417;"
+		"   border: 1px solid #1C1E23;"
+		"   color: #555A64;"
 		"}"
 				"QToolBar::separator {"
 		"   width: 1px;"
@@ -2002,10 +2009,10 @@ void MainWindow::addFeaturesToToolBar()
 		QFont btnMeasureFont = btn->font();
 		btnMeasureFont.setPixelSize( 11 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
-		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 40;
-		btn->setMinimumSize( btnWidth, 32 );
-		btn->setMaximumWidth( qMax( 140, btnWidth + 10 ) );
-		btn->setFixedHeight( 32 );
+		const int btnWidth = QFontMetrics( btnMeasureFont ).horizontalAdvance( text ) + 28;
+		btn->setMinimumSize( btnWidth, 34 );
+		btn->setMaximumWidth( btnWidth + 4 );
+		btn->setFixedHeight( 34 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
@@ -2138,8 +2145,8 @@ void MainWindow::addFeaturesToToolBar()
 					auto* sep = new QFrame( ui->toolBar );
 					sep->setFrameShape( QFrame::VLine );
 					sep->setFixedWidth( 1 );
-					sep->setFixedHeight( 28 );
-					sep->setStyleSheet( QStringLiteral("QFrame { background-color: #252830; border: none; margin: 8px 3px; }") );
+					sep->setFixedHeight( 20 );
+					sep->setStyleSheet( QStringLiteral("QFrame { background-color: #282C36; border: none; margin: 0px 4px; }") );
 					ui->toolBar->addWidget( sep );
 					continue;
 				}
