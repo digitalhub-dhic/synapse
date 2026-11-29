@@ -1260,7 +1260,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	computerSelectPanel->setMinimumWidth( 160 );
 	computerSelectPanel->setMaximumWidth( 260 );
 	m_inspectorPanel->setMinimumWidth( 220 );
-	m_inspectorPanel->setMaximumWidth( 300 );
+	m_inspectorPanel->setMaximumWidth( 330 );
 
 	mainSplitter->setStretchFactor( 0, 0 );
 	mainSplitter->setStretchFactor( 1, 0 );
@@ -1337,10 +1337,12 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		ui->filterPoweredOnComputersButton->setIcon(QIcon(QStringLiteral(":/master/powered-on-dark.png")));
 	}
 
-	// create the main toolbar
-	ui->toolBar->layout()->setSpacing( 4 );
+	// create the main toolbar (48px sleek horizontal command bar)
+	ui->toolBar->layout()->setSpacing( 6 );
 	ui->toolBar->toggleViewAction()->setEnabled( false );
-	ui->toolBar->setFixedHeight( 82 );
+	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
+	ui->toolBar->setIconSize( QSize( 15, 15 ) );
+	ui->toolBar->setFixedHeight( 48 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
