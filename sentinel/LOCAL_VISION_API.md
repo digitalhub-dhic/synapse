@@ -26,7 +26,9 @@ in the JSON config.
    `auto_freeze` set to `false` until the endpoint and model have been validated
    against approved, labeled sample screens.
 2. Shadow mode sends at most one reduced image per computer per configured
-   interval. Results are for evaluation and do not create alerts or screenshots.
+   interval. At most two API requests run concurrently, and they run outside the
+   scan loop so a slow response cannot pause scans. Results are for evaluation
+   and do not create alerts or screenshots.
 3. Review alerts require a separate `ai_api_alerts_enabled` opt-in and two
    separate positive API evaluations by default. Rate-limited scan cycles keep a
    candidate pending for up to 35 seconds; an explicit negative result clears it.
