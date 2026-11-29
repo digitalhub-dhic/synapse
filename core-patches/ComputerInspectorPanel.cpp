@@ -561,7 +561,7 @@ void ComputerInspectorPanel::rebuildComputerTab()
 		eLayout->setSpacing( 8 );
 		eLayout->setAlignment( Qt::AlignCenter );
 
-		auto* eIcon = new QLabel( QStringLiteral( "ðŸ–¥" ), emptyCard );
+		auto* eIcon = new QLabel( QStringLiteral( "" ), emptyCard );
 		eIcon->setAlignment( Qt::AlignCenter );
 		eIcon->setStyleSheet( QStringLiteral( "font-size: 36px; color: #35C982; border: none; padding-bottom: 4px;" ) );
 
@@ -574,7 +574,7 @@ void ComputerInspectorPanel::rebuildComputerTab()
 		eDesc->setWordWrap( true );
 		eDesc->setStyleSheet( QStringLiteral( "font-size: 11px; color: #D4D4D8; border: none;" ) );
 
-		auto* btnGlobalSwitch = new QPushButton( tr( "ðŸŒ View Global Lab Stats" ), emptyCard );
+		auto* btnGlobalSwitch = new QPushButton( tr( "View Global Fleet" ), emptyCard );
 		btnGlobalSwitch->setFixedHeight( 32 );
 		btnGlobalSwitch->setCursor( Qt::PointingHandCursor );
 		btnGlobalSwitch->setStyleSheet( QStringLiteral(
@@ -627,7 +627,7 @@ void ComputerInspectorPanel::rebuildComputerTab()
 			const auto& ctrl = m_selectedInterfaces[i];
 			const QString cName = ctrl->computerName().isEmpty() ? tr( "Computer %1" ).arg( i + 1 ) : ctrl->computerName();
 			const QString status = ( ctrl->state() == ComputerControlInterface::State::Connected ) ? QStringLiteral( "Online" ) : QStringLiteral( "Offline" );
-			m_computerSelectorCombo->addItem( QStringLiteral( "ðŸ’» %1 (%2)" ).arg( cName, status ), i );
+			m_computerSelectorCombo->addItem( QStringLiteral( " %1 (%2)" ).arg( cName, status ), i );
 		}
 		m_computerSelectorCombo->addItem( tr( "ðŸ‘¥ All Selected (%1 Computers)" ).arg( m_selectedInterfaces.size() ), -1 );
 
@@ -705,7 +705,7 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* btnWOL = new QPushButton( tr( "Power On" ), powerCard );
 	auto* btnReboot = new QPushButton( tr( "Reboot" ), powerCard );
 	auto* btnPowerDown = new QPushButton( tr( "Shut Down" ), powerCard );
-	auto* btnTimed = new QPushButton( tr( "â± Timed Power Down" ), powerCard );
+	auto* btnTimed = new QPushButton( tr( "Timed Power Down" ), powerCard );
 
 	const QString actionBtnStyle = QStringLiteral(
 		"QPushButton {"
@@ -737,10 +737,10 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* freezeGrid = new QGridLayout();
 	freezeGrid->setSpacing( 6 );
 
-	auto* btnFreeze = new QPushButton( tr( "â„ï¸ Freeze Screen" ), freezeCard );
-	auto* btnTimedLock = new QPushButton( tr( "â±ï¸ Timed Lock" ), freezeCard );
-	auto* btnInputLock = new QPushButton( tr( "ðŸ”’ Lock Inputs Only" ), freezeCard );
-	auto* btnUnfreeze = new QPushButton( tr( "ðŸŸ¢ Unfreeze" ), freezeCard );
+	auto* btnFreeze = new QPushButton( tr( "Freeze Screen" ), freezeCard );
+	auto* btnTimedLock = new QPushButton( tr( "Timed Lock" ), freezeCard );
+	auto* btnInputLock = new QPushButton( tr( "Lock Inputs Only" ), freezeCard );
+	auto* btnUnfreeze = new QPushButton( tr( "Unfreeze" ), freezeCard );
 
 	for( auto* b : { btnFreeze, btnTimedLock, btnInputLock, btnUnfreeze } )
 	{
@@ -765,8 +765,8 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* remoteGrid = new QGridLayout();
 	remoteGrid->setSpacing( 6 );
 
-	auto* btnRemoteCtrl = new QPushButton( tr( "ðŸ–¥ Remote Control" ), remoteCard );
-	auto* btnRemoteView = new QPushButton( tr( "ðŸ‘ Remote View" ), remoteCard );
+	auto* btnRemoteCtrl = new QPushButton( tr( "Remote Control" ), remoteCard );
+	auto* btnRemoteView = new QPushButton( tr( "Remote View" ), remoteCard );
 
 	for( auto* b : { btnRemoteCtrl, btnRemoteView } )
 	{
@@ -787,9 +787,9 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* toolsGrid = new QGridLayout();
 	toolsGrid->setSpacing( 6 );
 
-	auto* btnMsg = new QPushButton( tr( "ðŸ’¬ Send Message" ), toolsCard );
-	auto* btnFiles = new QPushButton( tr( "ðŸ“ Distribute Files" ), toolsCard );
-	auto* btnLogoff = new QPushButton( tr( "ðŸšª Log Off User" ), toolsCard );
+	auto* btnMsg = new QPushButton( tr( "Send Message" ), toolsCard );
+	auto* btnFiles = new QPushButton( tr( "Distribute Files" ), toolsCard );
+	auto* btnLogoff = new QPushButton( tr( "Log Off User" ), toolsCard );
 
 	for( auto* b : { btnMsg, btnFiles, btnLogoff } )
 	{
