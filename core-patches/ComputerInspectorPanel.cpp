@@ -342,82 +342,84 @@ QWidget* ComputerInspectorPanel::createGlobalTabWidget()
 	layout->addWidget( m_globalCountdownsContainer );
 	rebuildGlobalTab();
 
-	// B. "Quick Stats" Card
-	auto* statsCard = new QFrame( container );
-	statsCard->setStyleSheet( QStringLiteral(
-		"QFrame {"
-		"   background-color: #191B20; border: 1px solid #252830; border-radius: 6px; padding: 6px;"
-		"}"
-	) );
-	auto* statsLayout = new QVBoxLayout( statsCard );
-	statsLayout->setContentsMargins( 10, 8, 10, 8 );
-	statsLayout->setSpacing( 6 );
+	// B. "Fleet Overview" 2x2 Stat Tiles (continuous surface, no harsh outer box)
+	auto* statsSection = new QWidget( container );
+	auto* statsLayout = new QVBoxLayout( statsSection );
+	statsLayout->setContentsMargins( 10, 4, 10, 10 );
+	statsLayout->setSpacing( 8 );
 
-	auto* statsTitle = new QLabel( tr( "QUICK STATS" ), statsCard );
-	statsTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 700; color: #D4D4D8; border: none; letter-spacing: 0.5px;" ) );
+	auto* statsTitle = new QLabel( tr( "FLEET OVERVIEW" ), statsSection );
+	statsTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 600; color: #9298A2; letter-spacing: 0.6px;" ) );
 	statsLayout->addWidget( statsTitle );
 
-	auto addStatRow = [&]( const QString& labelText, QLabel*& valLabel, const QString& valColor ) {
-		auto* row = new QHBoxLayout();
-		row->setSpacing( 8 );
+	auto* statsGrid = new QGridLayout();
+	statsGrid->setSpacing( 8 );
 
-		auto* nameLbl = new QLabel( labelText, statsCard );
-		nameLbl->setStyleSheet( QStringLiteral( "font-size: 11px; color: #D4D4D8; border: none;" ) );
+	auto addStatTile = [&]( int r, int c, const QString& labelText, QLabel*& valLabel, const QString& valColor ) {
+		auto* tile = new QFrame( statsSection );
+		tile->setFixedHeight( 58 );
+		tile->setStyleSheet( QStringLiteral( "QFrame { background-color: #191B20; border: none; border-radius: 7px; }" ) );
+		auto* tl = new QVBoxLayout( tile );
+		tl->setContentsMargins( 10, 8, 10, 8 );
+		tl->setSpacing( 2 );
 
-		valLabel = new QLabel( QStringLiteral( "0" ), statsCard );
-		valLabel->setAlignment( Qt::AlignRight | Qt::AlignVCenter );
-		valLabel->setStyleSheet( QStringLiteral( "font-size: 11px; font-weight: bold; color: %1; border: none;" ).arg( valColor ) );
+		auto* nameLbl = new QLabel( labelText, tile );
+		nameLbl->setStyleSheet( QStringLiteral( "font-size: 10px; color: #9298A2; font-weight: 500;" ) );
 
-		row->addWidget( nameLbl );
-		row->addStretch( 1 );
-		row->addWidget( valLabel );
-		statsLayout->addLayout( row );
+		valLabel = new QLabel( QStringLiteral( "0" ), tile );
+		valLabel->setStyleSheet( QStringLiteral( "font-size: 18px; font-weight: 600; color: %1;" ).arg( valColor ) );
+
+		tl->addWidget( nameLbl );
+		tl->addWidget( valLabel );
+		statsGrid->addWidget( tile, r, c );
 	};
 
-	addStatRow( tr( "Total Workstations" ), m_statTotalVal, QStringLiteral( "#FAFAFA" ) );
-	addStatRow( tr( "Online Connected" ), m_statOnlineVal, QStringLiteral( "#35C982" ) );
-	addStatRow( tr( "Standby / Logon Screen" ), m_statIdleVal, QStringLiteral( "#E0A34A" ) );
-	addStatRow( tr( "Offline" ), m_statOfflineVal, QStringLiteral( "#B4B8C2" ) );
+	addStatTile( 0, 0, tr( "Total Devices" ), m_statTotalVal, QStringLiteral( "#FAFAFA" ) );
+	addStatTile( 0, 1, tr( "Online" ), m_statOnlineVal, QStringLiteral( "#35C982" ) );
+	addStatTile( 1, 0, tr( "Standby / Logon" ), m_statIdleVal, QStringLiteral( "#B7E34B" ) );
+	addStatTile( 1, 1, tr( "Offline" ), m_statOfflineVal, QStringLiteral( "#9298A2" ) );
+	statsLayout->addLayout( statsGrid );
 
-	layout->addWidget( statsCard );
+	layout->addWidget( statsSection );
 
-	// C. "Common Actions" Card
-	auto* actionsCard = new QFrame( container );
-	actionsCard->setStyleSheet( QStringLiteral(
-		"QFrame {"
-		"   background-color: #191B20; border: 1px solid #252830; border-radius: 6px; padding: 6px;"
-		"}"
-	) );
-	auto* actionsLayout = new QVBoxLayout( actionsCard );
-	actionsLayout->setContentsMargins( 10, 8, 10, 8 );
-	actionsLayout->setSpacing( 6 );
+	auto addSectionDivider = [&]() {
+		auto* div = new QFrame( container );
+		div->setFixedHeight( 1 );
+		div->setStyleSheet( QStringLiteral( "background-color: #252830; border: none;" ) );
+		layout->addWidget( div );
+	};
+	addSectionDivider();
 
-	auto* actionsTitle = new QLabel( tr( "COMMON ACTIONS" ), actionsCard );
-	actionsTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 700; color: #D4D4D8; border: none; letter-spacing: 0.5px;" ) );
+	// C. "Common Actions" (clean monochrome rows with subtle hover fill)
+	auto* actionsSection = new QWidget( container );
+	auto* actionsLayout = new QVBoxLayout( actionsSection );
+	actionsLayout->setContentsMargins( 10, 8, 10, 10 );
+	actionsLayout->setSpacing( 4 );
+
+	auto* actionsTitle = new QLabel( tr( "COMMON ACTIONS" ), actionsSection );
+	actionsTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 600; color: #9298A2; letter-spacing: 0.6px; margin-bottom: 2px;" ) );
 	actionsLayout->addWidget( actionsTitle );
 
-	auto addActionRow = [&]( const QString& iconText, const QString& titleText, const QString& featureName ) {
-		auto* btn = new QPushButton( actionsCard );
+	auto addActionRow = [&]( const QString& titleText, const QString& featureName ) {
+		auto* btn = new QPushButton( actionsSection );
 		btn->setFixedHeight( 30 );
 		btn->setCursor( Qt::PointingHandCursor );
 		btn->setStyleSheet( QStringLiteral(
 			"QPushButton {"
-			"   background-color: #191B20; border: 1px solid #252830; border-radius: 6px;"
+			"   background-color: transparent; border: 1px solid transparent; border-radius: 6px;"
 			"   padding: 0px 8px; text-align: left;"
 			"}"
-			"QPushButton:hover { background-color: #20232B; border-color: #35C982; }"
+			"QPushButton:hover { background-color: #191B20; border-color: #252830; }"
+			"QPushButton:pressed { background-color: #252830; }"
 		) );
 
 		auto* bLayout = new QHBoxLayout( btn );
 		bLayout->setContentsMargins( 6, 0, 6, 0 );
-		auto* ic = new QLabel( iconText, btn );
-		ic->setStyleSheet( QStringLiteral( "font-size: 11px; border: none; background: transparent;" ) );
 		auto* txt = new QLabel( titleText, btn );
-		txt->setStyleSheet( QStringLiteral( "font-size: 11px; font-weight: 500; color: #FAFAFA; border: none; background: transparent;" ) );
+		txt->setStyleSheet( QStringLiteral( "font-size: 11px; font-weight: 500; color: #E4E4E7; border: none; background: transparent;" ) );
 		auto* arr = new QLabel( QStringLiteral( "›" ), btn );
-		arr->setStyleSheet( QStringLiteral( "font-size: 13px; color: #B4B8C2; font-weight: bold; border: none; background: transparent;" ) );
+		arr->setStyleSheet( QStringLiteral( "font-size: 13px; color: #71717A; font-weight: 600; border: none; background: transparent;" ) );
 
-		bLayout->addWidget( ic );
 		bLayout->addWidget( txt );
 		bLayout->addStretch( 1 );
 		bLayout->addWidget( arr );
@@ -428,27 +430,23 @@ QWidget* ComputerInspectorPanel::createGlobalTabWidget()
 		actionsLayout->addWidget( btn );
 	};
 
-	addActionRow( QStringLiteral( "💬" ), tr( "Send Message to Fleet" ), QStringLiteral( "textmessage" ) );
-	addActionRow( QStringLiteral( "🌐" ), tr( "Open Website on Fleet" ), QStringLiteral( "openwebsite" ) );
-	addActionRow( QStringLiteral( "❄️" ), tr( "Freeze All Screens" ), QStringLiteral( "ScreenLock" ) );
-	addActionRow( QStringLiteral( "🔓" ), tr( "Unfreeze All Screens" ), QStringLiteral( "UnfreezeScreen" ) );
-	addActionRow( QStringLiteral( "⚡" ), tr( "Power On Fleet (WOL)" ), QStringLiteral( "poweron" ) );
+	addActionRow( tr( "Send Message to Fleet" ), QStringLiteral( "textmessage" ) );
+	addActionRow( tr( "Open Website on Fleet" ), QStringLiteral( "openwebsite" ) );
+	addActionRow( tr( "Freeze All Screens" ), QStringLiteral( "ScreenLock" ) );
+	addActionRow( tr( "Unfreeze All Screens" ), QStringLiteral( "UnfreezeScreen" ) );
+	addActionRow( tr( "Power On Fleet (WOL)" ), QStringLiteral( "poweron" ) );
 
-	layout->addWidget( actionsCard );
+	layout->addWidget( actionsSection );
+	addSectionDivider();
 
-	// D. "Network & Fleet Health" Card (eliminates empty space in Global Inspector)
-	auto* healthCard = new QFrame( container );
-	healthCard->setStyleSheet( QStringLiteral(
-		"QFrame {"
-		"   background-color: #191B20; border: 1px solid #252830; border-radius: 6px; padding: 6px;"
-		"}"
-	) );
+	// D. "Network & Fleet Health" (continuous section)
+	auto* healthCard = new QWidget( container );
 	auto* healthLayout = new QVBoxLayout( healthCard );
-	healthLayout->setContentsMargins( 10, 8, 10, 8 );
+	healthLayout->setContentsMargins( 10, 8, 10, 10 );
 	healthLayout->setSpacing( 6 );
 
 	auto* healthTitle = new QLabel( tr( "NETWORK & FLEET HEALTH" ), healthCard );
-	healthTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 700; color: #B4B8C2; border: none; letter-spacing: 0.5px;" ) );
+	healthTitle->setStyleSheet( QStringLiteral( "font-size: 10px; font-weight: 600; color: #9298A2; letter-spacing: 0.6px; margin-bottom: 2px;" ) );
 	healthLayout->addWidget( healthTitle );
 
 	auto addHealthRow = [&]( const QString& k, const QString& v, const QString& color ) {
