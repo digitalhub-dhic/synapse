@@ -119,20 +119,20 @@ public:
 		const bool isSelected = ( option.state & QStyle::State_Selected );
 		const bool isHovered = ( option.state & QStyle::State_MouseOver );
 
-		QRect rowRect = option.rect.adjusted( 4, 2, -4, -2 );
+		QRect rowRect = option.rect.adjusted( 4, 1, -4, -1 );
 
 		// 1. Draw rounded background pill
 		if( isSelected )
 		{
-			painter->setBrush( QColor(37, 40, 48) ); // #252830 WCAG AA selection
-			painter->setPen( QPen( QColor(250, 250, 250), 1 ) );
-			painter->drawRoundedRect( rowRect, 6, 6 );
+			painter->setBrush( QColor( 0x24, 0x2B, 0x19 ) ); // #242B19 lime-tinted selection
+			painter->setPen( QPen( QColor( 0x46, 0x55, 0x2A ), 1.0 ) ); // #46552A subtle border
+			painter->drawRoundedRect( rowRect, 5, 5 );
 		}
 		else if( isHovered )
 		{
-			painter->setBrush( QColor(250, 250, 250) ); // #191B20 elevated hover
-			painter->setPen( Qt::NoPen );
-			painter->drawRoundedRect( rowRect, 6, 6 );
+			painter->setBrush( QColor( 0x19, 0x1B, 0x20 ) ); // #191B20 elevated hover
+			painter->setPen( QPen( QColor( 0x25, 0x28, 0x30 ), 1.0 ) ); // #252830 border
+			painter->drawRoundedRect( rowRect, 5, 5 );
 		}
 
 		// Calculate indentation level
@@ -143,24 +143,45 @@ public:
 			++level;
 			p = p.parent();
 		}
-		int indent = option.rect.left() + 8 + ( level * 16 );
+		int indent = option.rect.left() + 8 + ( level * 14 );
 
 		const auto model = index.model();
 		const int childCount = model->rowCount( index );
 		const bool hasChildren = childCount > 0;
 
-		// 2. Expand/collapse chevron (single clean indicator on left)
+		// 2. Expand/collapse chevron (vector-drawn sharp indicator)
 		if( hasChildren )
 		{
 			const bool isExpanded = m_treeView ? m_treeView->isExpanded( index ) : false;
-			painter->setPen( isSelected ? QColor(250, 250, 250) : QColor(52, 52, 58) );
-			painter->setFont( QFont( QStringLiteral("Segoe UI"), 7, QFont::Bold ) );
-			QRect chevronRect( indent, option.rect.top() + (option.rect.height() - 16) / 2, 12, 16 );
-			painter->drawText( chevronRect, Qt::AlignCenter, isExpanded ? QStringLiteral("▼") : QStringLiteral("▶") );
-		}
-		indent += 14;
+			const int cy = option.rect.center().y();
+			painter->save();
+			painter->setRenderHint( QPainter::Antialiasing, true );
+			painter->setPen( Qt::NoPen );
+			painter->setBrush( isSelected ? QColor( 0xB7, 0xE3, 0x4B ) : ( isHovered ? QColor( 0xFA, 0xFA, 0xFA ) : QColor( 0x92, 0x98, 0xA2 ) ) );
 
-		// 2.5 Checkbox for every row (Location group and Computer)
+			if( isExpanded )
+			{
+				// Down chevron
+				QPolygonF poly;
+				poly << QPointF( indent + 2.0, cy - 2.0 )
+					 << QPointF( indent + 8.0, cy - 2.0 )
+					 << QPointF( indent + 5.0, cy + 2.5 );
+				painter->drawPolygon( poly );
+			}
+			else
+			{
+				// Right chevron
+				QPolygonF poly;
+				poly << QPointF( indent + 3.0, cy - 3.5 )
+					 << QPointF( indent + 7.5, cy )
+					 << QPointF( indent + 3.0, cy + 3.5 );
+				painter->drawPolygon( poly );
+			}
+			painter->restore();
+		}
+		indent += 12;
+
+		// 2.5 Checkbox for every row
 		const auto checkStateVal = index.data( Qt::CheckStateRole );
 		const int checkState = checkStateVal.isValid() ? checkStateVal.toInt() : static_cast<int>( Qt::Unchecked );
 		QRect cbRect( indent, option.rect.top() + (option.rect.height() - 14) / 2, 14, 14 );
@@ -201,9 +222,11 @@ public:
 		const bool isLocation = hasChildren || ( typeVal.isValid() && typeVal.value<NetworkObject::Type>() == NetworkObject::Type::Location );
 		painter->save();
 		painter->setRenderHint( QPainter::Antialiasing );
+		const QColor iconColor = isSelected ? QColor( 0xB7, 0xE3, 0x4B ) : ( isHovered ? QColor( 0xFA, 0xFA, 0xFA ) : QColor( 0x92, 0x98, 0xA2 ) );
+
 		if( isLocation )
 		{
-			QPen fPen( isSelected ? QColor( 0xF4, 0xF4, 0xF5 ) : QColor( 0x27, 0x27, 0x2A ), 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
+			QPen fPen( iconColor, 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
 			painter->setPen( fPen );
 			painter->setBrush( Qt::NoBrush );
 			QPainterPath fp;
@@ -218,7 +241,7 @@ public:
 		}
 		else
 		{
-			QPen mPen( isSelected ? QColor( 0xF4, 0xF4, 0xF5 ) : QColor( 0x25, 0x28, 0x30 ), 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
+			QPen mPen( iconColor, 1.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin );
 			painter->setPen( mPen );
 			painter->setBrush( Qt::NoBrush );
 			painter->drawRoundedRect( QRectF( iconRect.left() + 1.0, iconRect.top() + 2.0, 14.0, 9.0 ), 1.5, 1.5 );
@@ -226,7 +249,7 @@ public:
 			painter->drawLine( QPointF( iconRect.left() + 4.0, iconRect.top() + 14.0 ), QPointF( iconRect.left() + 12.0, iconRect.top() + 14.0 ) );
 		}
 		painter->restore();
-		indent += 22;
+		indent += 20;
 
 		// 4. Count pill badge on the far right
 		int rightLimit = option.rect.right() - 8;
@@ -235,23 +258,23 @@ public:
 			const QString countStr = QString::number( childCount );
 			QFont badgeFont( QStringLiteral("Segoe UI"), 9, QFont::DemiBold );
 			QFontMetrics bfm( badgeFont );
-			int badgeWidth = qMax( 26, bfm.horizontalAdvance( countStr ) + 12 );
-			int badgeHeight = 20;
+			int badgeWidth = qMax( 24, bfm.horizontalAdvance( countStr ) + 10 );
+			int badgeHeight = 18;
 			QRect badgeRect( rightLimit - badgeWidth, option.rect.top() + (option.rect.height() - badgeHeight) / 2, badgeWidth, badgeHeight );
 
 			if( isSelected )
 			{
-				painter->setBrush( QColor( 0xF4, 0xF4, 0xF5 ) );
-				painter->setPen( Qt::NoPen );
-				painter->drawRoundedRect( badgeRect, 10, 10 );
-				painter->setPen( Qt::white );
+				painter->setBrush( QColor( 0x24, 0x2B, 0x19 ) );
+				painter->setPen( QPen( QColor( 0x46, 0x55, 0x2A ), 1.0 ) );
+				painter->drawRoundedRect( badgeRect, 9, 9 );
+				painter->setPen( QColor( 0xB7, 0xE3, 0x4B ) );
 			}
 			else
 			{
-				painter->setBrush( QColor( 0x25, 0x28, 0x30 ) );
-				painter->setPen( QColor( 0x25, 0x28, 0x30 ) );
-				painter->drawRoundedRect( badgeRect, 10, 10 );
-				painter->setPen( QColor( 0xF4, 0xF4, 0xF5 ) );
+				painter->setBrush( QColor( 0x19, 0x1B, 0x20 ) );
+				painter->setPen( QPen( QColor( 0x25, 0x28, 0x30 ), 1.0 ) );
+				painter->drawRoundedRect( badgeRect, 9, 9 );
+				painter->setPen( QColor( 0x92, 0x98, 0xA2 ) );
 			}
 
 			painter->setFont( badgeFont );
@@ -264,7 +287,8 @@ public:
 		QRect textRect( indent, option.rect.top(), qMax( 10, rightLimit - indent ), option.rect.height() );
 		QFont textFont( QStringLiteral("Segoe UI"), 10, isSelected ? QFont::DemiBold : QFont::Medium );
 		painter->setFont( textFont );
-		painter->setPen( isSelected ? QColor(250, 250, 250) : QColor(250, 250, 250) );
+		const QColor textColor = isSelected ? QColor( 0xB7, 0xE3, 0x4B ) : ( isHovered ? QColor( 0xFA, 0xFA, 0xFA ) : QColor( 0xC5, 0xC9, 0xD1 ) );
+		painter->setPen( textColor );
 		painter->drawText( textRect, Qt::AlignVCenter | Qt::AlignLeft, painter->fontMetrics().elidedText( text, Qt::ElideRight, textRect.width() ) );
 
 		painter->restore();
@@ -306,7 +330,7 @@ ComputerSelectPanel::ComputerSelectPanel( ComputerManager& computerManager, QWid
 	headerLayout->addWidget( titleText );
 	headerLayout->addStretch();
 
-	auto* closeButton = new QPushButton( QStringLiteral( "✕" ), selectHeader );
+	auto* closeButton = new QPushButton( QStringLiteral("×"), selectHeader );
 	closeButton->setFixedSize( 22, 22 );
 	closeButton->setCursor( Qt::PointingHandCursor );
 	closeButton->setToolTip( tr( "Close Panel" ) );
@@ -333,6 +357,13 @@ ComputerSelectPanel::ComputerSelectPanel( ComputerManager& computerManager, QWid
 	ui->saveListButton->setText( tr( "Save computer list" ) );
 	ui->saveListButton->setFixedHeight( 28 );
 	ui->saveListButton->setCursor( Qt::PointingHandCursor );
+	ui->saveListButton->setStyleSheet( QStringLiteral(
+		"QPushButton {"
+		"   background-color: #191B20; border: 1px solid #252830; border-radius: 6px;"
+		"   color: #C5C9D1; font-size: 11px; font-weight: 500; margin: 0px 8px;"
+		"}"
+		"QPushButton:hover { background-color: #252830; border-color: #414751; color: #FAFAFA; }"
+	) );
 
 		setStyleSheet( QStringLiteral(
 		"ComputerSelectPanel, QWidget#ComputerSelectPanel {"
