@@ -15,6 +15,7 @@ import re
 import statistics
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
@@ -102,6 +103,7 @@ def evaluate_image(image_path, base_url, model, timeout, categories):
             {"type": "image_url", "image_url": {"url": data_url}},
         ]}],
         "stream": False,
+        "response_format": {"type": "json_object"},
         "temperature": 0,
         "max_tokens": 120,
     }
@@ -157,12 +159,17 @@ def main():
     parser.add_argument("--base-url", default="http://127.0.0.1:11435/v1")
     parser.add_argument("--model", default="qwen3.5:0.8b")
     parser.add_argument("--timeout", type=float, default=35.0)
+    parser.add_argument("--limit", type=int, help="Run only the first N labeled samples")
     args = parser.parse_args()
 
     try:
         base_url = validate_base_url(args.base_url)
         timeout = max(1.0, min(60.0, args.timeout))
         samples = load_samples(args.samples)
+        if args.limit is not None:
+            if args.limit < 1:
+                raise ValueError("--limit must be at least 1.")
+            samples = samples[:args.limit]
     except Exception as exc:
         print(f"Cannot start benchmark: {exc}", file=sys.stderr)
         return 2
@@ -176,7 +183,18 @@ def main():
             matrix[expected][predicted] += 1
             latencies.append(latency)
         except Exception as exc:
-            errors[type(exc).__name__] += 1
+            if isinstance(exc, urllib.error.URLError):
+                print("Local AI endpoint is unreachable. Check the SSH tunnel to JARVIS.", file=sys.stderr)
+                print(f"Connection reason: {exc.reason}", file=sys.stderr)
+                return 2
+            safe_value_errors = {
+                "Model response did not contain a JSON object",
+                "Model response JSON was not an object",
+            }
+            if isinstance(exc, ValueError) and str(exc) in safe_value_errors:
+                errors[str(exc)] += 1
+            else:
+                errors[type(exc).__name__] += 1
 
     total = len(samples)
     completed = sum(sum(counts.values()) for counts in matrix.values())

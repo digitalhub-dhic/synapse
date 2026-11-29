@@ -56,8 +56,10 @@ python C:\Users\administrator\projects\synapse\sentinel\benchmark_local_vision.p
 ```
 
 The report prints aggregate accuracy, a confusion matrix, latency statistics,
-and error counts. It does not change Sentinel settings. Run it only when the
-local Ollama tunnel is available and the approved sample set is ready.
+and error counts. It requests JSON output from the model; `--limit 1` can be
+used for a single-sample smoke check. It does not change Sentinel settings.
+Run it only when the local Ollama tunnel is available and the approved sample
+set is ready.
 
 This integration is not activated by default and has not been deployed to the
 Sentinel installation or student computers.

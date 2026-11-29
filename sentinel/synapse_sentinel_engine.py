@@ -581,6 +581,7 @@ class SynapseAISentinel:
                     {"type": "image_url", "image_url": {"url": data_url}},
                 ]}],
                 "stream": False,
+                "response_format": {"type": "json_object"},
                 "temperature": 0,
                 "max_tokens": 120,
             }
