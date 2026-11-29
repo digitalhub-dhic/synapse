@@ -702,9 +702,9 @@ void ComputerInspectorPanel::rebuildComputerTab()
 	auto* powerGrid = new QGridLayout();
 	powerGrid->setSpacing( 6 );
 
-	auto* btnWOL = new QPushButton( tr( "âš¡ Power On" ), powerCard );
-	auto* btnReboot = new QPushButton( tr( "ðŸ”„ Reboot" ), powerCard );
-	auto* btnPowerDown = new QPushButton( tr( "â» Shut Down" ), powerCard );
+	auto* btnWOL = new QPushButton( tr( "Power On" ), powerCard );
+	auto* btnReboot = new QPushButton( tr( "Reboot" ), powerCard );
+	auto* btnPowerDown = new QPushButton( tr( "Shut Down" ), powerCard );
 	auto* btnTimed = new QPushButton( tr( "â± Timed Power Down" ), powerCard );
 
 	const QString actionBtnStyle = QStringLiteral(
