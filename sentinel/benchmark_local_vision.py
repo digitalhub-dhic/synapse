@@ -35,6 +35,12 @@ CATEGORIES = (
 DISTRACTIONS = set(CATEGORIES[:4])
 
 
+class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not forward synthetic screenshot bodies outside the validated endpoint."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def validate_base_url(base_url):
     parsed = urllib.parse.urlparse(base_url.rstrip("/"))
     if parsed.scheme != "http" or not parsed.hostname or parsed.username or parsed.password:
@@ -118,7 +124,8 @@ def evaluate_image(image_path, base_url, model, timeout, categories):
     if key:
         request.add_header("Authorization", "Bearer " + key)
     started = time.monotonic()
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    opener = urllib.request.build_opener(NoRedirectHandler)
+    with opener.open(request, timeout=timeout) as response:
         result = json.loads(response.read().decode("utf-8"))
     content = result["choices"][0]["message"]["content"]
     parsed = parse_response_object(content)

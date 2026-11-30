@@ -90,6 +90,17 @@ DEFAULT_CONFIG = {
 LIVE_ALERTS_FILE = os.path.join(VIOLATIONS_DIR, "live_alerts.json")
 
 
+def is_auto_freeze_allowed(config, metrics):
+    """AI review candidates always require teacher review, even if other freezes are enabled."""
+    return bool(config.get("auto_freeze", False)) and metrics.get("ai_candidate") is not True
+
+
+class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Prevent private vision requests from forwarding image bodies to another host."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def load_config():
     if os.path.exists(CONFIG_FILE):
         try:
@@ -308,6 +319,7 @@ class SynapseAISentinel:
                 and self.config.get("detection_targets", {}).get(api_result.get("ai_api_category"), False)
             ):
                 metrics["confidence"] = 0.0  # VLM text output is not a calibrated probability.
+                metrics["ai_candidate"] = True
                 return True, f"AI API review candidate: {api_result['ai_api_category']}", metrics
 
         # Static document protection: If motion is nearly zero, ignore (coding, reading docs, writing)
@@ -378,6 +390,7 @@ class SynapseAISentinel:
                     and margin >= self.config.get("ai_min_margin", 0.08)
                 ):
                     metrics["confidence"] = max(0.0, min(1.0, best_similarity))
+                    metrics["ai_candidate"] = True
                     return True, f"AI review candidate: {best_label}", metrics
             except Exception as e:
                 logging.debug(f"ONNX inference fallback: {e}")
@@ -596,7 +609,8 @@ class SynapseAISentinel:
                 request.add_header("Authorization", "Bearer " + api_key)
             timeout = max(1.0, min(60.0, float(config.get("ai_api_timeout_seconds", 35.0))))
             started = time.monotonic()
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            opener = urllib.request.build_opener(NoRedirectHandler)
+            with opener.open(request, timeout=timeout) as response:
                 result = json.loads(response.read().decode("utf-8"))
             content = result["choices"][0]["message"]["content"]
             if isinstance(content, list):
@@ -774,7 +788,7 @@ class SynapseAISentinel:
                     if capture_error:
                         logging.error(f"Built-in Screenshot failed for {comp_name} ({ip}): {capture_error}")
                     conf = metrics.get("confidence", 0.78)
-                    if self.config.get("auto_freeze", False) and metrics.get("ai_api_misuse") is not True:
+                    if is_auto_freeze_allowed(self.config, metrics):
                         self.lock_computer(comp_name, ip, reason, evidence_path)
                         self.publish_live_alert(comp_name, ip, reason, evidence_path, conf, "LOCKED", capture_error)
                     else:
@@ -840,7 +854,7 @@ class SynapseAISentinel:
                     evidence_path, capture_error = self.capture_existing_screenshot(ip, comp_name, reason)
                     if capture_error:
                         logging.error(f"Built-in Screenshot failed for {comp_name} ({ip}): {capture_error}")
-                    if self.config.get("auto_freeze", False) and metrics.get("ai_api_misuse") is not True:
+                    if is_auto_freeze_allowed(self.config, metrics):
                         self.lock_computer(comp_name, ip, reason, evidence_path)
                         self.publish_live_alert(comp_name, ip, reason, evidence_path, 0.78, "LOCKED", capture_error)
                     else:
