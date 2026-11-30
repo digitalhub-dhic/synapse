@@ -28,68 +28,24 @@
 #include <QKeyEvent>
 #ifdef Q_OS_WIN
 #include <windows.h>
-#include <tlhelp32.h>
 
 static void setTaskManagerDisabled( bool disabled )
 {
-	// 1. HKCU Policy
+	Q_UNUSED( disabled );
+	// Task Manager termination and registry lock removed:
+	// Instructors/administrators require access to Task Manager.
 	HKEY hKey = nullptr;
-	if( RegCreateKeyExW( HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
-						 0, nullptr, 0, KEY_SET_VALUE, nullptr, &hKey, nullptr ) == ERROR_SUCCESS )
+	if( RegOpenKeyExW( HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+					   0, KEY_SET_VALUE, &hKey ) == ERROR_SUCCESS )
 	{
-		if( disabled )
-		{
-			DWORD val = 1;
-			RegSetValueExW( hKey, L"DisableTaskMgr", 0, REG_DWORD, reinterpret_cast<const BYTE*>( &val ), sizeof( val ) );
-		}
-		else
-		{
-			RegDeleteValueW( hKey, L"DisableTaskMgr" );
-		}
+		RegDeleteValueW( hKey, L"DisableTaskMgr" );
 		RegCloseKey( hKey );
 	}
-
-	// 2. HKLM Policy (requires admin / SYSTEM, which server has)
-	if( RegCreateKeyExW( HKEY_LOCAL_MACHINE, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
-						 0, nullptr, 0, KEY_SET_VALUE, nullptr, &hKey, nullptr ) == ERROR_SUCCESS )
+	if( RegOpenKeyExW( HKEY_LOCAL_MACHINE, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+					   0, KEY_SET_VALUE, &hKey ) == ERROR_SUCCESS )
 	{
-		if( disabled )
-		{
-			DWORD val = 1;
-			RegSetValueExW( hKey, L"DisableTaskMgr", 0, REG_DWORD, reinterpret_cast<const BYTE*>( &val ), sizeof( val ) );
-		}
-		else
-		{
-			RegDeleteValueW( hKey, L"DisableTaskMgr" );
-		}
+		RegDeleteValueW( hKey, L"DisableTaskMgr" );
 		RegCloseKey( hKey );
-	}
-
-	// 3. Terminate running taskmgr.exe if disabled
-	if( disabled )
-	{
-		HANDLE hSnap = CreateToolhelp32Snapshot( TH32CS_SNAPPROCESS, 0 );
-		if( hSnap != INVALID_HANDLE_VALUE )
-		{
-			PROCESSENTRY32W pe;
-			pe.dwSize = sizeof( pe );
-			if( Process32FirstW( hSnap, &pe ) )
-			{
-				do
-				{
-					if( _wcsicmp( pe.szExeFile, L"taskmgr.exe" ) == 0 )
-					{
-						HANDLE hProc = OpenProcess( PROCESS_TERMINATE, FALSE, pe.th32ProcessID );
-						if( hProc )
-						{
-							TerminateProcess( hProc, 0 );
-							CloseHandle( hProc );
-						}
-					}
-				} while( Process32NextW( hSnap, &pe ) );
-			}
-			CloseHandle( hSnap );
-		}
 	}
 }
 #endif

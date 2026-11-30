@@ -136,19 +136,13 @@ static LRESULT CALLBACK clientBlockKeyboardHookLL( int nCode, WPARAM wParam, LPA
 
 static void setTaskMgrDisabled( bool disable )
 {
-	DWORD val = disable ? 1 : 0;
+	Q_UNUSED( disable );
+	// Task Manager lock removed to allow opening Task Manager when needed.
 	HKEY hKey = nullptr;
-	if( RegCreateKeyExW( HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
-						 0, nullptr, 0, KEY_SET_VALUE, nullptr, &hKey, nullptr ) == ERROR_SUCCESS )
+	if( RegOpenKeyExW( HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+					   0, KEY_SET_VALUE, &hKey ) == ERROR_SUCCESS )
 	{
-		if( disable )
-		{
-			RegSetValueExW( hKey, L"DisableTaskMgr", 0, REG_DWORD, reinterpret_cast<const BYTE*>( &val ), sizeof( val ) );
-		}
-		else
-		{
-			RegDeleteValueW( hKey, L"DisableTaskMgr" );
-		}
+		RegDeleteValueW( hKey, L"DisableTaskMgr" );
 		RegCloseKey( hKey );
 	}
 }
