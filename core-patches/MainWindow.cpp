@@ -475,7 +475,9 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   color: #E2E5EB;"
 		"   font-weight: 500;"
 		"   font-size: 11px;"
-		"   padding: 0px 6px;"
+		"   padding: 0px 8px;"
+		"   min-width: 0px;"
+		"   max-width: 240px;"
 		"   min-height: 40px;"
 		"   max-height: 40px;"
 		"}"
@@ -1987,7 +1989,7 @@ void MainWindow::addFeaturesToToolBar()
 
 		auto btn = new ToolButton( richIcon,
 								   text,
-								   feature.displayNameActive(),
+								   QString(),
 								   feature.description(),
 								   feature.shortcut() );
 		btn->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );

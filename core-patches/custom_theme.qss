@@ -44,17 +44,17 @@ QToolBar QToolButton#qt_toolbar_ext_button {
 }
 
 QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {
-    background-color: #0F172A;
-    border: 1px solid #2A323D;
+    background-color: #222630;
+    border: 1px solid #383E4E;
     border-radius: 6px;
-    color: #E6EDF3;
+    color: #E2E5EB;
     font-weight: 500;
-    font-size: 9.5px;
-    padding: 3px 2px 2px 2px;
-    min-width: 56px;
-    max-width: 76px;
-    min-height: 46px;
-    max-height: 48px;
+    font-size: 11px;
+    padding: 0px 8px;
+    min-width: 0px;
+    max-width: 240px;
+    min-height: 40px;
+    max-height: 40px;
 }
 QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {
     background-color: #1F2630;
