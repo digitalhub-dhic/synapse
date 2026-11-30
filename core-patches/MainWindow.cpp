@@ -467,7 +467,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   background-color: #101114;"
 		"   border-bottom: 1px solid #252830;"
 		"   padding: 7px 12px;"
-		"   spacing: 4px;"
+		"   spacing: 6px;"
 		"}"
 		"QToolBar QToolButton#qt_toolbar_ext_button {"
 		"   qproperty-visible: false;"
@@ -478,15 +478,15 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {"
 		"   background-color: #222630;"
 		"   border: 1px solid #383E4E;"
-		"   border-radius: 6px;"
+		"   border-radius: 7px;"
 		"   color: #E2E5EB;"
-		"   font-weight: 500;"
-		"   font-size: 11px;"
-		"   padding: 0px 8px;"
-		"   min-width: 0px;"
-		"   max-width: 240px;"
-		"   min-height: 40px;"
-		"   max-height: 40px;"
+		"   font-weight: 600;"
+		"   font-size: 12px;"
+		"   padding: 0px 10px;"
+		"   min-width: 88px;"
+		"   max-width: 260px;"
+		"   min-height: 48px;"
+		"   max-height: 48px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
 		"   background-color: #2D3342;"
@@ -760,7 +760,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
-	ui->toolBar->setFixedHeight( 56 );
+	ui->toolBar->setFixedHeight( 64 );
 
 	// add widgets to status bar
 	auto* readyWidget = new QWidget( ui->statusBar );
@@ -1378,7 +1378,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 16, 16 ) );
-	ui->toolBar->setFixedHeight( 56 );
+	ui->toolBar->setFixedHeight( 64 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
@@ -2014,14 +2014,12 @@ void MainWindow::addFeaturesToToolBar()
 			btn->setProperty( "role", QStringLiteral("secondaryCommand") );
 		}
 		QFont btnMeasureFont = btn->font();
-		btnMeasureFont.setPixelSize( 11 );
+		btnMeasureFont.setPixelSize( 12 );
 		btnMeasureFont.setWeight( QFont::DemiBold );
-		btn->setIconSize( QSize( 16, 16 ) );
+		btn->setIconSize( QSize( 17, 17 ) );
 		const int textAdv = QFontMetrics( btnMeasureFont ).horizontalAdvance( text );
-		const int btnWidth = textAdv + 46;
-		btn->setMinimumWidth( btnWidth );
-		btn->setFixedHeight( 40 );
-		btn->setSizePolicy( QSizePolicy::Preferred, QSizePolicy::Fixed );
+		const int btnWidth = qMax( 92, textAdv + 58 );
+		btn->setFixedSize( btnWidth, 48 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
