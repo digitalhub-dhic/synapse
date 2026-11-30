@@ -228,21 +228,25 @@ def auto_heal_network():
 def enforce_system_policies(locked: bool):
     """
     Prevents bypass via:
-    1. Task Manager (DisableTaskMgr)
-    2. Fast User Switching / Switch User (HideFastUserSwitching)
+    1. Fast User Switching / Switch User (HideFastUserSwitching)
+    Note: Task Manager remains accessible so administrators/instructors can use it when needed.
     """
-    val = "1" if locked else "0"
     try:
-        # Disable/Enable Task Manager
+        # Ensure Task Manager is not disabled
         subprocess.run(
-            ["reg", "add", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System",
-             "/v", "DisableTaskMgr", "/t", "REG_DWORD", "/d", val, "/f"],
+            ["reg", "delete", r"HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System",
+             "/v", "DisableTaskMgr", "/f"],
+            capture_output=True, timeout=2, creationflags=0x08000000
+        )
+        subprocess.run(
+            ["reg", "delete", r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System",
+             "/v", "DisableTaskMgr", "/f"],
             capture_output=True, timeout=2, creationflags=0x08000000
         )
         # Hide Fast User Switching so student cannot switch accounts
         subprocess.run(
             ["reg", "add", r"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System",
-             "/v", "HideFastUserSwitching", "/t", "REG_DWORD", "/d", "1", "/f"],
+             "/v", "HideFastUserSwitching", "/t", "REG_DWORD", "/d", "1" if locked else "0", "/f"],
             capture_output=True, timeout=2, creationflags=0x08000000
         )
     except Exception:
