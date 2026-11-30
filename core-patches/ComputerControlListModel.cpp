@@ -624,7 +624,7 @@ QString ComputerControlListModel::computerStateDescription( const ComputerContro
 		return tr("Hostname could not be resolved");
 
 	case ComputerControlInterface::State::ServerNotRunning:
-		return tr( "DigiAgent Server unreachable or not running" );
+		return tr( "Synapse Server unreachable or not running" );
 
 	case ComputerControlInterface::State::AuthenticationFailed:
 		return tr( "Authentication failed or access denied" );

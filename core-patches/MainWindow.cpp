@@ -125,12 +125,10 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	auto* logo = new QLabel( m_headerToolBar );
 	logo->setFixedSize( 34, 34 );
 	logo->setAlignment( Qt::AlignCenter );
-	QPixmap logoPix( 28, 28 );
-	logoPix.fill( Qt::transparent );
-	{
-		QPainter lp( &logoPix );
+	auto drawSynapseEmblem = []( QPainter& lp, double size ) {
+		lp.save();
 		lp.setRenderHint( QPainter::Antialiasing );
-		lp.scale( 28.0 / 100.0, 28.0 / 100.0 );
+		lp.scale( size / 100.0, size / 100.0 );
 
 		// Left folded hexagonal bracket (<)
 		QPolygonF leftBracket;
@@ -138,9 +136,9 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 					<< QPointF( 13.0, 50.0 ) << QPointF( 27.0, 70.0 )
 					<< QPointF( 43.0, 70.0 ) << QPointF( 30.0, 50.0 );
 		lp.setPen( Qt::NoPen );
-		lp.setBrush( Qt::white );
+		lp.setBrush( QColor( 0xF4, 0xF4, 0xF5 ) );
 		lp.drawPolygon( leftBracket );
-		lp.setPen( QPen( QColor( 0xD1, 0xD5, 0xDB ), 1.8, Qt::SolidLine, Qt::RoundCap ) );
+		lp.setPen( QPen( QColor( 0xB7, 0xE3, 0x4B ), 2.0, Qt::SolidLine, Qt::RoundCap ) );
 		lp.drawLine( QPointF( 20.0, 40.0 ), QPointF( 35.0, 30.0 ) );
 
 		// Right folded hexagonal bracket (>)
@@ -149,33 +147,42 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 					 << QPointF( 87.0, 50.0 ) << QPointF( 73.0, 70.0 )
 					 << QPointF( 57.0, 70.0 ) << QPointF( 70.0, 50.0 );
 		lp.setPen( Qt::NoPen );
-		lp.setBrush( Qt::white );
+		lp.setBrush( QColor( 0xF4, 0xF4, 0xF5 ) );
 		lp.drawPolygon( rightBracket );
-		lp.setPen( QPen( QColor( 0xD1, 0xD5, 0xDB ), 1.8, Qt::SolidLine, Qt::RoundCap ) );
+		lp.setPen( QPen( QColor( 0xB7, 0xE3, 0x4B ), 2.0, Qt::SolidLine, Qt::RoundCap ) );
 		lp.drawLine( QPointF( 80.0, 60.0 ), QPointF( 65.0, 70.0 ) );
 
-		// Central pupil with upper-left crescent notch
+		// Central neon-lime pupil with upper-left crescent notch
 		lp.setPen( Qt::NoPen );
-		lp.setBrush( Qt::white );
+		lp.setBrush( QColor( 0xB7, 0xE3, 0x4B ) );
 		lp.drawEllipse( QPointF( 50.0, 50.0 ), 10.5, 10.5 );
-		lp.setBrush( QColor( 0x18, 0x18, 0x1B ) );
+		lp.setBrush( QColor( 0x19, 0x1B, 0x20 ) );
 		lp.drawEllipse( QPointF( 45.2, 45.2 ), 4.6, 4.6 );
+		lp.restore();
+	};
+
+	QPixmap logoPix( 28, 28 );
+	logoPix.fill( Qt::transparent );
+	{
+		QPainter lp( &logoPix );
+		drawSynapseEmblem( lp, 28.0 );
 	}
 	logo->setPixmap( logoPix );
 	{
-		QPixmap winPix( 64, 64 );
-		winPix.fill( Qt::transparent );
-		QPainter wp( &winPix );
-		wp.setRenderHint( QPainter::Antialiasing );
-		wp.setPen( Qt::NoPen );
-		wp.setBrush( QColor( 0x18, 0x18, 0x1B ) );
-		wp.drawRoundedRect( QRectF( 2.0, 2.0, 60.0, 60.0 ), 14.0, 14.0 );
-		wp.drawPixmap( QRect( 4, 4, 56, 56 ), logoPix.scaled( 56, 56, Qt::KeepAspectRatio, Qt::SmoothTransformation ) );
-
 		QIcon appWinIcon;
-		appWinIcon.addPixmap( winPix );
-		appWinIcon.addPixmap( winPix.scaled( 16, 16, Qt::KeepAspectRatio, Qt::SmoothTransformation ) );
-		appWinIcon.addPixmap( winPix.scaled( 32, 32, Qt::KeepAspectRatio, Qt::SmoothTransformation ) );
+		for( int sz : { 16, 32, 64, 128 } )
+		{
+			QPixmap winPix( sz, sz );
+			winPix.fill( Qt::transparent );
+			QPainter wp( &winPix );
+			wp.setRenderHint( QPainter::Antialiasing );
+			wp.setPen( QPen( QColor( 0x25, 0x28, 0x30 ), qMax( 1.0, sz / 40.0 ) ) );
+			wp.setBrush( QColor( 0x19, 0x1B, 0x20 ) );
+			const double pad = sz * 0.04;
+			wp.drawRoundedRect( QRectF( pad, pad, sz - 2 * pad, sz - 2 * pad ), sz * 0.22, sz * 0.22 );
+			drawSynapseEmblem( wp, static_cast<double>( sz ) );
+			appWinIcon.addPixmap( winPix );
+		}
 		setWindowIcon( appWinIcon );
 		if( qApp )
 		{

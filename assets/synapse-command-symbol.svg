@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64">
   <title>Synapse Command Symbol</title>
-  <rect x="4" y="4" width="92" height="92" rx="22" fill="#18181B"/>
-  <polygon points="43,30 27,30 13,50 27,70 43,70 30,50" fill="#FFFFFF"/>
-  <line x1="20" y1="40" x2="35" y2="30" stroke="#D1D5DB" stroke-width="1.6"/>
-  <polygon points="57,30 73,30 87,50 73,70 57,70 70,50" fill="#FFFFFF"/>
-  <line x1="80" y1="60" x2="65" y2="70" stroke="#D1D5DB" stroke-width="1.6"/>
-  <circle cx="50" cy="50" r="10.5" fill="#FFFFFF"/>
-  <circle cx="45.2" cy="45.2" r="4.6" fill="#18181B"/>
+  <rect x="4" y="4" width="92" height="92" rx="22" fill="#191B20" stroke="#252830" stroke-width="1.6"/>
+  <polygon points="43,30 27,30 13,50 27,70 43,70 30,50" fill="#F4F4F5"/>
+  <line x1="20" y1="40" x2="35" y2="30" stroke="#B7E34B" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="57,30 73,30 87,50 73,70 57,70 70,50" fill="#F4F4F5"/>
+  <line x1="80" y1="60" x2="65" y2="70" stroke="#B7E34B" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="10.5" fill="#B7E34B"/>
+  <circle cx="45.2" cy="45.2" r="4.6" fill="#191B20"/>
 </svg>

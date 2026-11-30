@@ -133,9 +133,9 @@ QStringList discoverLocalDigiAgentComputers( QWidget* parent )
 	QThreadPool threadPool;
 	threadPool.setMaxThreadCount( qBound( 8, QThread::idealThreadCount() * 4, 32 ) );
 	QFutureWatcher<QStringList> watcher;
-	QProgressDialog progress( QObject::tr( "Searching the local network for DigiAgent computers..." ),
+	QProgressDialog progress( QObject::tr( "Searching the local network for Synapse computers..." ),
 							  QString(), 0, addresses.size(), parent );
-	progress.setWindowTitle( QObject::tr( "DigiAgent discovery" ) );
+	progress.setWindowTitle( QObject::tr( "Synapse discovery" ) );
 	progress.setWindowModality( Qt::WindowModal );
 	progress.setMinimumDuration( 0 );
 	progress.setCancelButton( nullptr );
@@ -301,8 +301,8 @@ bool RemoteAccessFeaturePlugin::startFeature( VeyonMasterInterface& master, cons
 			const auto discoveredComputers = discoverLocalDigiAgentComputers( master.mainWindow() );
 			if( discoveredComputers.isEmpty() )
 			{
-				QMessageBox::information( master.mainWindow(), tr( "DigiAgent discovery" ),
-									  tr( "No DigiAgent computers were found. Make sure the DigiAgent service "
+				QMessageBox::information( master.mainWindow(), tr( "Synapse discovery" ),
+									  tr( "No Synapse computers were found. Make sure the Synapse service "
 									  "is running and reachable on the local network." ) );
 				return false;
 			}
