@@ -129,7 +129,7 @@ ScreenshotManagementPanel::ScreenshotManagementPanel( QWidget *parent ) :
 		"}"
 		"QPushButton#deleteBtn:hover {"
 		"   background-color: #7F1D1D;"
-		"   color: #191B20;"
+		"   color: #FFFFFF;"
 		"}"
 	) );
 

@@ -1212,7 +1212,7 @@ QWidget* ComputerInspectorPanel::createActiveOperationSummaryCard( QWidget* pare
 		"   background-color: #20232B; color: #FAFAFA; font-size: 11px; font-weight: 500;"
 		"   border: 1px solid #252830; border-radius: 5px; padding: 3px 6px; min-height: 24px;"
 		"}"
-		"QPushButton:hover { background-color: #252830; border-color: #D4D4D8; color: #191B20; }"
+		"QPushButton:hover { background-color: #252830; border-color: #D4D4D8; color: #FAFAFA; }"
 	);
 
 	for( auto* b : { btnM1, btnP1 } )
@@ -1429,7 +1429,7 @@ QWidget* ComputerInspectorPanel::createCountdownCard( QWidget* parent, const Cou
 		"   background-color: #20232B; color: #FAFAFA; font-size: 11px; font-weight: 500;"
 		"   border: 1px solid #252830; border-radius: 5px; padding: 3px 6px; min-height: 24px;"
 		"}"
-		"QPushButton:hover { background-color: #252830; border-color: #D4D4D8; color: #191B20; }"
+		"QPushButton:hover { background-color: #252830; border-color: #D4D4D8; color: #FAFAFA; }"
 	);
 	btnDec->setStyleSheet( btnSubStyle );
 	btnInc->setStyleSheet( btnSubStyle );

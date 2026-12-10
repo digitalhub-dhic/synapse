@@ -593,7 +593,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QStatusBar QToolButton:hover, QWidget#panelButtons QToolButton:hover {"
 		"   background-color: #20232B;"
 		"   border-color: #343844;"
-		"   color: #191B20;"
+		"   color: #FAFAFA;"
 		"}"
 		"QStatusBar QToolButton:checked, QWidget#panelButtons QToolButton:checked {"
 		"   background-color: #FAFAFA;"
@@ -661,11 +661,11 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"}"
 		"QTreeView::item:hover, QListView::item:hover {"
 		"   background-color: #20232B;"
-		"   color: #191B20;"
+		"   color: #FFFFFF;"
 		"}"
 		"QTreeView::item:selected, QListView::item:selected {"
 		"   background-color: #163323;"
-		"   color: #191B20;"
+		"   color: #FFFFFF;"
 		"   font-weight: 600;"
 		"}"
 		"QHeaderView::section {"
@@ -686,7 +686,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QPushButton:hover {"
 		"   background-color: #20232B;"
 		"   border-color: #343844;"
-		"   color: #191B20;"
+		"   color: #FFFFFF;"
 		"}"
 		"QPushButton:checked { background: #242E18; color: #B7E34B; font-weight: bold; border: 1px solid #587326; }"
 		"QScrollBar:vertical {"
@@ -804,7 +804,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->autoAdjustComputerIconSizeButton->show();
 	ui->autoAdjustComputerIconSizeButton->setStyleSheet( QStringLiteral(
 		"QToolButton { background: #191B20; border: 1px solid #252830; border-radius: 4px; color: #D4D4D8; font-size: 10px; font-weight: 600; padding: 2px 6px; }"
-		"QToolButton:hover { border-color: #20232B; color: #191B20; }"
+		"QToolButton:hover { border-color: #343844; color: #FAFAFA; }"
 		"QToolButton:checked { background: #242E18; color: #B7E34B; border: 1px solid #587326; }"
 	) );
 	ui->gridSizeSlider->show();
@@ -1168,8 +1168,8 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   background: #191B20; border: 1px solid #252830; border-radius: 4px;"
 		"   color: #D4D4D8; font-size: 11px; font-weight: 600; padding: 2px 8px; margin: 1px 2px;"
 		"}"
-		"QToolButton:hover { background: #20232B; border-color: #20232B; color: #FAFAFA; }"
-		"QToolButton:checked { background: #252830; border-color: #20232B; color: #191B20; font-weight: bold; }"
+		"QToolButton:hover { background: #20232B; border-color: #343844; color: #FAFAFA; }"
+		"QToolButton:checked { background: #242E18; border-color: #587326; color: #B7E34B; font-weight: bold; }"
 	) );
 	ui->panelButtons->layout()->addWidget( inspectorPanelButton );
 
