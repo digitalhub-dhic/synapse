@@ -742,12 +742,12 @@ void ComputerInspectorPanel::rebuildComputerTab()
 		m_computerSelectorCombo->setFixedHeight( 28 );
 		m_computerSelectorCombo->setStyleSheet( QStringLiteral(
 			"QComboBox {"
-			"   background-color: #191B20; border: 1px solid #252830; border-radius: 6px;"
+			"   background-color: #181D22; border: 1px solid #2A3139; border-radius: 6px;"
 			"   color: #FAFAFA; font-size: 11px; font-weight: 600; padding: 2px 8px;"
 			"}"
 			"QComboBox::drop-down { border: none; width: 20px; }"
 			"QComboBox QAbstractItemView {"
-			"   background-color: #191B20; color: #FAFAFA; selection-background-color: #35C982; border: 1px solid #252830;"
+			"   background-color: #14181E; color: #FAFAFA; selection-background-color: #172610; selection-color: #B7E34B; border: 1px solid #2A3139;"
 			"}"
 		) );
 
@@ -838,10 +838,10 @@ void ComputerInspectorPanel::rebuildComputerTab()
 
 	const QString actionBtnStyle = QStringLiteral(
 		"QPushButton {"
-		"   background: #191B20; border: 1px solid #252830; border-radius: 6px;"
+		"   background: #181D22; border: 1px solid #2A3139; border-radius: 6px;"
 		"   font-size: 11px; font-weight: 500; color: #FAFAFA; padding: 4px 6px; min-height: 26px;"
 		"}"
-		"QPushButton:hover { background: #252830; border-color: #35C982; }"
+		"QPushButton:hover { background: #222930; border-color: #7CE01A; }"
 	);
 	for( auto* b : { btnWOL, btnReboot, btnPowerDown, btnTimed } )
 	{
@@ -1209,10 +1209,10 @@ QWidget* ComputerInspectorPanel::createActiveOperationSummaryCard( QWidget* pare
 
 	const QString adjBtnStyle = QStringLiteral(
 		"QPushButton {"
-		"   background-color: #20232B; color: #FAFAFA; font-size: 11px; font-weight: 500;"
-		"   border: 1px solid #252830; border-radius: 5px; padding: 3px 6px; min-height: 24px;"
+		"   background-color: #1A1F24; color: #FAFAFA; font-size: 11px; font-weight: 500;"
+		"   border: 1px solid #2A3139; border-radius: 5px; padding: 3px 6px; min-height: 24px;"
 		"}"
-		"QPushButton:hover { background-color: #252830; border-color: #D4D4D8; color: #FAFAFA; }"
+		"QPushButton:hover { background-color: #242B33; border-color: #7CE01A; color: #FAFAFA; }"
 	);
 
 	for( auto* b : { btnM1, btnP1 } )
@@ -1235,10 +1235,10 @@ QWidget* ComputerInspectorPanel::createActiveOperationSummaryCard( QWidget* pare
 	btnCancelAll->setCursor( Qt::PointingHandCursor );
 	btnCancelAll->setStyleSheet( QStringLiteral(
 		"QPushButton {"
-		"   background-color: #F87171; color: #191B20; font-weight: 600; font-size: 11px;"
-		"   border: none; border-radius: 5px; padding: 4px 8px; min-height: 26px;"
+		"   background-color: #B91C1C; color: #FFFFFF; font-weight: 600; font-size: 11px;"
+		"   border: 1px solid #EF4444; border-radius: 6px; padding: 4px 8px; min-height: 26px;"
 		"}"
-		"QPushButton:hover { background-color: #EF4444; }"
+		"QPushButton:hover { background-color: #DC2626; }"
 	) );
 	btnCancelAll->setToolTip( tr( "Cancel power down and abort shutdown on all computers" ) );
 	connect( btnCancelAll, &QPushButton::clicked, this, [this]() { cancelAllCountdowns(); } );
@@ -1426,10 +1426,10 @@ QWidget* ComputerInspectorPanel::createCountdownCard( QWidget* parent, const Cou
 
 	const QString btnSubStyle = QStringLiteral(
 		"QPushButton {"
-		"   background-color: #20232B; color: #FAFAFA; font-size: 11px; font-weight: 500;"
-		"   border: 1px solid #252830; border-radius: 5px; padding: 3px 6px; min-height: 24px;"
+		"   background-color: #1A1F24; color: #FAFAFA; font-size: 11px; font-weight: 500;"
+		"   border: 1px solid #2A3139; border-radius: 5px; padding: 3px 6px; min-height: 24px;"
 		"}"
-		"QPushButton:hover { background-color: #252830; border-color: #D4D4D8; color: #FAFAFA; }"
+		"QPushButton:hover { background-color: #242B33; border-color: #7CE01A; color: #FAFAFA; }"
 	);
 	btnDec->setStyleSheet( btnSubStyle );
 	btnInc->setStyleSheet( btnSubStyle );
@@ -1445,10 +1445,10 @@ QWidget* ComputerInspectorPanel::createCountdownCard( QWidget* parent, const Cou
 	btnCancel->setCursor( Qt::PointingHandCursor );
 	btnCancel->setStyleSheet( QStringLiteral(
 		"QPushButton {"
-		"   background-color: #F87171; color: #191B20; font-weight: 600; font-size: 11px;"
-		"   border: none; border-radius: 5px; padding: 4px 8px; min-height: 26px;"
+		"   background-color: #B91C1C; color: #FFFFFF; font-weight: 600; font-size: 11px;"
+		"   border: 1px solid #EF4444; border-radius: 6px; padding: 4px 8px; min-height: 26px;"
 		"}"
-		"QPushButton:hover { background-color: #EF4444; }"
+		"QPushButton:hover { background-color: #DC2626; }"
 	) );
 	layout->addWidget( btnCancel );
 

@@ -156,10 +156,10 @@ bool TextMessageFeaturePlugin::handleFeatureMessage( VeyonWorkerInterface& worke
 		messageBox->setTextFormat( Qt::RichText );
 		messageBox->setTextInteractionFlags( Qt::TextBrowserInteraction | Qt::TextSelectableByKeyboard );
 		messageBox->setStyleSheet( QStringLiteral(
-			"QMessageBox { background-color: #191B20; color: #F4F4F5; border: 1px solid #252830; }"
-			"QLabel { color: #F4F4F5; font-size: 13px; }"
-			"QPushButton { background-color: #B7E34B; color: #101114; border: none; border-radius: 6px; padding: 6px 18px; font-weight: 600; min-width: 72px; }"
-			"QPushButton:hover { background-color: #C7EE62; }"
+			"QMessageBox { background-color: #111518; color: #FAFAFA; border: 1px solid #2A3139; }"
+			"QLabel { color: #FAFAFA; font-size: 13px; }"
+			"QPushButton { background-color: #7CE01A; color: #090D07; border: 1px solid #9EF83C; border-radius: 6px; padding: 6px 18px; font-weight: 700; min-width: 72px; }"
+			"QPushButton:hover { background-color: #8DF028; }"
 		) );
 		messageBox->setAttribute( Qt::WA_DeleteOnClose );
 		messageBox->show();

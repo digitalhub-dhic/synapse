@@ -339,7 +339,7 @@ ComputerSelectPanel::ComputerSelectPanel( ComputerManager& computerManager, QWid
 		"   background: transparent; border: none; border-radius: 4px;"
 		"   color: #D4D4D8; font-size: 11px; font-weight: bold; padding: 0px;"
 		"}"
-		"QPushButton:hover { background: #F87171; color: #191B20; }"
+		"QPushButton:hover { background: #DC2626; color: #FFFFFF; }"
 	) );
 	connect( closeButton, &QPushButton::clicked, this, [this]() {
 		this->hide();

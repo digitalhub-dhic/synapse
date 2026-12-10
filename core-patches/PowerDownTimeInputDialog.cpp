@@ -77,12 +77,12 @@ PowerDownTimeInputDialog::PowerDownTimeInputDialog( QWidget *parent, int compute
 		countText = tr( "%1 computers selected" ).arg( m_computerCount );
 	}
 	auto* countLabel = new QLabel( countText, this );
-	countLabel->setStyleSheet( QStringLiteral( "font-size: 12px; font-weight: 600; color: #38BDF8; padding-bottom: 2px;" ) );
+	countLabel->setStyleSheet( QStringLiteral( "font-size: 12px; font-weight: 600; color: #B7E34B; padding-bottom: 2px;" ) );
 	mainLayout->addWidget( countLabel );
 
 	auto* divider1 = new QFrame( this );
 	divider1->setFrameShape( QFrame::HLine );
-	divider1->setStyleSheet( QStringLiteral( "background-color: #20232B; max-height: 1px; border: none;" ) );
+	divider1->setStyleSheet( QStringLiteral( "background-color: #222830; max-height: 1px; border: none;" ) );
 	mainLayout->addWidget( divider1 );
 
 	auto* promptLabel = new QLabel( tr( "Shutdown after:" ), this );
@@ -112,17 +112,17 @@ PowerDownTimeInputDialog::PowerDownTimeInputDialog( QWidget *parent, int compute
 
 	auto* divider2 = new QFrame( this );
 	divider2->setFrameShape( QFrame::HLine );
-	divider2->setStyleSheet( QStringLiteral( "background-color: #20232B; max-height: 1px; border: none;" ) );
+	divider2->setStyleSheet( QStringLiteral( "background-color: #222830; max-height: 1px; border: none;" ) );
 	mainLayout->addWidget( divider2 );
 
 	mainLayout->addWidget( ui->buttonBox );
 
 	setStyleSheet( QStringLiteral(
 		"QDialog {"
-		"   background-color: #191B20;"
+		"   background-color: #111518;"
 		"   color: #FAFAFA;"
-		"   border: 1px solid #252830;"
-		"   border-radius: 10px;"
+		"   border: 1px solid #2A3139;"
+		"   border-radius: 12px;"
 		"}"
 		"QLabel {"
 		"   border: none;"
@@ -132,55 +132,52 @@ PowerDownTimeInputDialog::PowerDownTimeInputDialog( QWidget *parent, int compute
 		"   color: #D4D4D8;"
 		"   font-size: 12px;"
 		"   font-weight: 500;"
-		"   margin-left: 3px;"
+		"   margin-left: 4px;"
 		"   margin-right: 12px;"
 		"}"
 		"QSpinBox {"
-		"   background-color: #20232B;"
+		"   background-color: #181D22;"
 		"   color: #FAFAFA;"
-		"   border: 1px solid #252830;"
-		"   border-radius: 6px;"
-		"   padding: 2px 4px;"
+		"   border: 1px solid #2B333C;"
+		"   border-radius: 7px;"
+		"   padding: 2px 8px;"
 		"   font-size: 13px;"
 		"   font-weight: 600;"
-		"   min-width: 52px;"
-		"   max-width: 60px;"
-		"   min-height: 28px;"
-		"   max-height: 30px;"
+		"   min-width: 54px;"
+		"   max-width: 64px;"
+		"   min-height: 30px;"
+		"   max-height: 32px;"
 		"}"
 		"QSpinBox:focus {"
-		"   border-color: #38BDF8;"
-		"   background-color: #0D1626;"
+		"   border-color: #7CE01A;"
+		"   background-color: #0C1013;"
 		"}"
 		"QSpinBox::up-button, QSpinBox::down-button {"
-		"   width: 16px;"
-		"   background: #243044;"
-		"   border-left: 1px solid #252830;"
-		"}"
-		"QSpinBox::up-button:hover, QSpinBox::down-button:hover {"
-		"   background: #20232B;"
+		"   width: 0px;"
+		"   border: none;"
+		"   background: transparent;"
 		"}"
 		"QPushButton {"
-		"   background-color: #F87171;"
-		"   color: #191B20;"
+		"   background-color: #B91C1C;"
+		"   color: #FFFFFF;"
 		"   font-weight: 600;"
 		"   font-size: 12px;"
-		"   border: none;"
-		"   border-radius: 6px;"
+		"   border: 1px solid #EF4444;"
+		"   border-radius: 7px;"
 		"   padding: 6px 18px;"
-		"   min-width: 90px;"
+		"   min-width: 92px;"
 		"   min-height: 28px;"
 		"}"
-		"QPushButton:hover { background-color: #EF4444; }"
-		"QPushButton:disabled { background-color: #451A1A; color: #7F1D1D; }"
+		"QPushButton:hover { background-color: #DC2626; border-color: #F87171; }"
+		"QPushButton:disabled { background-color: #2D1619; color: #7F4449; border-color: #451A1A; }"
 		"QPushButton[text*=\"Cancel\"] {"
-		"   background-color: #20232B;"
+		"   background-color: #1A1F24;"
 		"   color: #D4D4D8;"
-		"   border: 1px solid #252830;"
+		"   border: 1px solid #2A3139;"
 		"   font-weight: 500;"
 		"   min-width: 80px;"
 		"}"
-		"QPushButton[text*=\"Cancel\"]:hover { background-color: #252830; color: #FAFAFA; }"
+		"QPushButton[text*=\"Cancel\"]:hover { background-color: #242B33; border-color: #3F4754; color: #FAFAFA; }"
 	) );
 
 	auto* okBtn = ui->buttonBox->button( QDialogButtonBox::Ok );

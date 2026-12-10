@@ -770,10 +770,10 @@ void PowerControlFeaturePlugin::displayShutdownTimeout( int shutdownTimeout )
 	m_clientShutdownDialog->setWindowTitle( tr( "Synapse Power Down" ) );
 	m_clientShutdownDialog->setFixedSize( 480, 180 );
 	m_clientShutdownDialog->setStyleSheet( QStringLiteral(
-		"QDialog { background-color: #0B1324; border: 2px solid #FAFAFA; border-radius: 12px; }"
+		"QDialog { background-color: #111518; border: 1px solid #7F2D36; border-radius: 12px; }"
 		"QLabel { color: #FAFAFA; font-size: 13px; font-weight: 500; font-family: 'Segoe UI', Arial, sans-serif; }"
-		"QProgressBar { background-color: #20232B; border: 1px solid #252830; border-radius: 4px; }"
-		"QProgressBar::chunk { background-color: #F87171; border-radius: 3px; }"
+		"QProgressBar { background-color: #181D22; border: 1px solid #2A3139; border-radius: 4px; }"
+		"QProgressBar::chunk { background-color: #EF4444; border-radius: 3px; }"
 	) );
 
 	if( auto* screen = QGuiApplication::primaryScreen() )

@@ -332,13 +332,13 @@ bool ScreenLockFeaturePlugin::startFeature( VeyonMasterInterface& master, const 
 		dialog.setWindowTitle( tr( "Timed Lock / Focus Session" ) );
 		dialog.setMinimumWidth( 400 );
 		dialog.setStyleSheet( QStringLiteral(
-			"QDialog { background-color: #191B20; color: #FAFAFA; }"
+			"QDialog { background-color: #111518; color: #FAFAFA; }"
 			"QLabel { color: #FAFAFA; font-size: 13px; }"
-			"QComboBox, QSpinBox { background-color: #20232B; color: #FAFAFA; border: 1px solid #252830; border-radius: 4px; padding: 6px 10px; font-size: 13px; }"
-			"QPushButton { background-color: #FAFAFA; color: #191B20; border: 1px solid #20232B; border-radius: 4px; padding: 7px 16px; font-weight: 600; font-size: 13px; }"
+			"QComboBox, QSpinBox { background-color: #181D22; color: #FAFAFA; border: 1px solid #2B333C; border-radius: 6px; padding: 6px 10px; font-size: 13px; }"
+			"QPushButton { background-color: #7CE01A; color: #090D07; border: 1px solid #9EF83C; border-radius: 6px; padding: 7px 16px; font-weight: 700; font-size: 13px; }"
 			"QPushButton:hover { background-color: #8DF028; color: #090D07; }"
-			"QPushButton#btnCancel { background-color: #20232B; color: #D4D4D8; border: 1px solid #252830; }"
-			"QPushButton#btnCancel:hover { background-color: #252830; color: #FAFAFA; }"
+			"QPushButton#btnCancel { background-color: #1A1F24; color: #D4D4D8; border: 1px solid #2A3139; font-weight: 600; }"
+			"QPushButton#btnCancel:hover { background-color: #242B33; color: #FAFAFA; }"
 		) );
 
 		auto* layout = new QVBoxLayout( &dialog );
