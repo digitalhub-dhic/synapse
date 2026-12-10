@@ -94,6 +94,12 @@ if (Test-Path "$targetDir\DigiAgentCore.dll") {
     Copy-Item -Path "$targetDir\DigiAgentCore.dll" -Destination "$backupDir\DigiAgentCore.dll" -Force
 }
 
+# Remove any legacy Users DENY ACE that would block installation/updates
+if (Test-Path $targetDir) {
+    & icacls.exe $targetDir /remove:d "BUILTIN\Users" /t /c /q *>$null
+    & icacls.exe $targetDir /grant "Administrators:(OI)(CI)F" /grant "SYSTEM:(OI)(CI)F" /t /c /q *>$null
+}
+
 # Stop client services cleanly
 Stop-Service -Name "DigiAgentService" -Force -ErrorAction SilentlyContinue
 Stop-Process -Name "digiagent-server" -Force -ErrorAction SilentlyContinue
@@ -126,12 +132,14 @@ try {
     }
 }
 
-# Anti-Tamper Security: Lock directory permissions
+# Anti-Tamper Security: Lock directory permissions without blocking Administrators/SYSTEM
 if (Test-Path $targetDir) {
-    & icacls.exe $targetDir /grant "Users:(OI)(CI)(RX)" /deny "Users:(DE,WDAC,WD,AD)" *>$null
+    & icacls.exe $targetDir /remove:d "BUILTIN\Users" /t /c /q *>$null
+    & icacls.exe $targetDir /inheritance:r /grant "SYSTEM:(OI)(CI)F" /grant "Administrators:(OI)(CI)F" /grant "Users:(OI)(CI)(RX)" *>$null
 }
 if (Test-Path "C:\ProgramData\DigiAgent") {
-    & icacls.exe "C:\ProgramData\DigiAgent" /grant "Users:(OI)(CI)(RX)" /deny "Users:(DE,WDAC,WD,AD)" *>$null
+    & icacls.exe "C:\ProgramData\DigiAgent" /remove:d "BUILTIN\Users" /t /c /q *>$null
+    & icacls.exe "C:\ProgramData\DigiAgent" /inheritance:r /grant "SYSTEM:(OI)(CI)F" /grant "Administrators:(OI)(CI)F" /grant "Users:(OI)(CI)(RX)" *>$null
 }
 
 # Cleanup staging
@@ -147,7 +155,7 @@ if ($swapSuccess) {
     Write-Host "[OK] Synapse Client successfully updated to version $latestVersion!"
 
     # Auto-Sync to GitHub if this machine hosts the repository
-    $gitSyncScript = "C:\Users\administrator\projects\synapse\sync_and_push_to_git.py"
+    $gitSyncScript = "C:\synapse\sync_and_push_to_git.py"
     if (Test-Path $gitSyncScript) {
         Write-Host "[*] Triggering automated Git synchronization and GitHub push..."
         Start-Process python -ArgumentList "`"$gitSyncScript`"" -WindowStyle Hidden
