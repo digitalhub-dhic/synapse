@@ -11,9 +11,11 @@ import subprocess
 import json
 from datetime import datetime
 
-REPO_DIR = r"C:\Users\administrator\projects\synapse"
+REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 BUILD_SRC_ROOT = r"C:\Users\administrator\Documents\Codex\2026-10-06\c-users-administrator-documents-veyon-4\work\DigiAgent-build"
 PROGRAM_FILES = r"C:\Program Files\DigiAgent"
+SENTINEL_DIR = r"C:\SynapseAISentinel"
+LINUX_DIR = r"C:\SynapseLinux"
 SERVER_SHARE = r"\\192.168.1.50\public\Synapse"
 
 # File mappings: (source_path, repo_dest_path)
@@ -101,6 +103,42 @@ SYNC_MAPPINGS = [
      os.path.join(REPO_DIR, r"deploy\2-Linux\BYOD\install-synapse-byod.sh")),
     (os.path.join(SERVER_SHARE, r"2-Linux\Lab\install-synapse-lab.sh"),
      os.path.join(REPO_DIR, r"deploy\2-Linux\Lab\install-synapse-lab.sh")),
+
+    # Sentinel (C:\SynapseAISentinel -> sentinel/)
+    (os.path.join(SENTINEL_DIR, "synapse_sentinel_engine.py"),
+     os.path.join(REPO_DIR, r"sentinel\synapse_sentinel_engine.py")),
+    (os.path.join(SENTINEL_DIR, "sentinel_daemon.py"),
+     os.path.join(REPO_DIR, r"sentinel\sentinel_daemon.py")),
+    (os.path.join(SENTINEL_DIR, "sentinel_config.json"),
+     os.path.join(REPO_DIR, r"sentinel\sentinel_config.json")),
+    (os.path.join(SENTINEL_DIR, "SynapseBYODGuard.py"),
+     os.path.join(REPO_DIR, r"sentinel\SynapseBYODGuard.py")),
+    (os.path.join(SENTINEL_DIR, "SynapseWatchdog.py"),
+     os.path.join(REPO_DIR, r"sentinel\SynapseWatchdog.py")),
+    (os.path.join(SENTINEL_DIR, "SynapseFleetDiscovery.py"),
+     os.path.join(REPO_DIR, r"sentinel\SynapseFleetDiscovery.py")),
+    (os.path.join(SENTINEL_DIR, "byod_fleet_manager.py"),
+     os.path.join(REPO_DIR, r"sentinel\byod_fleet_manager.py")),
+    (os.path.join(SENTINEL_DIR, r"templates\dashboard.html"),
+     os.path.join(REPO_DIR, r"sentinel\templates\dashboard.html")),
+    (os.path.join(SENTINEL_DIR, r"build_installer_lab\Synapse-Setup-Lab.nsi"),
+     os.path.join(REPO_DIR, r"sentinel\build_installer_lab\Synapse-Setup-Lab.nsi")),
+    (os.path.join(SENTINEL_DIR, r"build_installer_lab\installer_builder_lab.py"),
+     os.path.join(REPO_DIR, r"sentinel\build_installer_lab\installer_builder_lab.py")),
+
+    # Linux agent (C:\SynapseLinux -> linux/)
+    (os.path.join(LINUX_DIR, "synapse_linux_agent.py"),
+     os.path.join(REPO_DIR, r"linux\synapse_linux_agent.py")),
+    (os.path.join(LINUX_DIR, "install-agent.sh"),
+     os.path.join(REPO_DIR, r"linux\install-agent.sh")),
+    (os.path.join(LINUX_DIR, "run-synapse.sh"),
+     os.path.join(REPO_DIR, r"linux\run-synapse.sh")),
+    (os.path.join(LINUX_DIR, "agent.conf"),
+     os.path.join(REPO_DIR, r"linux\agent.conf")),
+    (os.path.join(LINUX_DIR, "synapse-agent.service"),
+     os.path.join(REPO_DIR, r"linux\synapse-agent.service")),
+    (os.path.join(LINUX_DIR, "synapse-command.desktop"),
+     os.path.join(REPO_DIR, r"linux\synapse-command.desktop")),
 ]
 
 def run_cmd(cmd_list, cwd=REPO_DIR):
@@ -127,7 +165,9 @@ def sync_files():
             else:
                 try:
                     with open(src, 'rb') as f1, open(dst, 'rb') as f2:
-                        if f1.read() != f2.read():
+                        b1 = f1.read().removeprefix(b'\xef\xbb\xbf').replace(b'\r\n', b'\n')
+                        b2 = f2.read().removeprefix(b'\xef\xbb\xbf').replace(b'\r\n', b'\n')
+                        if b1 != b2:
                             should_copy = True
                 except Exception:
                     should_copy = True

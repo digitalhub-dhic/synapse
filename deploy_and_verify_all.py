@@ -10,7 +10,7 @@ STAGE_DIR = r"C:\Users\administrator\Documents\Codex\2026-10-06\c-users-administ
 BYOD_SETUP = r"C:\SynapseAISentinel\build_installer\dist\Synapse-Setup-BYOD.exe"
 LAB_SETUP = r"C:\SynapseAISentinel\build_installer_lab\dist\Synapse-Setup-Lab.exe"
 SERVER_SHARE = r"\\192.168.1.50\public\Synapse"
-REPO_DIR = r"C:\Users\administrator\projects\synapse"
+REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def get_sha256(path):
     h = hashlib.sha256()

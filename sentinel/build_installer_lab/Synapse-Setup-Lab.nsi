@@ -43,6 +43,7 @@ Section "MainSection" SEC01
     DetailPrint "Tagging Client Type (Lab Domain Computer)..."
     WriteRegDWORD HKLM "SOFTWARE\DigiAgent" "IsBYOD" 0
     WriteRegStr HKLM "SOFTWARE\DigiAgent" "ClientType" "LAB"
+    WriteRegStr HKLM "SOFTWARE\DigiAgent" "TargetGroup" "Lab Pool"
     WriteRegStr HKLM "SOFTWARE\Policies\Synapse" "DeviceRole" "LAB"
 
     IfSilent skip_msgbox

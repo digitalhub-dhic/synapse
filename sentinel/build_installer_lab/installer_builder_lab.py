@@ -144,40 +144,44 @@ def run_installation():
     return True
 
 if __name__ == "__main__":
+    silent = any(arg.strip().upper() in ["/S", "-S", "/SILENT", "--SILENT", "-SILENT", "/Q", "-Q", "/QUIET", "--QUIET"] for arg in sys.argv)
     if not is_admin():
         try:
             ctypes.windll.shell32.ShellExecuteW(
-                None, "runas", sys.executable, " ".join(f'"{a}"' for a in sys.argv), None, 1
+                None, "runas", sys.executable, " ".join(f'"{a}"' for a in sys.argv), None, 0 if silent else 1
             )
             sys.exit(0)
         except Exception:
-            root = tk.Tk()
-            root.withdraw()
-            messagebox.showerror("Administrator Required", "Please right-click and select 'Run as administrator'.")
+            if not silent:
+                root = tk.Tk()
+                root.withdraw()
+                messagebox.showerror("Administrator Required", "Please right-click and select 'Run as administrator'.")
             sys.exit(1)
 
-    root = tk.Tk()
-    root.withdraw()
-
-    confirm = messagebox.askyesno(
-        "Synapse Lab Computer Setup",
-        "Install Synapse Client on this Lab Computer?\n\n"
-        "• Automatic connection to DIGIHUB Classroom\n"
-        "• Standard Lab Mode (Ethernet / LAN)\n"
-        "• No BYOD or Wi-Fi restrictions\n\n"
-        "Click YES to install now."
-    )
-    if not confirm:
-        sys.exit(0)
+    if not silent:
+        root = tk.Tk()
+        root.withdraw()
+        confirm = messagebox.askyesno(
+            "Synapse Lab Computer Setup",
+            "Install Synapse Client on this Lab Computer?\n\n"
+            "• Automatic connection to DIGIHUB Classroom\n"
+            "• Standard Lab Mode (Ethernet / LAN)\n"
+            "• No BYOD or Wi-Fi restrictions\n\n"
+            "Click YES to install now."
+        )
+        if not confirm:
+            sys.exit(0)
 
     ok = run_installation()
-    if ok:
-        messagebox.showinfo(
-            "Installation Complete",
-            "✅ Synapse Lab Client Installed Successfully!\n\n"
-            "• Connected to DIGIHUB Classroom\n"
-            "• Service Active and Running\n\n"
-            "This lab computer is ready for class."
-        )
-    else:
-        messagebox.showwarning("Setup Warning", "Installation completed with warnings. Please contact your instructor.")
+    if not silent:
+        if ok:
+            messagebox.showinfo(
+                "Installation Complete",
+                "✅ Synapse Lab Client Installed Successfully!\n\n"
+                "• Connected to DIGIHUB Classroom\n"
+                "• Service Active and Running\n\n"
+                "This lab computer is ready for class."
+            )
+        else:
+            messagebox.showwarning("Setup Warning", "Installation completed with warnings. Please contact your instructor.")
+    sys.exit(0 if ok else 1)

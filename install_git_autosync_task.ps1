@@ -1,4 +1,6 @@
-$action = New-ScheduledTaskAction -Execute "pythonw.exe" -Argument '"C:\Users\administrator\projects\synapse\watch_app_updates.pyw"'
+$repoDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+$watcherPath = Join-Path $repoDir "watch_app_updates.pyw"
+$action = New-ScheduledTaskAction -Execute "pythonw.exe" -Argument "`"$watcherPath`""
 $triggerLogon = New-ScheduledTaskTrigger -AtLogOn
 $triggerRep = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 10) -RepetitionDuration ([TimeSpan]::MaxValue)
 $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Highest

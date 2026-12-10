@@ -1,6 +1,6 @@
 
 QMainWindow, QWidget#centralWidget {
-    background-color: #090E1A;
+    background-color: transparent;
 }
 QToolBar#headerToolBar {
     background-color: #090E1A;
@@ -26,8 +26,10 @@ QToolBar {
     spacing: 4px;
 }
 QToolBar#toolBar {
-    min-height: 64px;
-    max-height: 64px;
+    background-color: transparent;
+    border: none;
+    min-height: 58px;
+    max-height: 58px;
 }
 QToolBar QToolButton#qt_toolbar_ext_button {
     qproperty-visible: false;
@@ -51,10 +53,10 @@ QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {
     font-weight: 600;
     font-size: 12px;
     padding: 0px 10px;
-    min-width: 88px;
-    max-width: 260px;
-    min-height: 48px;
-    max-height: 48px;
+    min-width: 96px;
+    max-width: 240px;
+    min-height: 44px;
+    max-height: 44px;
 }
 QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {
     background-color: #1F2630;
@@ -72,10 +74,10 @@ QToolBar#toolBar QToolButton[objectName*="reboot"]:hover {
     color: #FCD34D;
 }
 QToolBar#mainToolBar QToolButton:checked, QToolBar#toolBar QToolButton:checked {
-    background-color: #2563EB;
-    border: 1px solid #2563EB;
-    color: #FFFFFF;
-    font-weight: 600;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #8DF028, stop:1 #6ED212);
+    border: 1px solid #A2F942;
+    color: #090D07;
+    font-weight: 700;
 }
 QToolBar#mainToolBar QToolButton:disabled, QToolBar#toolBar QToolButton:disabled {
     background-color: #090E1A;
@@ -327,12 +329,14 @@ QAbstractScrollArea::corner {
 }
 /* Panels and 36px flush subheaders */
 ComputerSelectPanel, QWidget#ComputerSelectPanel {
-    background-color: #090E1A;
-    border-right: 1px solid #21262D;
+    background-color: rgba(12, 16, 19, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
 }
 ComputerInspectorPanel, QWidget#ComputerInspectorPanel {
-    background-color: #090E1A;
-    border-left: 1px solid #21262D;
+    background-color: rgba(12, 16, 19, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
 }
 QFrame#selectHeader, QFrame#inspectorHeader, QFrame#subHeader {
     background-color: #090E1A;
