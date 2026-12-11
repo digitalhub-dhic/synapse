@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synapse Studio PS — Visual Teacher &amp; Client UI Designer</title>
+  <title>Synapse Studio — Adobe-Style UI, Client &amp; Theme Designer</title>
   <style>
     :root {
       --ps-bg: #1e1e1e;
@@ -24,37 +24,44 @@
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
     body {
-      margin: 0;
-      background: var(--ps-bg);
-      color: var(--ps-text);
-      font-family: "Segoe UI", system-ui, sans-serif;
-      font-size: 12px;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      margin: 0; background: var(--ps-bg); color: var(--ps-text);
+      font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px;
+      height: 100vh; display: flex; flex-direction: column; overflow: hidden;
     }
 
-    /* 1. Photoshop Menu Bar */
+    /* 1. Photoshop Menu Bar with Real Dropdowns */
     .ps-menubar {
-      height: 32px; background: #2b2b2c; border-bottom: 1px solid #161616;
+      height: 30px; background: #2b2b2c; border-bottom: 1px solid #141414;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; flex-shrink: 0;
+      padding: 0 10px; flex-shrink: 0; position: relative; z-index: 60;
     }
-    .ps-menu-left { display: flex; align-items: center; gap: 10px; }
+    .ps-menu-left { display: flex; align-items: center; gap: 6px; }
     .ps-badge {
-      width: 22px; height: 22px; border-radius: 4px;
+      width: 21px; height: 21px; border-radius: 4px;
       background: #142210; border: 1px solid #7ce01a;
-      color: #b7e34b; font-weight: 800; font-size: 11px; display: grid; place-items: center;
+      color: #b7e34b; font-weight: 800; font-size: 10px; display: grid; place-items: center;
     }
-    .menu-items { display: flex; gap: 2px; }
+    .menu-wrap { position: relative; }
     .menu-btn {
-      background: transparent; border: none; color: #dcdcdc; padding: 4px 9px;
+      background: transparent; border: none; color: #dcdcdc; padding: 4px 8px;
       border-radius: 4px; font-size: 11px; cursor: pointer;
     }
-    .menu-btn:hover { background: #3c3c3e; color: #fff; }
-    .ps-menu-right { display: flex; align-items: center; gap: 8px; }
+    .menu-btn:hover, .menu-wrap.open .menu-btn { background: #3c3c3e; color: #fff; }
+    .menu-drop {
+      display: none; position: absolute; top: 100%; left: 0; min-width: 210px;
+      background: #2b2b2e; border: 1px solid #45454a; border-radius: 5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.72); padding: 4px; z-index: 90;
+    }
+    .menu-wrap.open .menu-drop { display: block; }
+    .drop-item {
+      padding: 6px 10px; border-radius: 4px; font-size: 11px; color: #e2e2e6;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .drop-item:hover { background: #2c528c; color: #fff; }
+    .drop-item kbd { font-size: 9px; color: #9ca3af; font-family: inherit; }
+    .drop-sep { height: 1px; background: #3f3f44; margin: 4px 4px; }
 
+    .ps-menu-right { display: flex; align-items: center; gap: 8px; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 2px 9px; border-radius: 4px; font-size: 10px; font-weight: 600;
@@ -67,16 +74,17 @@
     .ps-optionsbar {
       height: 36px; background: #252526; border-bottom: 1px solid #141414;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; gap: 10px; flex-shrink: 0;
+      padding: 0 10px; gap: 8px; flex-shrink: 0;
     }
-    .opt-left { display: flex; align-items: center; gap: 8px; color: #ccc; font-size: 11px; flex-wrap: nowrap; }
+    .opt-left { display: flex; align-items: center; gap: 7px; color: #ccc; font-size: 11px; overflow-x: auto; }
     .opt-chip {
       background: #1a1a1c; border: 1px solid var(--ps-border); border-radius: 4px;
-      padding: 3px 8px; font-size: 11px; color: #fff; display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; font-size: 11px; color: #fff; display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap;
     }
-    .opt-right { display: flex; align-items: center; gap: 7px; }
+    .opt-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn {
-      border-radius: 4px; padding: 4px 10px; font-size: 11px; font-weight: 600;
+      border-radius: 4px; padding: 4px 9px; font-size: 11px; font-weight: 600;
       cursor: pointer; border: 1px solid #454548; background: #323234; color: #eee;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
@@ -89,51 +97,91 @@
 
     /* 3. Main 3-Column Photoshop Workbench */
     .ps-workbench {
-      flex: 1; display: grid; grid-template-columns: 44px 1fr 336px;
+      flex: 1; display: grid; grid-template-columns: 46px 1fr 340px;
       min-height: 0; overflow: hidden;
     }
 
-    /* Left Tool Rail */
+    /* Far-Left Full Photoshop Tool Strip */
     .ps-tools {
       background: #252526; border-right: 1px solid #161616;
-      display: flex; flex-direction: column; align-items: center; padding: 8px 0; gap: 4px;
+      display: flex; flex-direction: column; align-items: center; padding: 6px 0 10px;
+      gap: 3px; overflow-y: auto;
     }
     .tool-btn {
-      width: 34px; height: 34px; border-radius: 5px;
+      width: 34px; height: 30px; border-radius: 4px;
       background: transparent; border: 1px solid transparent;
       color: #b4b4b8; cursor: pointer; display: grid; place-items: center;
+      position: relative; flex-shrink: 0;
     }
     .tool-btn:hover { background: #333336; color: #fff; }
     .tool-btn.active {
-      background: #171718; border-color: #4f4f54; color: var(--lime);
+      background: #171718; border-color: #505056; color: var(--lime);
       box-shadow: inset 2px 0 0 var(--accent);
     }
-    .tool-btn svg { width: 17px; height: 17px; }
-    .tool-sep { width: 22px; height: 1px; background: #383838; margin: 4px 0; }
+    .tool-btn svg { width: 15px; height: 15px; }
+    .tool-key {
+      position: absolute; bottom: 1px; right: 2px; font-size: 7px; color: #71717a; font-weight: 700;
+    }
+    .tool-sep { width: 24px; height: 1px; background: #383838; margin: 2px 0; flex-shrink: 0; }
 
-    /* Center Viewport & Document Tabs */
+    /* Photoshop FG / BG Color Box at bottom of tools */
+    .fgbg-box {
+      margin-top: auto; width: 32px; height: 32px; position: relative; flex-shrink: 0; cursor: pointer;
+    }
+    .bg-sq {
+      position: absolute; right: 1px; bottom: 1px; width: 18px; height: 18px;
+      border: 1.5px solid #e4e4e7; border-radius: 2px;
+    }
+    .fg-sq {
+      position: absolute; left: 1px; top: 1px; width: 18px; height: 18px;
+      border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    }
+
+    /* Center Viewport, Tabs & Rulers */
     .ps-viewport {
       background: var(--ps-matte); display: flex; flex-direction: column;
       min-width: 0; min-height: 0; position: relative;
     }
     .doc-tabs {
-      height: 30px; background: #1c1c1d; border-bottom: 1px solid #111;
+      height: 29px; background: #1c1c1d; border-bottom: 1px solid #111;
       display: flex; align-items: stretch; padding: 0 6px; gap: 2px;
       flex-shrink: 0; overflow-x: auto;
     }
     .doc-tab {
-      display: flex; align-items: center; gap: 7px;
-      padding: 0 12px; font-size: 11px; color: #9a9a9e;
-      background: #242426; border: 1px solid #171718; border-bottom: none;
-      border-radius: 5px 5px 0 0; cursor: pointer; white-space: nowrap; margin-top: 3px;
+      display: flex; align-items: center; gap: 7px; padding: 0 12px;
+      font-size: 11px; color: #9a9a9e; background: #242426; border: 1px solid #171718;
+      border-bottom: none; border-radius: 5px 5px 0 0; cursor: pointer;
+      white-space: nowrap; margin-top: 3px;
     }
     .doc-tab:hover { color: #e2e2e2; }
     .doc-tab.active {
       background: #141416; color: #fff; font-weight: 600; border-top: 2px solid var(--accent);
     }
 
+    .ruler-grid {
+      flex: 1; display: grid; grid-template-columns: 18px 1fr; grid-template-rows: 18px 1fr;
+      min-height: 0; min-width: 0;
+    }
+    .ruler-grid.no-rulers { grid-template-columns: 0 1fr; grid-template-rows: 0 1fr; }
+    .ruler-corner { background: #1f1f21; border-right: 1px solid #2e2e32; border-bottom: 1px solid #2e2e32; }
+    .ruler-top {
+      background: #1b1b1d; border-bottom: 1px solid #2e2e32; font-size: 8px; color: #71717a;
+      display: flex; align-items: flex-end; overflow: hidden; font-family: Consolas, monospace;
+    }
+    .ruler-top span {
+      min-width: 100px; border-left: 1px solid #3c3c40; padding-left: 3px; height: 100%; display: flex; align-items: center;
+    }
+    .ruler-left {
+      background: #1b1b1d; border-right: 1px solid #2e2e32; font-size: 8px; color: #71717a;
+      display: flex; flex-direction: column; overflow: hidden; font-family: Consolas, monospace;
+    }
+    .ruler-left span {
+      min-height: 100px; border-top: 1px solid #3c3c40; writing-mode: vertical-rl;
+      transform: rotate(180deg); padding: 3px 2px; display: flex; align-items: center;
+    }
+
     .canvas-stage {
-      flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
+      overflow: auto; display: flex; align-items: center; justify-content: center;
       padding: 16px;
       background-image:
         linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
@@ -141,14 +189,17 @@
       background-size: 20px 20px;
       position: relative;
     }
+    .canvas-stage.tool-zoom { cursor: zoom-in; }
+    .canvas-stage.tool-hand { cursor: grab; }
+    .canvas-stage.tool-hand:active { cursor: grabbing; }
+    .canvas-stage.tool-eye { cursor: crosshair; }
+
     .artboard-wrap {
-      transform-origin: center center;
-      transition: transform 0.12s ease;
-      position: relative;
-      flex-shrink: 0;
+      transform-origin: center center; transition: transform 0.12s ease;
+      position: relative; flex-shrink: 0;
     }
 
-    /* Clickable Photoshop Selection Outline */
+    /* Photoshop Selection Outline + Corner Handles + Guides Overlay */
     .ps-selectable { position: relative; cursor: pointer; }
     .ps-selectable.ps-selected::after {
       content: ""; position: absolute; inset: -2px;
@@ -159,17 +210,20 @@
       content: ""; position: absolute; inset: -1px;
       border: 1px dashed rgba(124, 224, 26, 0.65); pointer-events: none; z-index: 24;
     }
+    .guide-badge {
+      display: none; position: absolute; top: -18px; left: 0;
+      background: #0ea5e9; color: #fff; font-size: 9px; font-weight: 700;
+      padding: 1px 6px; border-radius: 3px; z-index: 28; pointer-events: none;
+    }
+    .show-guides .guide-badge { display: inline-block; }
 
-    /* Artboard 1: Full-Fidelity 1140px Synapse Command Window */
+    /* Artboard 1: 1140px Full Synapse Command */
     .art-teacher {
       width: 1140px;
       background: radial-gradient(circle at 22% -5%, #1d2f14 0%, #0c1013 44%, #090b0e 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78); overflow: hidden;
+      display: flex; flex-direction: column;
     }
     .sim-titlebar {
       height: 24px; background: #07090b; border-bottom: 1px solid rgba(255,255,255,0.05);
@@ -184,9 +238,7 @@
     .sim-toolbar {
       display: flex; align-items: center; flex-wrap: nowrap;
       background: rgba(10, 14, 12, 0.25);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 4px 12px;
-      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding: 4px 12px;
     }
     .sim-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -196,27 +248,21 @@
     .sim-btn:hover { filter: brightness(1.18); }
     .sim-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
     .sim-sep { width: 1px; background: rgba(255, 255, 255, 0.09); flex-shrink: 0; }
-
     .sim-subheader {
       display: flex; align-items: center; justify-content: space-between;
       padding: 6px 14px; background: rgba(10, 14, 12, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 10px; color: #d4d4d8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 10px; color: #d4d4d8;
     }
     .sim-sub-controls { display: flex; align-items: center; gap: 8px; }
     .sim-seg {
-      display: inline-flex; background: #191b20; border: 1px solid #252830;
-      border-radius: 6px; padding: 1px; gap: 1px;
+      display: inline-flex; background: #191b20; border: 1px solid #252830; border-radius: 6px; padding: 1px; gap: 1px;
     }
-    .sim-seg span {
-      padding: 2px 8px; border-radius: 4px; font-size: 9px; color: #a1a1aa; font-weight: 600;
-    }
+    .sim-seg span { padding: 2px 8px; border-radius: 4px; font-size: 9px; color: #a1a1aa; font-weight: 600; }
     .sim-seg span.on { background: rgba(183, 227, 75, 0.14); color: #b7e34b; }
     .sim-combo {
       background: rgba(18, 22, 26, 0.86); border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 6px; color: #fafafa; padding: 2px 9px; font-size: 9px; font-weight: 600;
     }
-
     .sim-body {
       display: grid; grid-template-columns: 185px 1fr 225px; gap: 10px;
       padding: 10px 12px; height: 390px; background: rgba(10, 12, 14, 0.48); position: relative;
@@ -233,7 +279,6 @@
       margin-top: auto; background: #191b20; border: 1px solid #252830; border-radius: 6px;
       padding: 5px 8px; text-align: center; font-size: 10px; color: #c5c9d1; font-weight: 500;
     }
-
     .sim-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-content: start; }
     .sim-pc {
       background: #191b20; border: 1px solid #303a32; border-radius: 7px; padding: 6px;
@@ -252,8 +297,6 @@
       position: absolute; top: 4px; right: 4px; font-size: 8px; font-weight: 700;
       padding: 1px 6px; border-radius: 4px; background: #153528; color: #35c982;
     }
-
-    /* Full Inspector Telemetry */
     .insp-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
       background: #191b20; border: 1px solid #252830; border-radius: 6px; padding: 2px; margin: 7px 0;
@@ -270,15 +313,11 @@
       padding: 5px 8px; font-size: 9px; color: #e4e4e7; display: flex; justify-content: space-between; margin-bottom: 4px;
     }
     .insp-kv {
-      display: flex; justify-content: space-between; font-size: 9px; padding: 3px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex; justify-content: space-between; font-size: 9px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
     }
-
-    /* Bottom App Statusbar */
     .sim-statusbar {
       height: 32px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
-      border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(8, 10, 12, 0.65);
-      font-size: 10px; color: #d4d4d8;
+      border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(8, 10, 12, 0.65); font-size: 10px; color: #d4d4d8;
     }
     .sb-left, .sb-right { display: flex; align-items: center; gap: 8px; }
     .sb-btn {
@@ -286,27 +325,20 @@
       border-radius: 6px; padding: 3px 9px; font-size: 9px; font-weight: 600; color: #d4d4d8;
     }
     .sb-btn.on { background: #172610; border-color: #4a7c22; color: #8ce628; }
-    .sb-slider { width: 70px; height: 4px; background: #252830; border-radius: 2px; position: relative; }
+    .sb-slider { width: 70px; height: 4px; background: #252830; border-radius: 2px; }
     .sb-slider-fill { width: 55%; height: 100%; background: #b7e34b; border-radius: 2px; }
 
-    /* In-App Modal Overlay inside Teacher Command Preview */
     .inapp-overlay {
       position: absolute; inset: 0; background: rgba(6, 8, 10, 0.62);
-      display: none; align-items: center; justify-content: center;
-      backdrop-filter: blur(2px); z-index: 30;
+      display: none; align-items: center; justify-content: center; backdrop-filter: blur(2px); z-index: 30;
     }
     .inapp-overlay.show { display: flex; }
-    .inapp-dlg {
-      width: 310px; border-radius: 12px; padding: 16px 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-    }
+    .inapp-dlg { width: 310px; border-radius: 12px; padding: 16px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
 
-    /* Client Artboards (Full Desktop Framing) */
+    /* Client Artboards */
     .client-desktop {
-      width: 820px; height: 480px;
-      background: linear-gradient(135deg, #101720 0%, #0a0d12 100%);
-      border: 1px solid #353840; border-radius: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      width: 820px; height: 480px; background: linear-gradient(135deg, #101720 0%, #0a0d12 100%);
+      border: 1px solid #353840; border-radius: 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
       display: flex; flex-direction: column; position: relative; overflow: hidden;
     }
     .client-stage {
@@ -316,10 +348,8 @@
     }
     .win-taskbar {
       height: 28px; background: rgba(12, 14, 18, 0.94); border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
-      font-size: 9px; color: #8c95a3;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 9px; color: #8c95a3;
     }
-
     .lock-card {
       position: relative; width: 580px; padding: 28px 34px;
       background: rgba(25, 27, 32, 0.96); border: 1.5px solid #252830; border-radius: 7px;
@@ -327,15 +357,13 @@
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
     .lock-title-badge {
-      padding: 6px 24px; border-radius: 6px;
-      background: #1E2417; border: 1px solid #4A5B28; color: #B7E34B;
-      font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 6px 24px; border-radius: 6px; background: #1E2417; border: 1px solid #4A5B28;
+      color: #B7E34B; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
     }
     .lock-msg { color: #F4F4F5; font-size: 20px; font-weight: 600; line-height: 1.35; max-width: 500px; }
     .lock-timer-box {
-      padding: 10px 28px; border-radius: 6px;
-      background: rgba(30, 36, 23, 0.94); border: 1.5px solid #4A5B28; color: #B7E34B;
-      font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 10px 28px; border-radius: 6px; background: rgba(30, 36, 23, 0.94);
+      border: 1.5px solid #4A5B28; color: #B7E34B; font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
     }
     .lock-footer { font-size: 11px; color: #A1A1AA; }
 
@@ -351,7 +379,6 @@
       color: #60a5fa; display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0;
     }
     .msgbox-foot { padding: 0 20px 16px; display: flex; justify-content: flex-end; }
-
     .art-shutdown { width: 480px; padding: 18px 24px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78); }
     .sd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 700; font-size: 13px; }
     .sd-body { text-align: center; margin-bottom: 14px; line-height: 1.4; }
@@ -365,17 +392,22 @@
       font-size: 10px; color: var(--ps-muted); flex-shrink: 0;
     }
 
-    /* Right Photoshop Dock */
+    /* Right Photoshop Dock (Tabbed Properties/Swatches/History + Layers/QSS) */
     .ps-dock {
       background: var(--ps-panel); border-left: 1px solid #161616;
       display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
     .dock-section { display: flex; flex-direction: column; min-height: 0; border-bottom: 1px solid #161616; }
-    .dock-header {
+    .dock-tabs {
       height: 28px; background: #2c2c2e; border-bottom: 1px solid #1b1b1d;
-      padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 11px; font-weight: 700; color: #e2e2e6; flex-shrink: 0;
+      padding: 0 6px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
     }
+    .dtab-group { display: flex; gap: 2px; height: 100%; align-items: flex-end; }
+    .dtab {
+      padding: 4px 9px; font-size: 11px; font-weight: 600; color: #9a9a9e;
+      cursor: pointer; border-radius: 4px 4px 0 0; border-top: 2px solid transparent;
+    }
+    .dtab.active { background: #252526; color: #fff; border-top-color: var(--accent); }
     .dock-scroll { padding: 10px 12px; overflow-y: auto; flex: 1; }
     .dock-props { flex: 1.15; }
     .dock-layers { flex: 0.85; }
@@ -384,8 +416,7 @@
     .prop-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ps-muted); margin-bottom: 7px; }
     .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
     .preset-card {
-      background: #1b1b1c; border: 1px solid #333336; border-radius: 6px;
-      padding: 7px 8px; cursor: pointer;
+      background: #1b1b1c; border: 1px solid #333336; border-radius: 6px; padding: 7px 8px; cursor: pointer;
     }
     .preset-card:hover { border-color: var(--accent); background: #21291f; }
     .preset-card strong { display: block; font-size: 11px; color: #fff; }
@@ -419,7 +450,8 @@
       border-radius: 3px; padding: 2px 5px; font-family: Consolas, monospace; font-size: 10px; user-select: text;
     }
     .swatches { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
-    .swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+    .swatch { width: 20px; height: 20px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; }
+    .swatch:hover { transform: scale(1.1); border-color: #fff; }
 
     .layer-row {
       display: flex; align-items: center; justify-content: space-between;
@@ -441,8 +473,15 @@
       background: #2a2a2d; color: #ccc; font-size: 10px; cursor: pointer; display: grid; place-items: center;
     }
     .mini-btn:hover { border-color: var(--accent); color: #fff; }
+    .hist-row {
+      padding: 5px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;
+      display: flex; justify-content: space-between; color: #cbd2dc; margin-bottom: 2px;
+    }
+    .hist-row:hover { background: #2d2d30; }
+    .hist-row.cur { background: #2c4466; color: #fff; font-weight: 600; }
+
     textarea.qss-box {
-      width: 100%; height: 250px; background: #141416; color: #d9e2ec;
+      width: 100%; height: 220px; background: #141416; color: #d9e2ec;
       border: 1px solid #38383c; border-radius: 4px; padding: 8px;
       font-family: Consolas, monospace; font-size: 10px; line-height: 1.4; user-select: text;
     }
@@ -452,73 +491,141 @@
   </style>
 </head>
 <body>
+  <!-- 1. Photoshop Top Menu Bar -->
   <header class="ps-menubar">
     <div class="ps-menu-left">
       <div class="ps-badge">Sy</div>
       <strong style="font-size:12px;">Synapse Studio</strong>
-      <div class="menu-items">
-        <button class="menu-btn" onclick="switchArtboard('teacher')">Teacher App</button>
-        <button class="menu-btn" onclick="switchArtboard('lock')">Lock &amp; Timer</button>
-        <button class="menu-btn" onclick="switchArtboard('msgbox')">Message Box</button>
-        <button class="menu-btn" onclick="switchArtboard('shutdown')">Shutdown Box</button>
-        <button class="menu-btn" onclick="loadPreset('synapse_slim')">Reset Slim Preset</button>
+
+      <div class="menu-wrap">
+        <button class="menu-btn" onclick="toggleMenu(this)">File</button>
+        <div class="menu-drop">
+          <div class="drop-item" onclick="saveAndApply(false,false);closeMenus()"><span>Apply Live (Hot-Reload)</span><kbd>Ctrl+S</kbd></div>
+          <div class="drop-item" onclick="saveAndApply(true,false);closeMenus()"><span>Apply &amp; Restart Command</span></div>
+          <div class="drop-item" onclick="saveAndApply(true,true);closeMenus()"><span>Sync All + Client DLLs</span></div>
+          <div class="drop-sep"></div>
+          <div class="drop-item" onclick="exportThemeJson();closeMenus()"><span>Export Theme (.json)</span></div>
+          <div class="drop-item" onclick="document.getElementById('importFile').click();closeMenus()"><span>Import Theme (.json)...</span></div>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-btn" onclick="toggleMenu(this)">Edit</button>
+        <div class="menu-drop">
+          <div class="drop-item" onclick="undoHistory();closeMenus()"><span>Undo</span><kbd>Ctrl+Z</kbd></div>
+          <div class="drop-item" onclick="redoHistory();closeMenus()"><span>Redo</span><kbd>Ctrl+Y</kbd></div>
+          <div class="drop-sep"></div>
+          <div class="drop-item" onclick="loadPreset('synapse_slim');closeMenus()"><span>Reset to Slim Glass</span></div>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-btn" onclick="toggleMenu(this)">Artboards</button>
+        <div class="menu-drop">
+          <div class="drop-item" onclick="switchArtboard('teacher');closeMenus()"><span>Teacher Command App</span></div>
+          <div class="drop-item" onclick="switchArtboard('lock');closeMenus()"><span>Student Lock &amp; Timer</span></div>
+          <div class="drop-item" onclick="switchArtboard('msgbox');closeMenus()"><span>Student Message Box</span></div>
+          <div class="drop-item" onclick="switchArtboard('shutdown');closeMenus()"><span>Student Shutdown Alert</span></div>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-btn" onclick="toggleMenu(this)">View</button>
+        <div class="menu-drop">
+          <div class="drop-item" onclick="setZoom('fit');closeMenus()"><span>Fit on Screen</span><kbd>Ctrl+0</kbd></div>
+          <div class="drop-item" onclick="setZoom(1);closeMenus()"><span>Actual Pixels (100%)</span><kbd>Ctrl+1</kbd></div>
+          <div class="drop-item" onclick="setZoom(1.25);closeMenus()"><span>Zoom 125%</span></div>
+          <div class="drop-sep"></div>
+          <div class="drop-item" onclick="toggleRulers();closeMenus()"><span>Toggle Pixel Rulers</span><kbd>Ctrl+R</kbd></div>
+          <div class="drop-item" onclick="toggleGuides();closeMenus()"><span>Toggle Spec Badges</span><kbd>Ctrl+H</kbd></div>
+        </div>
       </div>
     </div>
+
     <div class="ps-menu-right">
+      <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importThemeJson(event)" />
       <span id="toast" class="toast"></span>
       <div class="status-pill"><span id="runDot" class="dot"></span><span id="runTxt">Checking...</span></div>
     </div>
   </header>
 
+  <!-- 2. Contextual Tool Options Bar -->
   <div class="ps-optionsbar">
-    <div class="opt-left">
-      <div class="opt-chip">Artboard: <b id="optArtboard" style="color:var(--lime);">Teacher_Command.syn</b></div>
-      <div class="opt-chip">Layer: <b id="optLayer" style="color:#38bdf8;">Toolbar Buttons</b></div>
-      <div class="opt-chip">
-        Zoom:
-        <button class="btn btn-xs" onclick="setZoom('fit')">Fit</button>
-        <button class="btn btn-xs" onclick="setZoom(0.75)">75%</button>
-        <button class="btn btn-xs" onclick="setZoom(0.9)">90%</button>
-        <button class="btn btn-xs" onclick="setZoom(1)">100%</button>
-      </div>
-      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;">
+    <div id="optionsLeft" class="opt-left"></div>
+    <div class="opt-right">
+      <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;">
         <input type="checkbox" id="chkPayload" checked /> Sync Payload
       </label>
-    </div>
-    <div class="opt-right">
-      <button class="btn" onclick="saveAndApply(false, false)">Apply Live (QSS + Lock Text)</button>
-      <button class="btn btn-blue" onclick="saveAndApply(true, false)">Restart Command</button>
-      <button class="btn btn-lime" onclick="saveAndApply(true, true)">Sync All + Client DLLs</button>
+      <button class="btn" onclick="saveAndApply(false, false)">Apply Live</button>
+      <button class="btn btn-blue" onclick="saveAndApply(true, false)">Restart App</button>
+      <button class="btn btn-lime" onclick="saveAndApply(true, true)">Sync Client DLLs</button>
     </div>
   </div>
 
+  <!-- 3. Photoshop 3-Column Workbench -->
   <div class="ps-workbench">
+    <!-- Complete Left Tool Rail (11 Real Tools + FG/BG Swatch Stack) -->
     <aside class="ps-tools">
-      <button class="tool-btn active" title="Teacher App &amp; Move Tool (V)" onclick="selectTool('teacher', 'toolbar', this)">
+      <button class="tool-btn active" data-tool="move" title="Move / Select Tool (V)" onclick="activateTool('move', this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
+        <span class="tool-key">V</span>
       </button>
-      <button class="tool-btn" title="Button Sizing &amp; Proportions (B)" onclick="selectTool('teacher', 'sizing', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 12h8"/></svg>
+      <button class="tool-btn" data-tool="guides" title="Marquee &amp; Spec Guides Tool (M)" onclick="activateTool('guides', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+        <span class="tool-key">M</span>
+      </button>
+      <button class="tool-btn" data-tool="shape" title="Shape, Radius &amp; Button Sizing (U)" onclick="activateTool('shape', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>
+        <span class="tool-key">U</span>
+      </button>
+      <button class="tool-btn" data-tool="type" title="Typography &amp; Text Copy Tool (T)" onclick="activateTool('type', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M12 6v13M8 19h8"/></svg>
+        <span class="tool-key">T</span>
       </button>
       <div class="tool-sep"></div>
-      <button class="tool-btn" title="Client Lock &amp; Timer Screen (L)" onclick="selectTool('lock', 'lock_card', this)">
+      <button class="tool-btn" data-tool="bucket" title="Paint Bucket / Surface &amp; Glass Fill (G)" onclick="activateTool('bucket', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 11l-8-8-7 7 8 8 7-7z"/><path d="M20 16s2 2 2 3.5a2 2 0 0 1-4 0C18 18 20 16 20 16z"/></svg>
+        <span class="tool-key">G</span>
+      </button>
+      <button class="tool-btn" data-tool="eyedropper" title="Eyedropper &amp; Swatches (I)" onclick="activateTool('eyedropper', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 22l5-1 11-11-4-4L3 17l-1 5zM14 6l4 4"/></svg>
+        <span class="tool-key">I</span>
+      </button>
+      <button class="tool-btn" data-tool="presets" title="Style Stamp / Presets (S)" onclick="activateTool('presets', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14v4H5zM9 17V9a3 3 0 0 1 6 0v8"/></svg>
+        <span class="tool-key">S</span>
+      </button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" data-tool="lock" title="Client Lock &amp; Timer Editor (L)" onclick="selectArtboardTool('lock','lock_card',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span class="tool-key">L</span>
       </button>
-      <button class="tool-btn" title="Client Message Box (M)" onclick="selectTool('msgbox', 'msgbox_win', this)">
+      <button class="tool-btn" data-tool="msg" title="Client Message Box Editor (K)" onclick="selectArtboardTool('msgbox','msgbox_win',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="tool-key">K</span>
       </button>
-      <button class="tool-btn" title="Client Shutdown Countdown (P)" onclick="selectTool('shutdown', 'sd_win', this)">
+      <button class="tool-btn" data-tool="shutdown" title="Client Shutdown Alert Editor (P)" onclick="selectArtboardTool('shutdown','sd_win',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/></svg>
+        <span class="tool-key">P</span>
       </button>
       <div class="tool-sep"></div>
-      <button class="tool-btn" title="Theme Color Swatches (I)" onclick="selectTool(ACTIVE_ARTBOARD, 'colors', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      <button class="tool-btn" data-tool="hand" title="Hand Pan Canvas Tool (H)" onclick="activateTool('hand', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v9l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 21h9a4 4 0 0 0 4-4v-4a2 2 0 0 0-2-2z"/></svg>
+        <span class="tool-key">H</span>
       </button>
-      <button class="tool-btn" title="Raw QSS Code Editor (Q)" onclick="selectTool('teacher', 'qss', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+      <button class="tool-btn" data-tool="zoom" title="Zoom Tool — Click Canvas to Zoom (Z)" onclick="activateTool('zoom', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+        <span class="tool-key">Z</span>
       </button>
+
+      <!-- Foreground Accent / Background Surface Swatches -->
+      <div class="fgbg-box" title="Foreground (Accent) / Background (Surface) — click to switch to Swatches" onclick="switchTopDock('swatches')">
+        <div id="bgSq" class="bg-sq" style="background:#111518;"></div>
+        <div id="fgSq" class="fg-sq" style="background:#7CE01A;"></div>
+      </div>
     </aside>
 
+    <!-- Center Matte Viewport + Document Tabs + Rulers -->
     <section class="ps-viewport">
       <div class="doc-tabs">
         <div class="doc-tab active" id="dtab-teacher" onclick="switchArtboard('teacher')">Teacher_Command.syn</div>
@@ -527,31 +634,51 @@
         <div class="doc-tab" id="dtab-shutdown" onclick="switchArtboard('shutdown')">Student_Shutdown.syn</div>
       </div>
 
-      <div id="canvasStage" class="canvas-stage">
-        <div id="artboardWrap" class="artboard-wrap"></div>
+      <div id="rulerGrid" class="ruler-grid">
+        <div class="ruler-corner"></div>
+        <div class="ruler-top">
+          <span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1100</span>
+        </div>
+        <div class="ruler-left">
+          <span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span>
+        </div>
+        <div id="canvasStage" class="canvas-stage" onclick="onStageClick(event)">
+          <div id="artboardWrap" class="artboard-wrap"></div>
+        </div>
       </div>
 
       <div class="canvas-statusbar">
-        <div id="canvasCoords">Click Power off / Timer / Message inside Teacher App to preview modals, or switch Artboards above</div>
-        <div id="zoomLabel">Fit &bull; Synapse Studio Pro</div>
+        <div id="canvasCoords">Tool: Move (V) &bull; Ctrl+Z Undo &bull; Ctrl+R Rulers &bull; Click any layer on canvas</div>
+        <div id="zoomLabel">Fit &bull; Synapse Studio</div>
       </div>
     </section>
 
+    <!-- Right Photoshop Dock: Properties/Swatches/History + Layers/QSS -->
     <aside class="ps-dock">
       <div class="dock-section dock-props">
-        <div class="dock-header">
-          <span id="propHeader">Properties</span>
-          <span style="color:var(--lime);font-weight:600;font-size:10px;">Live Sync</span>
+        <div class="dock-tabs">
+          <div class="dtab-group">
+            <div class="dtab active" id="tdock-props" onclick="switchTopDock('props')">Properties</div>
+            <div class="dtab" id="tdock-swatches" onclick="switchTopDock('swatches')">Swatches</div>
+            <div class="dtab" id="tdock-history" onclick="switchTopDock('history')">History</div>
+          </div>
+          <div style="display:flex;gap:3px;">
+            <button class="mini-btn" title="Undo (Ctrl+Z)" onclick="undoHistory()">&#8630;</button>
+            <button class="mini-btn" title="Redo (Ctrl+Y)" onclick="redoHistory()">&#8631;</button>
+          </div>
         </div>
-        <div id="propsPanel" class="dock-scroll"></div>
+        <div id="topDockBody" class="dock-scroll"></div>
       </div>
 
       <div class="dock-section dock-layers">
-        <div class="dock-header">
-          <span>Layers</span>
+        <div class="dock-tabs">
+          <div class="dtab-group">
+            <div class="dtab active" id="bdock-layers" onclick="switchBotDock('layers')">Layers</div>
+            <div class="dtab" id="bdock-qss" onclick="switchBotDock('qss')">QSS</div>
+          </div>
           <button class="mini-btn" style="width:auto;padding:0 6px;" onclick="addSeparator()">+ Sep</button>
         </div>
-        <div id="layersPanel" class="dock-scroll"></div>
+        <div id="botDockBody" class="dock-scroll"></div>
       </div>
     </aside>
   </div>
@@ -576,20 +703,60 @@
       globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
     };
 
-    const SWATCHES = ["#7CE01A", "#B7E34B", "#35C982", "#38BDF8", "#F59E0B", "#EF4444", "#FCA5A5", "#111518", "#181D22", "#2A3139", "#FAFAFA"];
+    const SWATCHES = ["#7CE01A", "#B7E34B", "#35C982", "#38BDF8", "#6366F1", "#F59E0B", "#EF4444", "#FCA5A5", "#111518", "#181D22", "#2A3139", "#FAFAFA"];
 
     let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {} };
+    let HISTORY = [];
+    let HIST_IDX = -1;
+    let ACTIVE_TOOL = "move";
     let ACTIVE_ARTBOARD = "teacher";
     let SELECTED_LAYER = "toolbar";
-    let INAPP_MODAL = null; // null | "power" | "lock" | "msg"
+    let TOP_DOCK = "props";
+    let BOT_DOCK = "layers";
+    let INAPP_MODAL = null;
     let ACTIVE_BTN = "ComputerMonitoring";
     let ZOOM_MODE = "fit";
+    let SHOW_RULERS = true;
+    let SHOW_GUIDES = false;
+    let TARGET_COLOR_KEY = "accent_hex";
+
+    function pushHistory(label) {
+      const snap = JSON.stringify({ settings: STATE.settings, client: STATE.client, layout: STATE.layout });
+      if (HIST_IDX >= 0 && HISTORY[HIST_IDX].snap === snap) return;
+      HISTORY = HISTORY.slice(0, HIST_IDX + 1);
+      HISTORY.push({ label, snap });
+      if (HISTORY.length > 35) HISTORY.shift();
+      HIST_IDX = HISTORY.length - 1;
+    }
+
+    function undoHistory() {
+      if (HIST_IDX <= 0) return;
+      HIST_IDX--;
+      restoreSnapshot(HISTORY[HIST_IDX]);
+      showToast("Undo: " + HISTORY[HIST_IDX].label, true);
+    }
+
+    function redoHistory() {
+      if (HIST_IDX >= HISTORY.length - 1) return;
+      HIST_IDX++;
+      restoreSnapshot(HISTORY[HIST_IDX]);
+      showToast("Redo: " + HISTORY[HIST_IDX].label, true);
+    }
+
+    function restoreSnapshot(item) {
+      const data = JSON.parse(item.snap);
+      STATE.settings = data.settings;
+      STATE.client = data.client;
+      STATE.layout = data.layout;
+      renderAll();
+    }
 
     async function loadState() {
       try {
         const res = await fetch("/api/state");
         if (!res.ok) throw new Error("HTTP " + res.status);
         STATE = await res.json();
+        pushHistory("Initial Document");
         renderAll();
       } catch (err) {
         showToast("Load error: " + err.message, false);
@@ -603,31 +770,61 @@
       return Math.max(54, Math.min(160, Math.round((base + s.btn_pad_x * 2 + 22) * (s.btn_width_scale / 100))));
     }
 
-    function applyCanvasScale() {
-      const stage = document.getElementById("canvasStage");
-      const wrap = document.getElementById("artboardWrap");
-      const art = wrap.firstElementChild;
-      if (!stage || !art) return;
-      let scale = ZOOM_MODE;
-      if (ZOOM_MODE === "fit") {
-        const availW = stage.clientWidth - 32;
-        const availH = stage.clientHeight - 32;
-        const aw = art.offsetWidth || 1040;
-        const ah = art.offsetHeight || 560;
-        scale = Math.min(1, availW / aw, availH / ah);
-        scale = Math.max(0.55, Math.round(scale * 100) / 100);
-      }
-      wrap.style.transform = `scale(${scale})`;
-      document.getElementById("zoomLabel").textContent =
-        (ZOOM_MODE === "fit" ? `Fit (${Math.round(scale * 100)}%)` : `${Math.round(scale * 100)}%`) + " \u2022 Synapse Studio Pro";
+    function toggleMenu(btn) {
+      const w = btn.parentElement;
+      const was = w.classList.contains("open");
+      closeMenus();
+      if (!was) w.classList.add("open");
     }
+    function closeMenus() { document.querySelectorAll(".menu-wrap.open").forEach(m => m.classList.remove("open")); }
+    window.addEventListener("click", (e) => { if (!e.target.closest(".menu-wrap")) closeMenus(); });
 
-    function setZoom(z) {
-      ZOOM_MODE = z;
+    function toggleRulers() {
+      SHOW_RULERS = !SHOW_RULERS;
+      document.getElementById("rulerGrid").classList.toggle("no-rulers", !SHOW_RULERS);
       applyCanvasScale();
     }
+    function toggleGuides() {
+      SHOW_GUIDES = !SHOW_GUIDES;
+      document.getElementById("canvasStage").classList.toggle("show-guides", SHOW_GUIDES);
+      renderOptionsBar();
+    }
 
-    window.addEventListener("resize", () => { if (ZOOM_MODE === "fit") applyCanvasScale(); });
+    function activateTool(tool, el) {
+      ACTIVE_TOOL = tool;
+      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      else {
+        const match = document.querySelector(`.tool-btn[data-tool="${tool}"]`);
+        if (match) match.classList.add("active");
+      }
+
+      const stage = document.getElementById("canvasStage");
+      stage.classList.remove("tool-zoom", "tool-hand", "tool-eye");
+      if (tool === "zoom") stage.classList.add("tool-zoom");
+      if (tool === "hand") stage.classList.add("tool-hand");
+      if (tool === "eyedropper") stage.classList.add("tool-eye");
+
+      if (tool === "guides") { SHOW_GUIDES = true; stage.classList.add("show-guides"); }
+      if (tool === "shape") { switchTopDock("props"); SELECTED_LAYER = "sizing"; }
+      if (tool === "type") { switchTopDock("props"); if (ACTIVE_ARTBOARD === "teacher") SELECTED_LAYER = "type"; }
+      if (tool === "bucket") { switchTopDock("props"); if (ACTIVE_ARTBOARD === "teacher") SELECTED_LAYER = "fill"; }
+      if (tool === "eyedropper") { switchTopDock("swatches"); }
+      if (tool === "presets") { switchTopDock("props"); SELECTED_LAYER = "presets"; }
+      if (tool === "move") { switchTopDock("props"); SELECTED_LAYER = ACTIVE_ARTBOARD === "teacher" ? "toolbar" : SELECTED_LAYER; }
+
+      renderAll();
+    }
+
+    function selectArtboardTool(ab, layer, el) {
+      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      ACTIVE_TOOL = ab;
+      switchArtboard(ab);
+      SELECTED_LAYER = layer;
+      switchTopDock("props");
+      renderAll();
+    }
 
     function switchArtboard(ab) {
       ACTIVE_ARTBOARD = ab;
@@ -636,37 +833,56 @@
       document.getElementById("dtab-" + ab).classList.add("active");
       const map = { teacher: "toolbar", lock: "lock_card", msgbox: "msgbox_win", shutdown: "sd_win" };
       SELECTED_LAYER = map[ab] || "toolbar";
-      const titles = {
-        teacher: "Teacher_Command.syn",
-        lock: "Student_Lock_Timer.syn",
-        msgbox: "Student_MessageBox.syn",
-        shutdown: "Student_Shutdown.syn",
-      };
-      document.getElementById("optArtboard").textContent = titles[ab];
       renderAll();
     }
 
-    function selectTool(ab, layer, el) {
-      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
-      if (el) el.classList.add("active");
-      ACTIVE_ARTBOARD = ab;
-      INAPP_MODAL = null;
-      document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
-      document.getElementById("dtab-" + ab).classList.add("active");
-      SELECTED_LAYER = layer;
-      renderAll();
+    function switchTopDock(t) {
+      TOP_DOCK = t;
+      document.querySelectorAll(".dock-props .dtab").forEach(d => d.classList.remove("active"));
+      document.getElementById("tdock-" + t).classList.add("active");
+      renderTopDock();
     }
 
-    function selectLayer(layer) {
-      SELECTED_LAYER = layer;
-      renderAll();
+    function switchBotDock(t) {
+      BOT_DOCK = t;
+      document.querySelectorAll(".dock-layers .dtab").forEach(d => d.classList.remove("active"));
+      document.getElementById("bdock-" + t).classList.add("active");
+      renderBotDock();
     }
+
+    function onStageClick(ev) {
+      if (ACTIVE_TOOL === "zoom") {
+        const order = ["fit", 0.75, 1, 1.25];
+        const idx = order.indexOf(ZOOM_MODE);
+        setZoom(order[(idx + 1) % order.length]);
+      }
+    }
+
+    function applyCanvasScale() {
+      const stage = document.getElementById("canvasStage");
+      const wrap = document.getElementById("artboardWrap");
+      const art = wrap.firstElementChild;
+      if (!stage || !art) return;
+      let scale = ZOOM_MODE;
+      if (ZOOM_MODE === "fit") {
+        const availW = stage.clientWidth - 28;
+        const availH = stage.clientHeight - 28;
+        scale = Math.min(1, availW / (art.offsetWidth || 1140), availH / (art.offsetHeight || 560));
+        scale = Math.max(0.55, Math.round(scale * 100) / 100);
+      }
+      wrap.style.transform = `scale(${scale})`;
+      document.getElementById("zoomLabel").textContent =
+        (ZOOM_MODE === "fit" ? `Fit (${Math.round(scale * 100)}%)` : `${Math.round(scale * 100)}%`) + " \u2022 Synapse Studio";
+    }
+    function setZoom(z) { ZOOM_MODE = z; applyCanvasScale(); renderOptionsBar(); }
+    window.addEventListener("resize", () => { if (ZOOM_MODE === "fit") applyCanvasScale(); });
 
     function loadPreset(pk) {
       const p = STATE.presets[pk];
       if (!p) return;
       STATE.settings = { ...STATE.settings, ...p };
       delete STATE.settings.name; delete STATE.settings.desc;
+      pushHistory("Preset: " + p.name);
       renderAll();
       showToast(`Loaded "${p.name}" preset`, true);
     }
@@ -677,25 +893,52 @@
       document.getElementById("runTxt").textContent = st.synapse_running ? "Command :11410 Online" : "Command Offline";
       if (!st.payload_reachable) document.getElementById("chkPayload").checked = false;
 
-      const names = {
-        toolbar: "Toolbar Buttons", sizing: "Button Geometry", colors: "Theme Swatches",
-        qss: "Raw QSS Layer", lock_card: "Client Lock & Timer", msgbox_win: "Client Message Box",
-        sd_win: "Client Shutdown Alert"
-      };
-      document.getElementById("optLayer").textContent = names[SELECTED_LAYER] || SELECTED_LAYER;
+      document.getElementById("fgSq").style.background = STATE.settings.accent_hex || "#7CE01A";
+      document.getElementById("bgSq").style.background = STATE.settings.dialog_bg_hex || "#111518";
 
+      renderOptionsBar();
       renderCanvas();
-      renderProperties();
-      renderLayers();
+      renderTopDock();
+      renderBotDock();
       requestAnimationFrame(applyCanvasScale);
+    }
+
+    function renderOptionsBar() {
+      const s = STATE.settings;
+      const el = document.getElementById("optionsLeft");
+      const titles = { teacher: "Teacher_Command.syn", lock: "Student_Lock.syn", msgbox: "Student_MsgBox.syn", shutdown: "Student_Shutdown.syn" };
+      el.innerHTML = `
+        <div class="opt-chip">Tool: <b style="color:var(--lime);">${ACTIVE_TOOL.toUpperCase()}</b></div>
+        <div class="opt-chip">Doc: <b>${titles[ACTIVE_ARTBOARD]}</b></div>
+        <div class="opt-chip">H: <b>${s.btn_height}px</b> &bull; R: <b>${s.btn_radius}px</b> &bull; ${s.btn_uniform_width>0?s.btn_uniform_width+'px Uniform':'Fit'}</div>
+        <div class="opt-chip">
+          Zoom:
+          <button class="btn btn-xs" onclick="setZoom('fit')">Fit</button>
+          <button class="btn btn-xs" onclick="setZoom(0.75)">75%</button>
+          <button class="btn btn-xs" onclick="setZoom(1)">100%</button>
+          <button class="btn btn-xs" onclick="setZoom(1.25)">125%</button>
+        </div>
+        <button class="btn btn-xs" onclick="toggleGuides()">${SHOW_GUIDES?'Hide Guides':'Spec Guides'}</button>`;
     }
 
     function handlePreviewBtnClick(ev, key) {
       ev.stopPropagation();
+      if (ACTIVE_TOOL === "eyedropper") {
+        switchTopDock("swatches");
+        TARGET_COLOR_KEY = key === "PowerDown" ? "danger_hex" : "accent_hex";
+        renderTopDock();
+        return;
+      }
       if (key === "PowerDown") INAPP_MODAL = "power";
       else if (key === "TimedLock") INAPP_MODAL = "lock";
       else if (key === "TextMessage") INAPP_MODAL = "msg";
       else { ACTIVE_BTN = key; INAPP_MODAL = null; SELECTED_LAYER = "toolbar"; }
+      renderAll();
+    }
+
+    function selectLayer(layer) {
+      SELECTED_LAYER = layer;
+      switchTopDock("props");
       renderAll();
     }
 
@@ -774,11 +1017,12 @@
           btnsHtml += `<div class="sim-btn" onclick="handlePreviewBtnClick(event,'${key}')" style="width:${w}px;height:${s.btn_height}px;border-radius:${s.btn_radius}px;font-size:${s.btn_font_size}px;padding:0 ${s.btn_pad_x}px;background:${bg};border-color:${bdr};color:${col};font-weight:600;">${ICONS[meta.icon] || ICONS.grid}<span>${meta.label}</span></div>`;
         }
 
-        const selToolbar = SELECTED_LAYER === "toolbar" || SELECTED_LAYER === "sizing" ? "ps-selected" : "";
+        const tbSel = ["toolbar","sizing","type","fill","presets"].includes(SELECTED_LAYER) ? "ps-selected" : "";
         wrap.innerHTML = `
           <div class="art-teacher">
             <div class="sim-titlebar"><span>Synapse Command</span><span>&mdash; &nbsp; &#9633; &nbsp; &times;</span></div>
             <div class="sim-header ps-selectable ${SELECTED_LAYER==='colors'?'ps-selected':''}" onclick="selectLayer('colors')">
+              <span class="guide-badge">Header 1140x52px</span>
               <div style="display:flex;align-items:center;gap:8px;">
                 <div style="width:26px;height:26px;border-radius:6px;background:#191b20;border:1px solid #252830;display:grid;place-items:center;color:${s.highlight_hex};font-weight:800;">S</div>
                 <div><strong style="font-size:12px;">Synapse Command</strong><span style="display:block;font-size:9px;color:#9298a2;">One network &bull; Every classroom</span></div>
@@ -790,7 +1034,10 @@
               </div>
             </div>
 
-            <div class="sim-toolbar ps-selectable ${selToolbar}" style="gap:${s.bar_spacing}px;padding:${s.bar_pad_y}px 12px;" onclick="selectLayer('toolbar')">${btnsHtml}</div>
+            <div class="sim-toolbar ps-selectable ${tbSel}" style="gap:${s.bar_spacing}px;padding:${s.bar_pad_y}px 12px;" onclick="selectLayer('sizing')">
+              <span class="guide-badge">Buttons H:${s.btn_height}px R:${s.btn_radius}px Gap:${s.bar_spacing}px</span>
+              ${btnsHtml}
+            </div>
 
             <div class="sim-subheader">
               <div><span style="color:#35c982;">&#9679;</span> <strong>DIGIHUB</strong> &bull; 50 Computers &bull; 22 Online &bull; 28 Offline &bull; 0 Idle</div>
@@ -861,7 +1108,7 @@
               <div class="sb-right">
                 <div class="sb-slider"><div class="sb-slider-fill"></div></div>
                 <span class="sb-btn">Auto</span>
-                <span style="font-family:monospace;color:#a1a1aa;">07:40</span>
+                <span style="font-family:monospace;color:#a1a1aa;">07:48</span>
                 <span class="sb-btn on">Inspector</span>
               </div>
             </div>
@@ -869,7 +1116,7 @@
       } else if (ACTIVE_ARTBOARD === "lock") {
         const timerBadge = c.lock_timer_enabled
           ? `<div class="lock-timer-box">FOCUS SESSION &bull; ${String(c.lock_timer_min).padStart(2,'0')}:00 REMAINING</div>`
-          : `<div class="lock-timer-box" style="opacity:0.45;">TIMER OFF (Enable in Properties to show countdown)</div>`;
+          : `<div class="lock-timer-box" style="opacity:0.45;">TIMER OFF (Enable Timer in Properties)</div>`;
         const footer = c.lock_timer_enabled
           ? `&#9201; Timed Focus Session in progress &bull; Screen will auto-unlock at 00:00`
           : `&#128274; Workstation locked by teacher &bull; Mouse and keyboard disabled`;
@@ -877,13 +1124,14 @@
           <div class="client-desktop">
             <div class="client-stage">
               <div class="lock-card ps-selectable ps-selected" onclick="selectLayer('lock_card')">
+                <span class="guide-badge">Lock Card 580px</span>
                 <div class="lock-title-badge">${escHtml(c.lock_title)}</div>
                 <div class="lock-msg">${escHtml(c.lock_message)}</div>
                 ${timerBadge}
                 <div class="lock-footer">${footer}</div>
               </div>
             </div>
-            <div class="win-taskbar"><span>Windows Student Desktop (Locked Input)</span><span>07:40</span></div>
+            <div class="win-taskbar"><span>Windows Student Desktop (Locked Input)</span><span>07:48</span></div>
           </div>`;
       } else if (ACTIVE_ARTBOARD === "msgbox") {
         wrap.innerHTML = `
@@ -891,10 +1139,11 @@
             <div class="client-stage">
               <div class="client-msgbox ps-selectable ps-selected" onclick="selectLayer('msgbox_win')"
                    style="background:${c.msg_bg_hex};border:1px solid ${c.msg_border_hex};border-radius:8px;">
+                <span class="guide-badge">QMessageBox 440px</span>
                 <div class="win-bar"><span>Message from teacher</span><span>&times;</span></div>
                 <div class="msgbox-body">
                   <div class="msgbox-icon">i</div>
-                  <div style="color:${c.msg_text_hex};font-size:${c.msg_font_size}px;line-height:1.45;user-select:none;">
+                  <div style="color:${c.msg_text_hex};font-size:${c.msg_font_size}px;line-height:1.45;">
                     Please save your work and submit Lab Exercise 4 on the portal before 10:30 AM.
                   </div>
                 </div>
@@ -903,7 +1152,7 @@
                 </div>
               </div>
             </div>
-            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:40</span></div>
+            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:48</span></div>
           </div>`;
       } else {
         wrap.innerHTML = `
@@ -911,6 +1160,7 @@
             <div class="client-stage">
               <div class="art-shutdown ps-selectable ps-selected" onclick="selectLayer('sd_win')"
                    style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;">
+                <span class="guide-badge">Shutdown Box 480x180px</span>
                 <div class="sd-head"><span style="color:${c.sd_text_hex};">&#9211; &nbsp; Synapse Power Down</span><span>&times;</span></div>
                 <div class="sd-body" style="color:${c.sd_text_hex};font-size:${c.sd_font_size}px;">
                   Synapse will power this computer down in <b>45 seconds</b>.<br/><br/>Please save your work and close all programs.
@@ -919,7 +1169,7 @@
                 <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
               </div>
             </div>
-            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:40</span></div>
+            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:48</span></div>
           </div>`;
       }
     }
@@ -928,16 +1178,110 @@
       return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     }
 
-    function renderProperties() {
-      const p = document.getElementById("propsPanel");
+    function renderTopDock() {
+      const el = document.getElementById("topDockBody");
       const s = STATE.settings;
       const c = STATE.client;
 
-      if (SELECTED_LAYER === "toolbar" || SELECTED_LAYER === "sizing") {
-        document.getElementById("propHeader").textContent = "Properties \u2014 Toolbar";
-        p.innerHTML = `
+      if (TOP_DOCK === "swatches") {
+        const targets = [
+          ["accent_hex", "Accent Lime"], ["highlight_hex", "Active Label"], ["danger_hex", "Danger Text"],
+          ["dialog_bg_hex", "Modal Bg"], ["input_bg_hex", "Input Fill"], ["border_hex", "Border"]
+        ];
+        el.innerHTML = `
           <div class="prop-group">
-            <div class="prop-title">Presets</div>
+            <div class="prop-title">Target Channel (Eyedropper)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;">
+              ${targets.map(([k,l]) => `<button class="btn btn-xs ${TARGET_COLOR_KEY===k?'btn-lime':''}" onclick="TARGET_COLOR_KEY='${k}';renderTopDock()">${l}</button>`).join("")}
+            </div>
+            <div class="prop-title">Palette Swatches</div>
+            <div class="swatches">
+              ${SWATCHES.map(hx => `<div class="swatch" style="background:${hx}" title="${hx}" onclick="setAnyColor('settings',TARGET_COLOR_KEY,'${hx}')"></div>`).join("")}
+            </div>
+          </div>
+          <div class="prop-group">
+            <div class="prop-title">All Theme Colors</div>
+            ${targets.map(([k,l]) => colorRow("settings", k, l, s[k])).join("")}
+          </div>`;
+        return;
+      }
+
+      if (TOP_DOCK === "history") {
+        el.innerHTML = `<div class="prop-title">Edit History (${HISTORY.length} states)</div>` +
+          HISTORY.map((h, i) => `
+            <div class="hist-row ${i===HIST_IDX?'cur':''}" onclick="HIST_IDX=${i};restoreSnapshot(HISTORY[${i}]);">
+              <span>${i===HIST_IDX?'&#9656; ':''}${h.label}</span>
+              <span style="color:#71717a;">#${i+1}</span>
+            </div>`).join("");
+        return;
+      }
+
+      // Properties panel adapted by active selection
+      if (SELECTED_LAYER === "lock_card") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Client Lock &amp; Timer (client_config.json)</div>
+            <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Lab Title Badge</label>
+            <input class="text-in" value="${escHtml(c.lock_title)}" oninput="STATE.client.lock_title=this.value;renderCanvas()" onchange="pushHistory('Edit Lock Title')" />
+            <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Default Lock Message</label>
+            <textarea class="textarea-in" rows="3" oninput="STATE.client.lock_message=this.value;renderCanvas()" onchange="pushHistory('Edit Lock Message')">${escHtml(c.lock_message)}</textarea>
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;cursor:pointer;">
+              <input type="checkbox" ${c.lock_timer_enabled?'checked':''} onchange="STATE.client.lock_timer_enabled=this.checked;pushHistory('Toggle Timer');renderAll()" />
+              Show Default Focus Countdown Timer
+            </label>
+            ${sliderRow("Default Timer", "lock_timer_min", 1, 180, c.lock_timer_min, "m", true)}
+          </div>`;
+      } else if (SELECTED_LAYER === "msgbox_win") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Student Message Box (textmessage.dll)</div>
+            ${colorRow("client", "msg_bg_hex", "Box Background", c.msg_bg_hex)}
+            ${colorRow("client", "msg_border_hex", "Box Border", c.msg_border_hex)}
+            ${colorRow("client", "msg_text_hex", "Message Text", c.msg_text_hex)}
+            ${colorRow("client", "msg_btn_bg_hex", "OK Button Fill", c.msg_btn_bg_hex)}
+            ${colorRow("client", "msg_btn_text_hex", "OK Button Text", c.msg_btn_text_hex)}
+            ${colorRow("client", "msg_btn_hover_hex", "OK Button Hover", c.msg_btn_hover_hex)}
+            ${sliderRow("Text Size", "msg_font_size", 10, 22, c.msg_font_size, "px", true)}
+            ${sliderRow("Button Radius", "msg_btn_radius", 0, 14, c.msg_btn_radius, "px", true)}
+          </div>`;
+      } else if (SELECTED_LAYER === "sd_win") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Student Shutdown Alert (powercontrol.dll)</div>
+            ${colorRow("client", "sd_bg_hex", "Alert Background", c.sd_bg_hex)}
+            ${colorRow("client", "sd_border_hex", "Alert Border", c.sd_border_hex)}
+            ${colorRow("client", "sd_text_hex", "Warning Text", c.sd_text_hex)}
+            ${colorRow("client", "sd_track_hex", "Progress Track", c.sd_track_hex)}
+            ${colorRow("client", "sd_chunk_hex", "Progress Fill", c.sd_chunk_hex)}
+            ${sliderRow("Text Size", "sd_font_size", 10, 20, c.sd_font_size, "px", true)}
+            ${sliderRow("Corner Radius", "sd_radius", 0, 18, c.sd_radius, "px", true)}
+          </div>`;
+      } else if (SELECTED_LAYER === "fill" || SELECTED_LAYER === "colors") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Surface Fill &amp; Opacity (Paint Bucket)</div>
+            ${sliderRow("Glass Opacity", "glass_alpha", 25, 100, s.glass_alpha, "%")}
+            ${colorRow("settings", "accent_hex", "Accent Lime", s.accent_hex)}
+            ${colorRow("settings", "highlight_hex", "Active Text", s.highlight_hex)}
+            ${colorRow("settings", "danger_bg_hex", "Danger Pill Fill", s.danger_bg_hex)}
+            ${colorRow("settings", "danger_hex", "Danger Text", s.danger_hex)}
+            ${colorRow("settings", "dialog_bg_hex", "Modal Fill", s.dialog_bg_hex)}
+            ${colorRow("settings", "input_bg_hex", "Input Fill", s.input_bg_hex)}
+            ${colorRow("settings", "border_hex", "Border Stroke", s.border_hex)}
+          </div>`;
+      } else if (SELECTED_LAYER === "type") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Typography (Type Tool)</div>
+            ${sliderRow("Toolbar Font", "btn_font_size", 9, 14, s.btn_font_size, "px")}
+            ${colorRow("settings", "btn_text_hex", "Toolbar Text Color", s.btn_text_hex)}
+            ${sliderRow("Client Msg Font", "msg_font_size", 10, 22, c.msg_font_size, "px", true)}
+            ${sliderRow("Shutdown Font", "sd_font_size", 10, 20, c.sd_font_size, "px", true)}
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Style Presets</div>
             <div class="preset-grid">
               ${Object.entries(STATE.presets).map(([k, pr]) => `
                 <div class="preset-card" onclick="loadPreset('${k}')">
@@ -946,7 +1290,7 @@
             </div>
           </div>
           <div class="prop-group">
-            <div class="prop-title">Button Geometry &amp; Length</div>
+            <div class="prop-title">Button Geometry &amp; Proportions</div>
             <div class="ctrl-row">
               <label>Length Mode</label>
               <select id="widthMode" onchange="toggleWidthMode()" style="background:#18181a;color:#fff;border:1px solid #3c3c40;border-radius:4px;padding:3px 6px;font-size:11px;">
@@ -958,91 +1302,80 @@
             ${s.btn_uniform_width === 0
               ? sliderRow("Length Scale", "btn_width_scale", 72, 145, s.btn_width_scale, "%")
               : sliderRow("Uniform Width", "btn_uniform_width", 62, 140, s.btn_uniform_width, "px")}
-            ${sliderRow("Button Height", "btn_height", 24, 44, s.btn_height, "px")}
-            ${sliderRow("Corner Radius", "btn_radius", 0, 18, s.btn_radius, "px")}
+            ${sliderRow("Height", "btn_height", 24, 44, s.btn_height, "px")}
+            ${sliderRow("Radius", "btn_radius", 0, 18, s.btn_radius, "px")}
             ${sliderRow("Font Size", "btn_font_size", 9, 14, s.btn_font_size, "px")}
-            ${sliderRow("Side Padding", "btn_pad_x", 2, 18, s.btn_pad_x, "px")}
+            ${sliderRow("Side Pad", "btn_pad_x", 2, 18, s.btn_pad_x, "px")}
             ${sliderRow("Button Gap", "bar_spacing", 1, 12, s.bar_spacing, "px")}
-            ${sliderRow("Glass Opacity", "glass_alpha", 25, 100, s.glass_alpha, "%")}
-          </div>`;
-      } else if (SELECTED_LAYER === "colors") {
-        document.getElementById("propHeader").textContent = "Properties \u2014 Swatches";
-        const fields = [
-          ["accent_hex", "Primary Accent & Focus"],
-          ["highlight_hex", "Active Label Lime"],
-          ["danger_hex", "Danger Command Text"],
-          ["danger_bg_hex", "Danger Pill Tint"],
-          ["dialog_bg_hex", "Modal Surface"],
-          ["input_bg_hex", "Input / SpinBox Fill"],
-          ["border_hex", "Card & Input Border"],
-          ["btn_text_hex", "Toolbar Text"]
-        ];
-        p.innerHTML = `
-          <div class="prop-group">
-            <div class="prop-title">Quick Accent Swatches</div>
-            <div class="swatches">
-              ${SWATCHES.map(hx => `<div class="swatch" style="background:${hx}" title="${hx}" onclick="setSettingColor('accent_hex','${hx}')"></div>`).join("")}
-            </div>
-          </div>
-          <div class="prop-group">
-            <div class="prop-title">Global Theme Tokens</div>
-            ${fields.map(([k, lbl]) => colorRow("settings", k, lbl, s[k])).join("")}
-          </div>`;
-      } else if (SELECTED_LAYER === "lock_card") {
-        document.getElementById("propHeader").textContent = "Client Lock & Timer Screen";
-        p.innerHTML = `
-          <div class="prop-group">
-            <div class="prop-title">Live Client Config (client_config.json)</div>
-            <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Lab Title Badge</label>
-            <input class="text-in" value="${escHtml(c.lock_title)}" oninput="STATE.client.lock_title=this.value;renderCanvas()" />
-            <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Default Lock Message</label>
-            <textarea class="textarea-in" rows="3" oninput="STATE.client.lock_message=this.value;renderCanvas()">${escHtml(c.lock_message)}</textarea>
-            <label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;cursor:pointer;">
-              <input type="checkbox" ${c.lock_timer_enabled?'checked':''} onchange="STATE.client.lock_timer_enabled=this.checked;renderCanvas()" />
-              Show Default Focus Countdown Timer
-            </label>
-            ${sliderRow("Default Timer", "lock_timer_min", 1, 180, c.lock_timer_min, "m", true)}
-          </div>`;
-      } else if (SELECTED_LAYER === "msgbox_win") {
-        document.getElementById("propHeader").textContent = "Client Message Box";
-        p.innerHTML = `
-          <div class="prop-group">
-            <div class="prop-title">Message Box Styling (textmessage.dll)</div>
-            ${colorRow("client", "msg_bg_hex", "Box Background", c.msg_bg_hex)}
-            ${colorRow("client", "msg_border_hex", "Box Border", c.msg_border_hex)}
-            ${colorRow("client", "msg_text_hex", "Message Text Color", c.msg_text_hex)}
-            ${colorRow("client", "msg_btn_bg_hex", "OK Button Fill", c.msg_btn_bg_hex)}
-            ${colorRow("client", "msg_btn_text_hex", "OK Button Text", c.msg_btn_text_hex)}
-            ${colorRow("client", "msg_btn_hover_hex", "OK Button Hover", c.msg_btn_hover_hex)}
-            ${sliderRow("Text Size", "msg_font_size", 10, 22, c.msg_font_size, "px", true)}
-            ${sliderRow("Button Radius", "msg_btn_radius", 0, 14, c.msg_btn_radius, "px", true)}
-            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> to write changes to textmessage.dll &amp; Payload.</p>
-          </div>`;
-      } else if (SELECTED_LAYER === "sd_win") {
-        document.getElementById("propHeader").textContent = "Client Shutdown Alert";
-        p.innerHTML = `
-          <div class="prop-group">
-            <div class="prop-title">Countdown Dialog (powercontrol.dll)</div>
-            ${colorRow("client", "sd_bg_hex", "Alert Background", c.sd_bg_hex)}
-            ${colorRow("client", "sd_border_hex", "Alert Border", c.sd_border_hex)}
-            ${colorRow("client", "sd_text_hex", "Warning Text Color", c.sd_text_hex)}
-            ${colorRow("client", "sd_track_hex", "Progress Track", c.sd_track_hex)}
-            ${colorRow("client", "sd_chunk_hex", "Progress Fill", c.sd_chunk_hex)}
-            ${sliderRow("Text Size", "sd_font_size", 10, 20, c.sd_font_size, "px", true)}
-            ${sliderRow("Corner Radius", "sd_radius", 0, 18, c.sd_radius, "px", true)}
-            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> to write changes to powercontrol.dll &amp; Payload.</p>
-          </div>`;
-      } else {
-        document.getElementById("propHeader").textContent = "Properties \u2014 Raw QSS";
-        p.innerHTML = `
-          <div class="prop-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span class="prop-title" style="margin:0;">custom_theme.qss</span>
-              <button class="btn btn-lime btn-xs" onclick="saveRawQss()">Save QSS Live</button>
-            </div>
-            <textarea id="rawQssBox" class="qss-box" spellcheck="false">${escHtml(STATE.raw_qss || "")}</textarea>
+            ${sliderRow("Glass Alpha", "glass_alpha", 25, 100, s.glass_alpha, "%")}
           </div>`;
       }
+    }
+
+    function renderBotDock() {
+      const lp = document.getElementById("botDockBody");
+      if (BOT_DOCK === "qss") {
+        lp.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="prop-title" style="margin:0;">custom_theme.qss</span>
+            <button class="btn btn-lime btn-xs" onclick="saveRawQss()">Save QSS</button>
+          </div>
+          <textarea id="rawQssBox" class="qss-box" spellcheck="false">${escHtml(STATE.raw_qss || "")}</textarea>`;
+        return;
+      }
+
+      if (ACTIVE_ARTBOARD === "lock") {
+        lp.innerHTML = `
+          <div class="layer-row active" onclick="selectLayer('lock_card')"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Lock Overlay Card</span></div></div>
+          <div class="layer-row" onclick="selectLayer('lock_card')"><div class="layer-left"><button class="eye-btn ${STATE.client.lock_timer_enabled?'':'off'}" onclick="event.stopPropagation();STATE.client.lock_timer_enabled=!STATE.client.lock_timer_enabled;pushHistory('Toggle Timer Layer');renderAll()">&#128065;</button><span class="layer-name">Focus Session Timer Box</span></div></div>`;
+        return;
+      }
+      if (ACTIVE_ARTBOARD === "msgbox") {
+        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Student QMessageBox</span></div></div>`;
+        return;
+      }
+      if (ACTIVE_ARTBOARD === "shutdown") {
+        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Shutdown Countdown Dialog</span></div></div>`;
+        return;
+      }
+
+      let html = `
+        <div class="layer-row ${SELECTED_LAYER==='toolbar'?'active':''}" onclick="selectLayer('toolbar')">
+          <div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name"><b>Main Toolbar</b></span></div>
+        </div>
+        <div class="layer-row ${SELECTED_LAYER==='colors'?'active':''}" onclick="selectLayer('colors')">
+          <div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name"><b>Header &amp; Swatches</b></span></div>
+        </div>
+        <div style="font-size:10px;color:var(--ps-muted);margin:7px 0 3px;font-weight:700;">TOOLBAR LAYERS (${STATE.layout.order.length})</div>`;
+
+      STATE.layout.order.forEach((key, idx) => {
+        const isSep = key === "separator";
+        const meta = STATE.features[key] || { label: key };
+        html += `
+          <div class="layer-row" onclick="selectLayer('sizing')">
+            <div class="layer-left">
+              <button class="eye-btn" title="Hide" onclick="event.stopPropagation();hideItem(${idx})">&#128065;</button>
+              <span class="layer-name">${isSep ? "--- Divider ---" : meta.label}</span>
+            </div>
+            <div class="layer-acts">
+              <button class="mini-btn" onclick="event.stopPropagation();moveItem(${idx},-1)">&uarr;</button>
+              <button class="mini-btn" onclick="event.stopPropagation();moveItem(${idx},1)">&darr;</button>
+            </div>
+          </div>`;
+      });
+
+      if (STATE.layout.hidden.length) {
+        html += `<div style="font-size:10px;color:var(--ps-muted);margin:7px 0 3px;font-weight:700;">HIDDEN LAYERS</div>`;
+        STATE.layout.hidden.forEach((key, idx) => {
+          const meta = STATE.features[key] || { label: key };
+          html += `
+            <div class="layer-row" style="opacity:0.65;">
+              <div class="layer-left"><button class="eye-btn off" onclick="restoreItem(${idx})">&empty;</button><span class="layer-name">${meta.label}</span></div>
+              <button class="mini-btn" style="width:auto;padding:0 5px;" onclick="restoreItem(${idx})">+Show</button>
+            </div>`;
+        });
+      }
+      lp.innerHTML = html;
     }
 
     function sliderRow(label, key, min, max, val, unit, isClient=false) {
@@ -1050,7 +1383,8 @@
         <div class="ctrl-row">
           <label>${label}</label>
           <input type="range" min="${min}" max="${max}" value="${val}"
-                 oninput="onAnySlider('${key}','${unit}',this.value,${isClient})" />
+                 oninput="onAnySlider('${key}','${unit}',this.value,${isClient})"
+                 onchange="pushHistory('Adjust ${label}')" />
           <div class="val-pill" id="vp_${key}">${val}${unit}</div>
         </div>`;
     }
@@ -1072,13 +1406,14 @@
       else STATE.settings[key] = n;
       const vp = document.getElementById("vp_" + key);
       if (vp) vp.textContent = n + unit;
+      renderOptionsBar();
       renderCanvas();
     }
 
-    function setSettingColor(k, val) { setAnyColor("settings", k, val); }
     function setAnyColor(scope, k, val) {
       if (/^#[0-9A-Fa-f]{6}$/.test(val.trim())) {
         STATE[scope][k] = val.trim().toUpperCase();
+        pushHistory("Color: " + k);
         renderAll();
       }
     }
@@ -1086,90 +1421,61 @@
     function toggleWidthMode() {
       const m = document.getElementById("widthMode").value;
       STATE.settings.btn_uniform_width = m === "uniform" ? 86 : 0;
+      pushHistory("Switch Length Mode");
       renderAll();
-    }
-
-    function renderLayers() {
-      const lp = document.getElementById("layersPanel");
-      if (ACTIVE_ARTBOARD === "lock") {
-        lp.innerHTML = `
-          <div class="layer-row active" onclick="selectLayer('lock_card')">
-            <div class="layer-left"><button class="eye-btn" onclick="event.stopPropagation()">&#128065;</button><span class="layer-name">Lock Overlay Card</span></div>
-          </div>
-          <div class="layer-row" onclick="selectLayer('lock_card')">
-            <div class="layer-left"><button class="eye-btn ${STATE.client.lock_timer_enabled?'':'off'}" onclick="event.stopPropagation();STATE.client.lock_timer_enabled=!STATE.client.lock_timer_enabled;renderAll();">&#128065;</button><span class="layer-name">Focus Session Timer Box</span></div>
-          </div>`;
-        return;
-      }
-      if (ACTIVE_ARTBOARD === "msgbox") {
-        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Student QMessageBox</span></div></div>`;
-        return;
-      }
-      if (ACTIVE_ARTBOARD === "shutdown") {
-        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Shutdown Countdown Dialog</span></div></div>`;
-        return;
-      }
-
-      let html = `
-        <div class="layer-row ${SELECTED_LAYER==='toolbar'?'active':''}" onclick="selectLayer('toolbar')">
-          <div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name"><b>Main Toolbar Layer</b></span></div>
-        </div>
-        <div class="layer-row ${SELECTED_LAYER==='colors'?'active':''}" onclick="selectLayer('colors')">
-          <div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name"><b>Header &amp; Theme Swatches</b></span></div>
-        </div>
-        <div style="font-size:10px;color:var(--ps-muted);margin:8px 0 4px;font-weight:700;">VISIBLE BUTTONS (${STATE.layout.order.length})</div>`;
-
-      STATE.layout.order.forEach((key, idx) => {
-        const isSep = key === "separator";
-        const meta = STATE.features[key] || { label: key };
-        html += `
-          <div class="layer-row" onclick="selectLayer('toolbar')">
-            <div class="layer-left">
-              <button class="eye-btn" title="Hide" onclick="event.stopPropagation();hideItem(${idx})">&#128065;</button>
-              <span class="layer-name">${isSep ? "--- Divider ---" : meta.label}</span>
-            </div>
-            <div class="layer-acts">
-              <button class="mini-btn" onclick="event.stopPropagation();moveItem(${idx},-1)">&uarr;</button>
-              <button class="mini-btn" onclick="event.stopPropagation();moveItem(${idx},1)">&darr;</button>
-            </div>
-          </div>`;
-      });
-
-      if (STATE.layout.hidden.length) {
-        html += `<div style="font-size:10px;color:var(--ps-muted);margin:8px 0 4px;font-weight:700;">HIDDEN LAYERS</div>`;
-        STATE.layout.hidden.forEach((key, idx) => {
-          const meta = STATE.features[key] || { label: key };
-          html += `
-            <div class="layer-row" style="opacity:0.65;">
-              <div class="layer-left">
-                <button class="eye-btn off" title="Show" onclick="restoreItem(${idx})">&empty;</button>
-                <span class="layer-name">${meta.label}</span>
-              </div>
-              <button class="mini-btn" style="width:auto;padding:0 5px;" onclick="restoreItem(${idx})">+Show</button>
-            </div>`;
-        });
-      }
-      lp.innerHTML = html;
     }
 
     function moveItem(idx, d) {
       const t = idx + d;
       if (t < 0 || t >= STATE.layout.order.length) return;
       [STATE.layout.order[idx], STATE.layout.order[t]] = [STATE.layout.order[t], STATE.layout.order[idx]];
-      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
+      pushHistory("Reorder Layer");
+      renderAll();
     }
     function hideItem(idx) {
       const r = STATE.layout.order.splice(idx, 1)[0];
       if (r !== "separator") STATE.layout.hidden.push(r);
-      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
+      pushHistory("Hide Layer");
+      renderAll();
     }
     function restoreItem(idx) {
       STATE.layout.order.push(STATE.layout.hidden.splice(idx, 1)[0]);
-      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
+      pushHistory("Show Layer");
+      renderAll();
     }
     function addSeparator() {
       STATE.layout.order.push("separator");
-      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
+      pushHistory("Add Divider");
+      renderAll();
+    }
+
+    function exportThemeJson() {
+      const blob = new Blob([JSON.stringify({ settings: STATE.settings, client: STATE.client, layout: STATE.layout }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "synapse-theme-preset.json";
+      a.click();
+      showToast("Exported synapse-theme-preset.json", true);
+    }
+
+    function importThemeJson(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const obj = JSON.parse(r.result);
+          if (obj.settings) STATE.settings = { ...STATE.settings, ...obj.settings };
+          if (obj.client) STATE.client = { ...STATE.client, ...obj.client };
+          if (obj.layout) STATE.layout = obj.layout;
+          pushHistory("Import Theme");
+          renderAll();
+          showToast("Imported theme preset", true);
+        } catch (err) {
+          showToast("Invalid theme JSON", false);
+        }
+      };
+      r.readAsText(f);
     }
 
     function showToast(msg, ok) {
@@ -1180,7 +1486,7 @@
     }
 
     async function saveAndApply(restartApp, syncPlugins) {
-      showToast(syncPlugins ? "Syncing QSS + client_config + plugin DLLs..." : "Applying...", true);
+      showToast(syncPlugins ? "Syncing QSS + Client Config + DLLs..." : "Applying...", true);
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1202,7 +1508,7 @@
             ? `Applied & restarted Synapse Command (${data.synced_paths.length} targets)`
             : `Live applied QSS + client_config (${data.synced_paths.length} targets)`;
         showToast(msg, true);
-        if (SELECTED_LAYER === "qss") renderProperties();
+        if (BOT_DOCK === "qss") renderBotDock();
       } else {
         showToast(data.error || "Apply failed", false);
       }
@@ -1219,12 +1525,37 @@
       if (data.ok) {
         STATE.settings = data.settings;
         STATE.raw_qss = qss;
+        pushHistory("Edit Raw QSS");
         renderAll();
         showToast("Raw QSS hot-reloaded!", true);
       } else {
         showToast(data.error || "Invalid QSS", false);
       }
     }
+
+    // Photoshop Keyboard Shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.target.matches("input, textarea, select")) return;
+      if (e.ctrlKey && e.key.toLowerCase() === "z") { e.preventDefault(); undoHistory(); }
+      else if (e.ctrlKey && e.key.toLowerCase() === "y") { e.preventDefault(); redoHistory(); }
+      else if (e.ctrlKey && e.key.toLowerCase() === "s") { e.preventDefault(); saveAndApply(false, false); }
+      else if (e.ctrlKey && e.key.toLowerCase() === "r") { e.preventDefault(); toggleRulers(); }
+      else if (e.ctrlKey && e.key.toLowerCase() === "h") { e.preventDefault(); toggleGuides(); }
+      else if (e.ctrlKey && e.key === "0") { e.preventDefault(); setZoom("fit"); }
+      else if (e.ctrlKey && e.key === "1") { e.preventDefault(); setZoom(1); }
+      else if (!e.ctrlKey && !e.altKey) {
+        const k = e.key.toLowerCase();
+        if (k === "v") activateTool("move");
+        else if (k === "m") activateTool("guides");
+        else if (k === "u") activateTool("shape");
+        else if (k === "t") activateTool("type");
+        else if (k === "g") activateTool("bucket");
+        else if (k === "i") activateTool("eyedropper");
+        else if (k === "s") activateTool("presets");
+        else if (k === "h") activateTool("hand");
+        else if (k === "z") activateTool("zoom");
+      }
+    });
 
     loadState();
   </script>
