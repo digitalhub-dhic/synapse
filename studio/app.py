@@ -22,6 +22,10 @@ PAYLOAD_DIR = Path(r"\\192.168.1.50\public\Synapse\4-Auto-Updater\Payload")
 LIVE_QSS = DATA_DIR / "custom_theme.qss"
 LIVE_LAYOUT = DATA_DIR / "toolbar_layout.json"
 LIVE_CLIENT_CFG = DATA_DIR / "client_config.json"
+DIGICLIENT_EXE = PROG_DIR / "DigiClient.exe"
+PUB_KEY_FILE = DATA_DIR / "keys" / "public" / "Digihub" / "key"
+VERSION_TXT = DATA_DIR / "installed_version.txt"
+PAYLOAD_VER_JSON = PAYLOAD_DIR / "client_version.json"
 
 TEXTMESSAGE_DLL = PROG_DIR / "plugins" / "textmessage.dll"
 POWERCONTROL_DLL = PROG_DIR / "plugins" / "powercontrol.dll"
@@ -757,7 +761,28 @@ def check_runtime_status() -> dict[str, Any]:
             port_open = True
     except OSError:
         port_open = False
-    return {"synapse_running": port_open, "payload_reachable": PAYLOAD_DIR.exists()}
+    vnc_open = False
+    try:
+        with socket.create_connection(("127.0.0.1", 11100), timeout=0.35):
+            vnc_open = True
+    except OSError:
+        vnc_open = False
+    inst_ver = VERSION_TXT.read_text(encoding="utf-8").strip() if VERSION_TXT.exists() else "4.11.9.0"
+    payload_ver = ""
+    if PAYLOAD_VER_JSON.exists():
+        try:
+            payload_ver = json.loads(PAYLOAD_VER_JSON.read_text(encoding="utf-8")).get("version", "")
+        except Exception:
+            pass
+    return {
+        "synapse_running": port_open,
+        "agent_service_up": vnc_open,
+        "payload_reachable": PAYLOAD_DIR.exists(),
+        "public_key_ok": PUB_KEY_FILE.exists(),
+        "installed_version": inst_ver,
+        "payload_version": payload_ver,
+        "digiclient_exists": DIGICLIENT_EXE.exists(),
+    }
 
 
 def parse_input_payload(data: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -897,6 +922,35 @@ def api_raw_qss():
     synced = sync_qss_everywhere(qss_text, include_payload=sync_payload)
     settings, _ = read_settings_from_qss()
     return jsonify({"ok": True, "synced_paths": synced, "settings": settings})
+
+
+@app.route("/api/agent/action", methods=["POST"])
+def api_agent_action():
+    data = request.get_json(force=True) or {}
+    action = str(data.get("action", ""))
+    if action == "launch_configurator":
+        if not DIGICLIENT_EXE.exists():
+            return jsonify({"ok": False, "error": "DigiClient.exe not found"}), 404
+        subprocess.Popen([str(DIGICLIENT_EXE)], cwd=str(PROG_DIR), creationflags=0x00000008)
+        return jsonify({"ok": True, "message": "Launched DigiAgent Configurator (Synapse Agent)"})
+    if action == "restart_service":
+        subprocess.run(
+            ["powershell", "-NoProfile", "-Command", 'Restart-Service -Name "DigiAgentService" -Force'],
+            check=False,
+            creationflags=0x08000000,
+        )
+        return jsonify({"ok": True, "status": check_runtime_status(), "message": "DigiAgentService restarted"})
+    if action == "restart_command":
+        subprocess.run(
+            [
+                "powershell", "-NoProfile", "-Command",
+                'Get-Process -Name "digiagent-master" -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 500; Start-ScheduledTask -TaskName "LaunchSynapseCommand"',
+            ],
+            check=False,
+            creationflags=0x08000000,
+        )
+        return jsonify({"ok": True, "status": check_runtime_status(), "message": "Synapse Command restarted"})
+    return jsonify({"ok": False, "error": f"Unknown action: {action}"}), 400
 
 
 if __name__ == "__main__":

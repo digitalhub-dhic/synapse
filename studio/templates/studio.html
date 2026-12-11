@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synapse Studio — Adobe-Style UI, Client &amp; Theme Designer</title>
+  <title>Synapse Studio &amp; Agent — Photoshop-Style UI, Client &amp; Fleet Designer</title>
   <style>
     :root {
       --ps-bg: #1e1e1e;
@@ -29,7 +29,7 @@
       height: 100vh; display: flex; flex-direction: column; overflow: hidden;
     }
 
-    /* 1. Photoshop Menu Bar with Real Dropdowns */
+    /* 1. Photoshop Menu Bar */
     .ps-menubar {
       height: 30px; background: #2b2b2c; border-bottom: 1px solid #141414;
       display: flex; align-items: center; justify-content: space-between;
@@ -48,7 +48,7 @@
     }
     .menu-btn:hover, .menu-wrap.open .menu-btn { background: #3c3c3e; color: #fff; }
     .menu-drop {
-      display: none; position: absolute; top: 100%; left: 0; min-width: 210px;
+      display: none; position: absolute; top: 100%; left: 0; min-width: 225px;
       background: #2b2b2e; border: 1px solid #45454a; border-radius: 5px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.72); padding: 4px; z-index: 90;
     }
@@ -70,13 +70,13 @@
     .dot { width: 6px; height: 6px; border-radius: 50%; background: #64748b; }
     .dot.on { background: #35c982; }
 
-    /* 2. Contextual Options Bar */
+    /* 2. Contextual Tool Options Bar */
     .ps-optionsbar {
       height: 36px; background: #252526; border-bottom: 1px solid #141414;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 10px; gap: 8px; flex-shrink: 0;
     }
-    .opt-left { display: flex; align-items: center; gap: 7px; color: #ccc; font-size: 11px; overflow-x: auto; }
+    .opt-left { display: flex; align-items: center; gap: 6px; color: #ccc; font-size: 11px; overflow-x: auto; }
     .opt-chip {
       background: #1a1a1c; border: 1px solid var(--ps-border); border-radius: 4px;
       padding: 2px 8px; font-size: 11px; color: #fff; display: inline-flex; align-items: center; gap: 5px;
@@ -93,51 +93,70 @@
     .btn-lime:hover { background: #8df028; color: #090d07; }
     .btn-blue { background: #2663c7; color: #fff; border-color: #3b82f6; }
     .btn-blue:hover { background: #3b82f6; }
+    .btn-danger { background: #47191e; color: #fca5a5; border-color: #7f2d36; }
+    .btn-danger:hover { background: #b91c1c; color: #fff; border-color: #ef4444; }
     .btn-xs { padding: 2px 6px; font-size: 10px; }
 
     /* 3. Main 3-Column Photoshop Workbench */
     .ps-workbench {
-      flex: 1; display: grid; grid-template-columns: 46px 1fr 340px;
+      flex: 1; display: grid; grid-template-columns: 74px 1fr 342px;
       min-height: 0; overflow: hidden;
     }
+    .ps-workbench.tools-1col { grid-template-columns: 44px 1fr 342px; }
+    .ps-workbench.clean-screen { grid-template-columns: 0 1fr 0; }
+    .ps-workbench.clean-screen .ps-tools,
+    .ps-workbench.clean-screen .ps-dock { display: none; }
 
-    /* Far-Left Full Photoshop Tool Strip */
+    /* Authentic 2-Column Photoshop Tool Dock (22 Tools + FG/BG Stack) */
     .ps-tools {
       background: #252526; border-right: 1px solid #161616;
-      display: flex; flex-direction: column; align-items: center; padding: 6px 0 10px;
-      gap: 3px; overflow-y: auto;
+      display: flex; flex-direction: column; align-items: center; padding: 4px 4px 8px;
+      gap: 4px; overflow-y: auto;
     }
+    .tools-collapse {
+      width: 100%; height: 16px; background: #1c1c1e; border: 1px solid #323236;
+      border-radius: 3px; color: #9a9a9e; font-size: 9px; cursor: pointer; display: grid; place-items: center;
+    }
+    .tools-collapse:hover { color: #fff; border-color: var(--accent); }
+    .tools-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%;
+    }
+    .ps-workbench.tools-1col .tools-grid { grid-template-columns: 1fr; }
     .tool-btn {
-      width: 34px; height: 30px; border-radius: 4px;
+      width: 100%; height: 28px; border-radius: 4px;
       background: transparent; border: 1px solid transparent;
       color: #b4b4b8; cursor: pointer; display: grid; place-items: center;
-      position: relative; flex-shrink: 0;
+      position: relative; padding: 0;
     }
     .tool-btn:hover { background: #333336; color: #fff; }
     .tool-btn.active {
       background: #171718; border-color: #505056; color: var(--lime);
       box-shadow: inset 2px 0 0 var(--accent);
     }
-    .tool-btn svg { width: 15px; height: 15px; }
+    .tool-btn svg { width: 14px; height: 14px; }
     .tool-key {
-      position: absolute; bottom: 1px; right: 2px; font-size: 7px; color: #71717a; font-weight: 700;
+      position: absolute; bottom: 1px; right: 2px; font-size: 7px; color: #6e727a; font-weight: 700;
     }
-    .tool-sep { width: 24px; height: 1px; background: #383838; margin: 2px 0; flex-shrink: 0; }
+    .tool-sep { grid-column: 1 / -1; height: 1px; background: #383838; margin: 2px 2px; }
 
-    /* Photoshop FG / BG Color Box at bottom of tools */
-    .fgbg-box {
-      margin-top: auto; width: 32px; height: 32px; position: relative; flex-shrink: 0; cursor: pointer;
+    /* Foreground / Background Swatch Stack + Swap + Mask */
+    .fgbg-wrap {
+      margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 6px;
     }
+    .fgbg-box { width: 34px; height: 34px; position: relative; cursor: pointer; }
     .bg-sq {
-      position: absolute; right: 1px; bottom: 1px; width: 18px; height: 18px;
+      position: absolute; right: 1px; bottom: 1px; width: 19px; height: 19px;
       border: 1.5px solid #e4e4e7; border-radius: 2px;
     }
     .fg-sq {
-      position: absolute; left: 1px; top: 1px; width: 18px; height: 18px;
-      border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+      position: absolute; left: 1px; top: 1px; width: 19px; height: 19px;
+      border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.65);
+    }
+    .swap-mini {
+      display: flex; gap: 4px;
     }
 
-    /* Center Viewport, Tabs & Rulers */
+    /* Center Matte Viewport + Tabs + Rulers */
     .ps-viewport {
       background: var(--ps-matte); display: flex; flex-direction: column;
       min-width: 0; min-height: 0; position: relative;
@@ -148,7 +167,7 @@
       flex-shrink: 0; overflow-x: auto;
     }
     .doc-tab {
-      display: flex; align-items: center; gap: 7px; padding: 0 12px;
+      display: flex; align-items: center; gap: 6px; padding: 0 11px;
       font-size: 11px; color: #9a9a9e; background: #242426; border: 1px solid #171718;
       border-bottom: none; border-radius: 5px 5px 0 0; cursor: pointer;
       white-space: nowrap; margin-top: 3px;
@@ -192,14 +211,13 @@
     .canvas-stage.tool-zoom { cursor: zoom-in; }
     .canvas-stage.tool-hand { cursor: grab; }
     .canvas-stage.tool-hand:active { cursor: grabbing; }
-    .canvas-stage.tool-eye { cursor: crosshair; }
+    .canvas-stage.tool-eyedropper { cursor: crosshair; }
 
     .artboard-wrap {
       transform-origin: center center; transition: transform 0.12s ease;
       position: relative; flex-shrink: 0;
     }
 
-    /* Photoshop Selection Outline + Corner Handles + Guides Overlay */
     .ps-selectable { position: relative; cursor: pointer; }
     .ps-selectable.ps-selected::after {
       content: ""; position: absolute; inset: -2px;
@@ -366,7 +384,6 @@
       border: 1.5px solid #4A5B28; color: #B7E34B; font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
     }
     .lock-footer { font-size: 11px; color: #A1A1AA; }
-
     .client-msgbox { width: 440px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.75); }
     .win-bar {
       height: 28px; background: #14171c; border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -386,13 +403,34 @@
     .sd-track { height: 8px; border-radius: 4px; overflow: hidden; border: 1px solid #2A3139; }
     .sd-chunk { width: 65%; height: 100%; border-radius: 3px; }
 
+    /* Compare All 4 Artboards Grid & Agent Hub Artboard */
+    .compare-grid {
+      width: 1060px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px;
+    }
+    .cmp-card {
+      background: #181a1f; border: 1px solid #353840; border-radius: 10px; padding: 12px; cursor: pointer;
+    }
+    .cmp-card:hover { border-color: var(--accent); }
+    .cmp-title { font-size: 11px; font-weight: 700; color: var(--lime); margin-bottom: 8px; display: flex; justify-content: space-between; }
+
+    .agent-board {
+      width: 860px; background: #111518; border: 1px solid #2a3139; border-radius: 12px;
+      padding: 20px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+    .agent-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    .ag-card {
+      background: #181d22; border: 1px solid #2b333c; border-radius: 9px; padding: 12px;
+    }
+    .ag-card small { display: block; font-size: 10px; color: #9298a2; text-transform: uppercase; }
+    .ag-card b { display: block; font-size: 15px; margin: 4px 0; color: #fafafa; }
+
     .canvas-statusbar {
       height: 24px; background: #1f1f21; border-top: 1px solid #111;
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
       font-size: 10px; color: var(--ps-muted); flex-shrink: 0;
     }
 
-    /* Right Photoshop Dock (Tabbed Properties/Swatches/History + Layers/QSS) */
+    /* Right Photoshop Dock */
     .ps-dock {
       background: var(--ps-panel); border-left: 1px solid #161616;
       display: flex; flex-direction: column; min-height: 0; overflow: hidden;
@@ -415,9 +453,7 @@
     .prop-group { margin-bottom: 12px; }
     .prop-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ps-muted); margin-bottom: 7px; }
     .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-    .preset-card {
-      background: #1b1b1c; border: 1px solid #333336; border-radius: 6px; padding: 7px 8px; cursor: pointer;
-    }
+    .preset-card { background: #1b1b1c; border: 1px solid #333336; border-radius: 6px; padding: 7px 8px; cursor: pointer; }
     .preset-card:hover { border-color: var(--accent); background: #21291f; }
     .preset-card strong { display: block; font-size: 11px; color: #fff; }
     .preset-card span { font-size: 9px; color: var(--ps-muted); }
@@ -434,8 +470,7 @@
     }
     .text-in, .textarea-in {
       width: 100%; background: #18181a; border: 1px solid #3c3c40; color: #fff;
-      border-radius: 4px; padding: 6px 8px; font-size: 11px; font-family: inherit;
-      margin-bottom: 8px; user-select: text;
+      border-radius: 4px; padding: 6px 8px; font-size: 11px; font-family: inherit; margin-bottom: 8px; user-select: text;
     }
     .text-in:focus, .textarea-in:focus { outline: none; border-color: var(--accent); }
     .color-row {
@@ -491,11 +526,11 @@
   </style>
 </head>
 <body>
-  <!-- 1. Photoshop Top Menu Bar -->
+  <!-- 1. Photoshop Menu Bar -->
   <header class="ps-menubar">
     <div class="ps-menu-left">
       <div class="ps-badge">Sy</div>
-      <strong style="font-size:12px;">Synapse Studio</strong>
+      <strong style="font-size:12px;">Synapse Studio &amp; Agent</strong>
 
       <div class="menu-wrap">
         <button class="menu-btn" onclick="toggleMenu(this)">File</button>
@@ -515,6 +550,8 @@
           <div class="drop-item" onclick="undoHistory();closeMenus()"><span>Undo</span><kbd>Ctrl+Z</kbd></div>
           <div class="drop-item" onclick="redoHistory();closeMenus()"><span>Redo</span><kbd>Ctrl+Y</kbd></div>
           <div class="drop-sep"></div>
+          <div class="drop-item" onclick="smartHarmonize();closeMenus()"><span>Magic Auto-Harmonize</span><kbd>W</kbd></div>
+          <div class="drop-item" onclick="healContrast();closeMenus()"><span>Auto-Fix Contrast</span><kbd>J</kbd></div>
           <div class="drop-item" onclick="loadPreset('synapse_slim');closeMenus()"><span>Reset to Slim Glass</span></div>
         </div>
       </div>
@@ -522,10 +559,22 @@
       <div class="menu-wrap">
         <button class="menu-btn" onclick="toggleMenu(this)">Artboards</button>
         <div class="menu-drop">
-          <div class="drop-item" onclick="switchArtboard('teacher');closeMenus()"><span>Teacher Command App</span></div>
+          <div class="drop-item" onclick="switchArtboard('teacher');closeMenus()"><span>Teacher Command</span></div>
           <div class="drop-item" onclick="switchArtboard('lock');closeMenus()"><span>Student Lock &amp; Timer</span></div>
           <div class="drop-item" onclick="switchArtboard('msgbox');closeMenus()"><span>Student Message Box</span></div>
           <div class="drop-item" onclick="switchArtboard('shutdown');closeMenus()"><span>Student Shutdown Alert</span></div>
+          <div class="drop-item" onclick="switchArtboard('agent');closeMenus()"><span>Synapse Agent &amp; Fleet</span></div>
+          <div class="drop-sep"></div>
+          <div class="drop-item" onclick="switchArtboard('compare');closeMenus()"><span>All Artboards Grid</span><kbd>K</kbd></div>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button class="menu-btn" onclick="toggleMenu(this)">Agent</button>
+        <div class="menu-drop">
+          <div class="drop-item" onclick="runAgentAction('launch_configurator');closeMenus()"><span>Open DigiClient Configurator</span></div>
+          <div class="drop-item" onclick="runAgentAction('restart_service');closeMenus()"><span>Restart DigiAgentService</span></div>
+          <div class="drop-item" onclick="runAgentAction('restart_command');closeMenus()"><span>Restart Synapse Command</span></div>
         </div>
       </div>
 
@@ -533,11 +582,12 @@
         <button class="menu-btn" onclick="toggleMenu(this)">View</button>
         <div class="menu-drop">
           <div class="drop-item" onclick="setZoom('fit');closeMenus()"><span>Fit on Screen</span><kbd>Ctrl+0</kbd></div>
-          <div class="drop-item" onclick="setZoom(1);closeMenus()"><span>Actual Pixels (100%)</span><kbd>Ctrl+1</kbd></div>
-          <div class="drop-item" onclick="setZoom(1.25);closeMenus()"><span>Zoom 125%</span></div>
+          <div class="drop-item" onclick="setZoom(1);closeMenus()"><span>100% Actual Pixels</span><kbd>Ctrl+1</kbd></div>
+          <div class="drop-item" onclick="setZoom(1.25);closeMenus()"><span>125% Zoom</span></div>
           <div class="drop-sep"></div>
-          <div class="drop-item" onclick="toggleRulers();closeMenus()"><span>Toggle Pixel Rulers</span><kbd>Ctrl+R</kbd></div>
-          <div class="drop-item" onclick="toggleGuides();closeMenus()"><span>Toggle Spec Badges</span><kbd>Ctrl+H</kbd></div>
+          <div class="drop-item" onclick="toggleRulers();closeMenus()"><span>Toggle Rulers</span><kbd>Ctrl+R</kbd></div>
+          <div class="drop-item" onclick="toggleGuides();closeMenus()"><span>Toggle Spec Guides</span><kbd>Ctrl+H</kbd></div>
+          <div class="drop-item" onclick="toggleCleanPreview();closeMenus()"><span>Clean Screen Preview</span><kbd>F</kbd></div>
         </div>
       </div>
     </div>
@@ -549,7 +599,7 @@
     </div>
   </header>
 
-  <!-- 2. Contextual Tool Options Bar -->
+  <!-- 2. Contextual Options Bar -->
   <div class="ps-optionsbar">
     <div id="optionsLeft" class="opt-left"></div>
     <div class="opt-right">
@@ -563,75 +613,133 @@
   </div>
 
   <!-- 3. Photoshop 3-Column Workbench -->
-  <div class="ps-workbench">
-    <!-- Complete Left Tool Rail (11 Real Tools + FG/BG Swatch Stack) -->
+  <div id="psWorkbench" class="ps-workbench">
+    <!-- Classic 2-Column 22-Tool Photoshop Tool Dock -->
     <aside class="ps-tools">
-      <button class="tool-btn active" data-tool="move" title="Move / Select Tool (V)" onclick="activateTool('move', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
-        <span class="tool-key">V</span>
-      </button>
-      <button class="tool-btn" data-tool="guides" title="Marquee &amp; Spec Guides Tool (M)" onclick="activateTool('guides', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
-        <span class="tool-key">M</span>
-      </button>
-      <button class="tool-btn" data-tool="shape" title="Shape, Radius &amp; Button Sizing (U)" onclick="activateTool('shape', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>
-        <span class="tool-key">U</span>
-      </button>
-      <button class="tool-btn" data-tool="type" title="Typography &amp; Text Copy Tool (T)" onclick="activateTool('type', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M12 6v13M8 19h8"/></svg>
-        <span class="tool-key">T</span>
-      </button>
-      <div class="tool-sep"></div>
-      <button class="tool-btn" data-tool="bucket" title="Paint Bucket / Surface &amp; Glass Fill (G)" onclick="activateTool('bucket', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 11l-8-8-7 7 8 8 7-7z"/><path d="M20 16s2 2 2 3.5a2 2 0 0 1-4 0C18 18 20 16 20 16z"/></svg>
-        <span class="tool-key">G</span>
-      </button>
-      <button class="tool-btn" data-tool="eyedropper" title="Eyedropper &amp; Swatches (I)" onclick="activateTool('eyedropper', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 22l5-1 11-11-4-4L3 17l-1 5zM14 6l4 4"/></svg>
-        <span class="tool-key">I</span>
-      </button>
-      <button class="tool-btn" data-tool="presets" title="Style Stamp / Presets (S)" onclick="activateTool('presets', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14v4H5zM9 17V9a3 3 0 0 1 6 0v8"/></svg>
-        <span class="tool-key">S</span>
-      </button>
-      <div class="tool-sep"></div>
-      <button class="tool-btn" data-tool="lock" title="Client Lock &amp; Timer Editor (L)" onclick="selectArtboardTool('lock','lock_card',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span class="tool-key">L</span>
-      </button>
-      <button class="tool-btn" data-tool="msg" title="Client Message Box Editor (K)" onclick="selectArtboardTool('msgbox','msgbox_win',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span class="tool-key">K</span>
-      </button>
-      <button class="tool-btn" data-tool="shutdown" title="Client Shutdown Alert Editor (P)" onclick="selectArtboardTool('shutdown','sd_win',this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/></svg>
-        <span class="tool-key">P</span>
-      </button>
-      <div class="tool-sep"></div>
-      <button class="tool-btn" data-tool="hand" title="Hand Pan Canvas Tool (H)" onclick="activateTool('hand', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v9l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 21h9a4 4 0 0 0 4-4v-4a2 2 0 0 0-2-2z"/></svg>
-        <span class="tool-key">H</span>
-      </button>
-      <button class="tool-btn" data-tool="zoom" title="Zoom Tool — Click Canvas to Zoom (Z)" onclick="activateTool('zoom', this)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-        <span class="tool-key">Z</span>
-      </button>
+      <button class="tools-collapse" title="Toggle 1-col / 2-col Tool Dock" onclick="document.getElementById('psWorkbench').classList.toggle('tools-1col')">&laquo;&raquo;</button>
+      <div class="tools-grid">
+        <button class="tool-btn active" data-tool="move" title="Move / Select Tool (V)" onclick="activateTool('move', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
+          <span class="tool-key">V</span>
+        </button>
+        <button class="tool-btn" data-tool="artboard" title="Artboard Compare Grid Tool (K)" onclick="activateTool('artboard', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          <span class="tool-key">K</span>
+        </button>
 
-      <!-- Foreground Accent / Background Surface Swatches -->
-      <div class="fgbg-box" title="Foreground (Accent) / Background (Surface) — click to switch to Swatches" onclick="switchTopDock('swatches')">
-        <div id="bgSq" class="bg-sq" style="background:#111518;"></div>
-        <div id="fgSq" class="fg-sq" style="background:#7CE01A;"></div>
+        <button class="tool-btn" data-tool="guides" title="Marquee &amp; Spec Guides (M)" onclick="activateTool('guides', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+          <span class="tool-key">M</span>
+        </button>
+        <button class="tool-btn" data-tool="lasso" title="Lasso / Layer Order Tool (N)" onclick="activateTool('lasso', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="10" rx="8" ry="6"/><path d="M12 16c0 3 3 4 5 5"/></svg>
+          <span class="tool-key">N</span>
+        </button>
+
+        <button class="tool-btn" data-tool="wand" title="Magic Wand Auto-Harmonize Palette (W)" onclick="activateTool('wand', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4l5 5L8 21l-5-5L15 4z"/><path d="M19 2v3M22 5h-3"/></svg>
+          <span class="tool-key">W</span>
+        </button>
+        <button class="tool-btn" data-tool="crop" title="Crop &amp; Toolbar Density (C)" onclick="activateTool('crop', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+          <span class="tool-key">C</span>
+        </button>
+
+        <button class="tool-btn" data-tool="eyedropper" title="Eyedropper &amp; Swatches (I)" onclick="activateTool('eyedropper', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 22l5-1 11-11-4-4L3 17l-1 5zM14 6l4 4"/></svg>
+          <span class="tool-key">I</span>
+        </button>
+        <button class="tool-btn" data-tool="heal" title="Spot Healing — Auto-Fix Contrast (J)" onclick="activateTool('heal', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-35 12 12)"/><circle cx="11" cy="11" r="1"/><circle cx="13" cy="13" r="1"/></svg>
+          <span class="tool-key">J</span>
+        </button>
+
+        <button class="tool-btn" data-tool="brush" title="Brush — Hover Rim &amp; Accent Paint (B)" onclick="activateTool('brush', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 14.5L3 21M18 3l3 3-9.5 9.5-3-3L18 3z"/></svg>
+          <span class="tool-key">B</span>
+        </button>
+        <button class="tool-btn" data-tool="presets" title="Clone Stamp — Presets (S)" onclick="activateTool('presets', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14v4H5zM9 17V9a3 3 0 0 1 6 0v8"/></svg>
+          <span class="tool-key">S</span>
+        </button>
+
+        <button class="tool-btn" data-tool="history" title="History Brush — Edit Timeline (Y)" onclick="activateTool('history', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+          <span class="tool-key">Y</span>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="Eraser — Reset Selected Layer (E)" onclick="activateTool('eraser', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 20H7L3 16l9-9 8 8-4 5z"/></svg>
+          <span class="tool-key">E</span>
+        </button>
+
+        <button class="tool-btn" data-tool="bucket" title="Paint Bucket — Fill &amp; Glass Alpha (G)" onclick="activateTool('bucket', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 11l-8-8-7 7 8 8 7-7z"/><path d="M20 16s2 2 2 3.5a2 2 0 0 1-4 0C18 18 20 16 20 16z"/></svg>
+          <span class="tool-key">G</span>
+        </button>
+        <button class="tool-btn" data-tool="blur" title="Blur — Frosted Glass Translucency (R)" onclick="activateTool('blur', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5C12 2.5 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 2.5 12 2.5z"/></svg>
+          <span class="tool-key">R</span>
+        </button>
+
+        <button class="tool-btn" data-tool="dodge" title="Dodge/Burn — Brightness Boost/Dim (O)" onclick="activateTool('dodge', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="15" r="5"/><path d="M13 11l7-7"/></svg>
+          <span class="tool-key">O</span>
+        </button>
+        <button class="tool-btn" data-tool="pen" title="Pen — Corner Radius &amp; Borders (P)" onclick="activateTool('pen', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          <span class="tool-key">P</span>
+        </button>
+
+        <button class="tool-btn" data-tool="type" title="Horizontal Type — Fonts &amp; Client Text (T)" onclick="activateTool('type', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M12 6v13M8 19h8"/></svg>
+          <span class="tool-key">T</span>
+        </button>
+        <button class="tool-btn" data-tool="path" title="Path Selection — QSS Selectors (A)" onclick="activateTool('path', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+          <span class="tool-key">A</span>
+        </button>
+
+        <button class="tool-btn" data-tool="shape" title="Shape — Button Sizing &amp; Padding (U)" onclick="activateTool('shape', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>
+          <span class="tool-key">U</span>
+        </button>
+        <button class="tool-btn" data-tool="lock" title="Client Lock, Message &amp; Agent Hub (L)" onclick="selectArtboardTool('lock','lock_card',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="tool-key">L</span>
+        </button>
+
+        <button class="tool-btn" data-tool="hand" title="Hand Tool — Drag to Pan Canvas (H)" onclick="activateTool('hand', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10V5a2 2 0 0 0-4 0v9l-1.5-1.5a2 2 0 0 0-2.8 2.8L7 21h9a4 4 0 0 0 4-4v-4a2 2 0 0 0-2-2z"/></svg>
+          <span class="tool-key">H</span>
+        </button>
+        <button class="tool-btn" data-tool="zoom" title="Zoom Tool — Click Zoom In / Alt+Click Out (Z)" onclick="activateTool('zoom', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+          <span class="tool-key">Z</span>
+        </button>
+      </div>
+
+      <!-- FG / BG Swatch Stack + Swap + Quick Mask -->
+      <div class="fgbg-wrap">
+        <div class="fgbg-box" title="Foreground (Accent) / Background (Modal Surface)" onclick="switchTopDock('swatches')">
+          <div id="bgSq" class="bg-sq" style="background:#111518;"></div>
+          <div id="fgSq" class="fg-sq" style="background:#7CE01A;"></div>
+        </div>
+        <div class="swap-mini">
+          <button class="mini-btn" title="Swap FG/BG Accent &amp; Modal (X)" onclick="swapFgBg()">&#8646;</button>
+          <button class="mini-btn" title="Clean Preview Mode (F)" onclick="toggleCleanPreview()">&#9634;</button>
+        </div>
       </div>
     </aside>
 
-    <!-- Center Matte Viewport + Document Tabs + Rulers -->
+    <!-- Center Matte Viewport + Tabs + Rulers -->
     <section class="ps-viewport">
       <div class="doc-tabs">
         <div class="doc-tab active" id="dtab-teacher" onclick="switchArtboard('teacher')">Teacher_Command.syn</div>
         <div class="doc-tab" id="dtab-lock" onclick="switchArtboard('lock')">Student_Lock_Timer.syn</div>
         <div class="doc-tab" id="dtab-msgbox" onclick="switchArtboard('msgbox')">Student_MessageBox.syn</div>
         <div class="doc-tab" id="dtab-shutdown" onclick="switchArtboard('shutdown')">Student_Shutdown.syn</div>
+        <div class="doc-tab" id="dtab-agent" onclick="switchArtboard('agent')">Synapse_Agent.syn</div>
+        <div class="doc-tab" id="dtab-compare" onclick="switchArtboard('compare')">All_Artboards</div>
       </div>
 
       <div id="rulerGrid" class="ruler-grid">
@@ -648,12 +756,12 @@
       </div>
 
       <div class="canvas-statusbar">
-        <div id="canvasCoords">Tool: Move (V) &bull; Ctrl+Z Undo &bull; Ctrl+R Rulers &bull; Click any layer on canvas</div>
+        <div id="canvasCoords">All 22 Photoshop Tools Active &bull; Hand (H) Drag Pan &bull; Ctrl+Z Undo &bull; F Clean Preview</div>
         <div id="zoomLabel">Fit &bull; Synapse Studio</div>
       </div>
     </section>
 
-    <!-- Right Photoshop Dock: Properties/Swatches/History + Layers/QSS -->
+    <!-- Right Photoshop Dock -->
     <aside class="ps-dock">
       <div class="dock-section dock-props">
         <div class="dock-tabs">
@@ -705,7 +813,7 @@
 
     const SWATCHES = ["#7CE01A", "#B7E34B", "#35C982", "#38BDF8", "#6366F1", "#F59E0B", "#EF4444", "#FCA5A5", "#111518", "#181D22", "#2A3139", "#FAFAFA"];
 
-    let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {} };
+    let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {}, status: {} };
     let HISTORY = [];
     let HIST_IDX = -1;
     let ACTIVE_TOOL = "move";
@@ -719,6 +827,7 @@
     let SHOW_RULERS = true;
     let SHOW_GUIDES = false;
     let TARGET_COLOR_KEY = "accent_hex";
+    let PAN_STATE = null;
 
     function pushHistory(label) {
       const snap = JSON.stringify({ settings: STATE.settings, client: STATE.client, layout: STATE.layout });
@@ -789,28 +898,78 @@
       document.getElementById("canvasStage").classList.toggle("show-guides", SHOW_GUIDES);
       renderOptionsBar();
     }
+    function toggleCleanPreview() {
+      document.getElementById("psWorkbench").classList.toggle("clean-screen");
+      requestAnimationFrame(applyCanvasScale);
+    }
+
+    function swapFgBg() {
+      const a = STATE.settings.accent_hex;
+      STATE.settings.accent_hex = STATE.settings.highlight_hex;
+      STATE.settings.highlight_hex = a;
+      pushHistory("Swap FG/Highlight");
+      renderAll();
+    }
+
+    function smartHarmonize() {
+      STATE.settings.dialog_bg_hex = "#111518";
+      STATE.settings.input_bg_hex = "#181D22";
+      STATE.settings.border_hex = "#2A3139";
+      STATE.settings.btn_text_hex = "#E4E8EE";
+      STATE.settings.danger_bg_hex = "#361014";
+      STATE.settings.danger_hex = "#FCA5A5";
+      pushHistory("Magic Wand Harmonize");
+      renderAll();
+      showToast("Harmonized palette tokens cleanly!", true);
+    }
+
+    function healContrast() {
+      STATE.settings.btn_text_hex = "#FAFAFA";
+      STATE.client.msg_text_hex = "#FAFAFA";
+      STATE.client.sd_text_hex = "#FAFAFA";
+      STATE.client.msg_btn_text_hex = "#090D07";
+      pushHistory("Spot Heal Contrast");
+      renderAll();
+      showToast("Repaired text & button contrast across App + Client DLLs!", true);
+    }
+
+    function nudgeBrightness(delta) {
+      STATE.settings.glass_alpha = Math.max(25, Math.min(100, (STATE.settings.glass_alpha || 72) + delta));
+      pushHistory(delta > 0 ? "Dodge (+Glass)" : "Burn (-Glass)");
+      renderAll();
+    }
 
     function activateTool(tool, el) {
       ACTIVE_TOOL = tool;
       document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
       else {
-        const match = document.querySelector(`.tool-btn[data-tool="${tool}"]`);
-        if (match) match.classList.add("active");
+        const m = document.querySelector(`.tool-btn[data-tool="${tool}"]`);
+        if (m) m.classList.add("active");
       }
 
       const stage = document.getElementById("canvasStage");
-      stage.classList.remove("tool-zoom", "tool-hand", "tool-eye");
+      stage.classList.remove("tool-zoom", "tool-hand", "tool-eyedropper");
       if (tool === "zoom") stage.classList.add("tool-zoom");
       if (tool === "hand") stage.classList.add("tool-hand");
-      if (tool === "eyedropper") stage.classList.add("tool-eye");
+      if (tool === "eyedropper") stage.classList.add("tool-eyedropper");
 
+      if (tool === "artboard") { switchArtboard("compare"); return; }
       if (tool === "guides") { SHOW_GUIDES = true; stage.classList.add("show-guides"); }
-      if (tool === "shape") { switchTopDock("props"); SELECTED_LAYER = "sizing"; }
-      if (tool === "type") { switchTopDock("props"); if (ACTIVE_ARTBOARD === "teacher") SELECTED_LAYER = "type"; }
-      if (tool === "bucket") { switchTopDock("props"); if (ACTIVE_ARTBOARD === "teacher") SELECTED_LAYER = "fill"; }
-      if (tool === "eyedropper") { switchTopDock("swatches"); }
+      if (tool === "lasso") { switchBotDock("layers"); SELECTED_LAYER = "sizing"; }
+      if (tool === "wand") { smartHarmonize(); return; }
+      if (tool === "crop") { loadPreset(STATE.settings.btn_height <= 26 ? "synapse_slim" : "ultra_compact"); return; }
+      if (tool === "heal") { healContrast(); return; }
+      if (tool === "brush") { switchTopDock("props"); SELECTED_LAYER = "colors"; }
       if (tool === "presets") { switchTopDock("props"); SELECTED_LAYER = "presets"; }
+      if (tool === "history") { switchTopDock("history"); }
+      if (tool === "eraser") { loadPreset("synapse_slim"); return; }
+      if (tool === "bucket" || tool === "blur") { switchTopDock("props"); SELECTED_LAYER = "fill"; }
+      if (tool === "dodge") { switchTopDock("props"); SELECTED_LAYER = "dodge"; }
+      if (tool === "pen" || tool === "shape") { switchTopDock("props"); SELECTED_LAYER = "sizing"; }
+      if (tool === "type") { switchTopDock("props"); SELECTED_LAYER = "type"; }
+      if (tool === "path") { switchBotDock("qss"); }
+      if (tool === "eyedropper") { switchTopDock("swatches"); }
       if (tool === "move") { switchTopDock("props"); SELECTED_LAYER = ACTIVE_ARTBOARD === "teacher" ? "toolbar" : SELECTED_LAYER; }
 
       renderAll();
@@ -830,8 +989,9 @@
       ACTIVE_ARTBOARD = ab;
       INAPP_MODAL = null;
       document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
-      document.getElementById("dtab-" + ab).classList.add("active");
-      const map = { teacher: "toolbar", lock: "lock_card", msgbox: "msgbox_win", shutdown: "sd_win" };
+      const tab = document.getElementById("dtab-" + ab);
+      if (tab) tab.classList.add("active");
+      const map = { teacher: "toolbar", lock: "lock_card", msgbox: "msgbox_win", shutdown: "sd_win", agent: "agent_cfg", compare: "sizing" };
       SELECTED_LAYER = map[ab] || "toolbar";
       renderAll();
     }
@@ -852,11 +1012,27 @@
 
     function onStageClick(ev) {
       if (ACTIVE_TOOL === "zoom") {
-        const order = ["fit", 0.75, 1, 1.25];
+        const order = ["fit", 0.75, 1, 1.25, 1.5];
         const idx = order.indexOf(ZOOM_MODE);
-        setZoom(order[(idx + 1) % order.length]);
+        const next = ev.altKey ? order[(idx - 1 + order.length) % order.length] : order[(idx + 1) % order.length];
+        setZoom(next);
       }
     }
+
+    // Hand Tool Drag-Pan
+    const stageEl = document.getElementById("canvasStage");
+    stageEl.addEventListener("mousedown", (e) => {
+      if (ACTIVE_TOOL === "hand") {
+        PAN_STATE = { x: e.clientX, y: e.clientY, sl: stageEl.scrollLeft, st: stageEl.scrollTop };
+      }
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (PAN_STATE) {
+        stageEl.scrollLeft = PAN_STATE.sl - (e.clientX - PAN_STATE.x);
+        stageEl.scrollTop = PAN_STATE.st - (e.clientY - PAN_STATE.y);
+      }
+    });
+    window.addEventListener("mouseup", () => { PAN_STATE = null; });
 
     function applyCanvasScale() {
       const stage = document.getElementById("canvasStage");
@@ -906,10 +1082,13 @@
     function renderOptionsBar() {
       const s = STATE.settings;
       const el = document.getElementById("optionsLeft");
-      const titles = { teacher: "Teacher_Command.syn", lock: "Student_Lock.syn", msgbox: "Student_MsgBox.syn", shutdown: "Student_Shutdown.syn" };
+      const titles = {
+        teacher: "Teacher_Command.syn", lock: "Student_Lock.syn", msgbox: "Student_MsgBox.syn",
+        shutdown: "Student_Shutdown.syn", agent: "Synapse_Agent.syn", compare: "All_Artboards"
+      };
       el.innerHTML = `
         <div class="opt-chip">Tool: <b style="color:var(--lime);">${ACTIVE_TOOL.toUpperCase()}</b></div>
-        <div class="opt-chip">Doc: <b>${titles[ACTIVE_ARTBOARD]}</b></div>
+        <div class="opt-chip">Doc: <b>${titles[ACTIVE_ARTBOARD] || ACTIVE_ARTBOARD}</b></div>
         <div class="opt-chip">H: <b>${s.btn_height}px</b> &bull; R: <b>${s.btn_radius}px</b> &bull; ${s.btn_uniform_width>0?s.btn_uniform_width+'px Uniform':'Fit'}</div>
         <div class="opt-chip">
           Zoom:
@@ -995,6 +1174,82 @@
       const wrap = document.getElementById("artboardWrap");
       const s = STATE.settings;
       const c = STATE.client;
+      const st = STATE.status || {};
+
+      if (ACTIVE_ARTBOARD === "compare") {
+        wrap.innerHTML = `
+          <div class="compare-grid">
+            <div class="cmp-card" onclick="switchArtboard('lock')">
+              <div class="cmp-title"><span>Student_Lock_Timer.syn</span><span>Click to Edit</span></div>
+              <div style="background:#0d1218;border-radius:8px;padding:18px;text-align:center;">
+                <span class="lock-title-badge" style="font-size:10px;padding:4px 14px;">${escHtml(c.lock_title)}</span>
+                <div style="color:#f4f4f5;font-size:13px;font-weight:600;margin:10px 0;">${escHtml(c.lock_message)}</div>
+                <span class="lock-timer-box" style="font-size:11px;padding:5px 14px;">FOCUS SESSION &bull; ${String(c.lock_timer_min).padStart(2,'0')}:00</span>
+              </div>
+            </div>
+            <div class="cmp-card" onclick="switchArtboard('msgbox')">
+              <div class="cmp-title"><span>Student_MessageBox.syn</span><span>Click to Edit</span></div>
+              <div style="background:${c.msg_bg_hex};border:1px solid ${c.msg_border_hex};border-radius:7px;padding:12px;">
+                <div style="font-size:10px;color:#9ca3af;margin-bottom:6px;">Message from teacher</div>
+                <div style="color:${c.msg_text_hex};font-size:${c.msg_font_size}px;margin-bottom:10px;">Please save your work before 10:30 AM.</div>
+                <div style="text-align:right;"><span style="background:${c.msg_btn_bg_hex};color:${c.msg_btn_text_hex};padding:4px 16px;border-radius:${c.msg_btn_radius}px;font-weight:700;font-size:11px;">OK</span></div>
+              </div>
+            </div>
+            <div class="cmp-card" onclick="switchArtboard('shutdown')">
+              <div class="cmp-title"><span>Student_Shutdown.syn</span><span>Click to Edit</span></div>
+              <div style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;padding:14px;">
+                <div style="font-weight:700;color:${c.sd_text_hex};margin-bottom:8px;">&#9211; Synapse Power Down</div>
+                <div style="color:${c.sd_text_hex};font-size:11px;margin-bottom:8px;">Computer powering down in 45 seconds.</div>
+                <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
+              </div>
+            </div>
+            <div class="cmp-card" onclick="switchArtboard('agent')">
+              <div class="cmp-title"><span>Synapse_Agent.syn</span><span>Fleet &amp; Configurator</span></div>
+              <div style="font-size:11px;color:#cbd2dc;line-height:1.6;">
+                <div>Service (:11100): <b style="color:${st.agent_service_up?'#35c982':'#f87171'}">${st.agent_service_up?'Running':'Offline'}</b></div>
+                <div>Command (:11410): <b style="color:${st.synapse_running?'#35c982':'#f87171'}">${st.synapse_running?'Online':'Offline'}</b></div>
+                <div>Version: <b style="color:var(--lime);">${st.installed_version || '4.11.9.0'}</b> &bull; Public Key: <b>${st.public_key_ok?'OK':'Missing'}</b></div>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (ACTIVE_ARTBOARD === "agent") {
+        wrap.innerHTML = `
+          <div class="agent-board">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #262c34;padding-bottom:12px;">
+              <div>
+                <h2 style="margin:0;font-size:16px;">Synapse Agent &amp; Fleet Hub</h2>
+                <span style="font-size:11px;color:#9298a2;">Merged service monitor, DigiClient Configurator launcher, client config &amp; Auto-Updater Payload sync</span>
+              </div>
+              <button class="btn btn-lime" onclick="runAgentAction('launch_configurator')">Open DigiClient Configurator</button>
+            </div>
+            <div class="agent-cards">
+              <div class="ag-card">
+                <small>DigiAgent Service (:11100)</small>
+                <b style="color:${st.agent_service_up?'#35c982':'#f87171'}">${st.agent_service_up?'Running':'Stopped'}</b>
+                <button class="btn btn-xs" onclick="runAgentAction('restart_service')">Restart Service</button>
+              </div>
+              <div class="ag-card">
+                <small>Synapse Command (:11410)</small>
+                <b style="color:${st.synapse_running?'#35c982':'#f87171'}">${st.synapse_running?'Responding':'Offline'}</b>
+                <button class="btn btn-xs" onclick="runAgentAction('restart_command')">Restart Console</button>
+              </div>
+              <div class="ag-card">
+                <small>Installed / Payload Version</small>
+                <b style="color:#b7e34b;">${st.installed_version || '4.11.9.0'} / ${st.payload_version || 'Synced'}</b>
+                <span style="font-size:10px;color:#9ca3af;">Public Key: ${st.public_key_ok?'Verified':'Missing'} &bull; Payload: ${st.payload_reachable?'Online':'Offline'}</span>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+              <button class="btn" onclick="switchArtboard('lock')">Edit Lock &amp; Timer Config</button>
+              <button class="btn" onclick="switchArtboard('msgbox')">Edit Student Message Box</button>
+              <button class="btn" onclick="switchArtboard('shutdown')">Edit Student Shutdown Alert</button>
+            </div>
+          </div>`;
+        return;
+      }
 
       if (ACTIVE_ARTBOARD === "teacher") {
         let btnsHtml = "";
@@ -1017,7 +1272,7 @@
           btnsHtml += `<div class="sim-btn" onclick="handlePreviewBtnClick(event,'${key}')" style="width:${w}px;height:${s.btn_height}px;border-radius:${s.btn_radius}px;font-size:${s.btn_font_size}px;padding:0 ${s.btn_pad_x}px;background:${bg};border-color:${bdr};color:${col};font-weight:600;">${ICONS[meta.icon] || ICONS.grid}<span>${meta.label}</span></div>`;
         }
 
-        const tbSel = ["toolbar","sizing","type","fill","presets"].includes(SELECTED_LAYER) ? "ps-selected" : "";
+        const tbSel = ["toolbar","sizing","type","fill","presets","dodge"].includes(SELECTED_LAYER) ? "ps-selected" : "";
         wrap.innerHTML = `
           <div class="art-teacher">
             <div class="sim-titlebar"><span>Synapse Command</span><span>&mdash; &nbsp; &#9633; &nbsp; &times;</span></div>
@@ -1108,7 +1363,7 @@
               <div class="sb-right">
                 <div class="sb-slider"><div class="sb-slider-fill"></div></div>
                 <span class="sb-btn">Auto</span>
-                <span style="font-family:monospace;color:#a1a1aa;">07:48</span>
+                <span style="font-family:monospace;color:#a1a1aa;">07:56</span>
                 <span class="sb-btn on">Inspector</span>
               </div>
             </div>
@@ -1131,7 +1386,7 @@
                 <div class="lock-footer">${footer}</div>
               </div>
             </div>
-            <div class="win-taskbar"><span>Windows Student Desktop (Locked Input)</span><span>07:48</span></div>
+            <div class="win-taskbar"><span>Windows Student Desktop (Locked Input)</span><span>07:56</span></div>
           </div>`;
       } else if (ACTIVE_ARTBOARD === "msgbox") {
         wrap.innerHTML = `
@@ -1152,7 +1407,7 @@
                 </div>
               </div>
             </div>
-            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:48</span></div>
+            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:56</span></div>
           </div>`;
       } else {
         wrap.innerHTML = `
@@ -1169,7 +1424,7 @@
                 <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
               </div>
             </div>
-            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:48</span></div>
+            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:56</span></div>
           </div>`;
       }
     }
@@ -1216,8 +1471,28 @@
         return;
       }
 
-      // Properties panel adapted by active selection
-      if (SELECTED_LAYER === "lock_card") {
+      if (SELECTED_LAYER === "agent_cfg") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Synapse Agent Controls</div>
+            <p style="font-size:11px;color:#9ca3af;margin:0 0 10px;">Merged agent operations for workstation control &amp; DigiClient.</p>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button class="btn btn-lime" onclick="runAgentAction('launch_configurator')">Launch DigiClient Configurator</button>
+              <button class="btn" onclick="runAgentAction('restart_service')">Restart DigiAgentService</button>
+              <button class="btn" onclick="runAgentAction('restart_command')">Restart Synapse Command</button>
+            </div>
+          </div>`;
+      } else if (SELECTED_LAYER === "dodge") {
+        el.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Dodge / Burn &mdash; Glass Luminance</div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <button class="btn" onclick="nudgeBrightness(10)">Dodge (+10%)</button>
+              <button class="btn" onclick="nudgeBrightness(-10)">Burn (-10%)</button>
+            </div>
+            ${sliderRow("Glass Opacity", "glass_alpha", 25, 100, s.glass_alpha, "%")}
+          </div>`;
+      } else if (SELECTED_LAYER === "lock_card") {
         el.innerHTML = `
           <div class="prop-group">
             <div class="prop-title">Client Lock &amp; Timer (client_config.json)</div>
@@ -1336,6 +1611,10 @@
       }
       if (ACTIVE_ARTBOARD === "shutdown") {
         lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Shutdown Countdown Dialog</span></div></div>`;
+        return;
+      }
+      if (ACTIVE_ARTBOARD === "agent") {
+        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Synapse Agent &amp; Services</span></div></div>`;
         return;
       }
 
@@ -1485,6 +1764,23 @@
       setTimeout(() => { t.className = "toast"; }, 5500);
     }
 
+    async function runAgentAction(action) {
+      showToast("Running " + action + "...", true);
+      const res = await fetch("/api/agent/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        if (data.status) STATE.status = data.status;
+        renderAll();
+        showToast(data.message || "Done", true);
+      } else {
+        showToast(data.error || "Action failed", false);
+      }
+    }
+
     async function saveAndApply(restartApp, syncPlugins) {
       showToast(syncPlugins ? "Syncing QSS + Client Config + DLLs..." : "Applying...", true);
       const res = await fetch("/api/apply", {
@@ -1533,7 +1829,7 @@
       }
     }
 
-    // Photoshop Keyboard Shortcuts
+    // Complete Photoshop Keyboard Shortcuts
     window.addEventListener("keydown", (e) => {
       if (e.target.matches("input, textarea, select")) return;
       if (e.ctrlKey && e.key.toLowerCase() === "z") { e.preventDefault(); undoHistory(); }
@@ -1546,14 +1842,29 @@
       else if (!e.ctrlKey && !e.altKey) {
         const k = e.key.toLowerCase();
         if (k === "v") activateTool("move");
+        else if (k === "k") activateTool("artboard");
         else if (k === "m") activateTool("guides");
-        else if (k === "u") activateTool("shape");
-        else if (k === "t") activateTool("type");
-        else if (k === "g") activateTool("bucket");
+        else if (k === "n") activateTool("lasso");
+        else if (k === "w") activateTool("wand");
+        else if (k === "c") activateTool("crop");
         else if (k === "i") activateTool("eyedropper");
+        else if (k === "j") activateTool("heal");
+        else if (k === "b") activateTool("brush");
         else if (k === "s") activateTool("presets");
+        else if (k === "y") activateTool("history");
+        else if (k === "e") activateTool("eraser");
+        else if (k === "g") activateTool("bucket");
+        else if (k === "r") activateTool("blur");
+        else if (k === "o") activateTool("dodge");
+        else if (k === "p") activateTool("pen");
+        else if (k === "t") activateTool("type");
+        else if (k === "a") activateTool("path");
+        else if (k === "u") activateTool("shape");
+        else if (k === "l") selectArtboardTool("lock", "lock_card");
         else if (k === "h") activateTool("hand");
         else if (k === "z") activateTool("zoom");
+        else if (k === "x") swapFgBg();
+        else if (k === "f") toggleCleanPreview();
       }
     });
 
