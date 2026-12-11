@@ -802,12 +802,12 @@ void ComputerManager::registerDiscoveredComputer( const QString& hostName, const
 	// - On Student Wi-Fi (192.168.30.x)
 	// - On Tailscale mesh (100.x.x.x)
 	// - Or explicit BYOD hostname
-	// ALL other local network/domain computers go to DIGIHUB (Lab)
+	// ALL other newly auto-scanned local network/domain computers go to Scanned (separate pool)
 	const bool isByod = ipAddress.startsWith( QStringLiteral( "192.168.30." ) ) ||
 						ipAddress.startsWith( QStringLiteral( "100." ) ) ||
 						hostName.startsWith( QStringLiteral( "BYOD-" ), Qt::CaseInsensitive );
 
-	const QString targetLocationName = isByod ? QStringLiteral( "BYOD" ) : QStringLiteral( "DIGIHUB" );
+	const QString targetLocationName = isByod ? QStringLiteral( "BYOD" ) : QStringLiteral( "Scanned" );
 	NetworkObject::Uid targetLocationUid;
 	NetworkObject::Uid fallbackLocationUid;
 
