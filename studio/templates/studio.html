@@ -12,7 +12,6 @@
       --ps-well: #1b1b1c;
       --ps-border: #383838;
       --ps-matte: #141416;
-      --ps-sel: #2c528c;
       --ps-text: #e6e6e6;
       --ps-muted: #9a9a9e;
       --accent: #7ce01a;
@@ -36,28 +35,22 @@
       overflow: hidden;
     }
 
-    /* 1. Photoshop Menu & Action Bar */
+    /* 1. Photoshop Menu Bar */
     .ps-menubar {
-      height: 32px;
-      background: #2b2b2c;
-      border-bottom: 1px solid #161616;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      flex-shrink: 0;
+      height: 32px; background: #2b2b2c; border-bottom: 1px solid #161616;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; flex-shrink: 0;
     }
     .ps-menu-left { display: flex; align-items: center; gap: 10px; }
     .ps-badge {
       width: 22px; height: 22px; border-radius: 4px;
       background: #142210; border: 1px solid #7ce01a;
-      color: #b7e34b; font-weight: 800; font-size: 11px;
-      display: grid; place-items: center; letter-spacing: -0.5px;
+      color: #b7e34b; font-weight: 800; font-size: 11px; display: grid; place-items: center;
     }
     .menu-items { display: flex; gap: 2px; }
     .menu-btn {
       background: transparent; border: none; color: #dcdcdc; padding: 4px 9px;
-      border-radius: 4px; font-size: 11px; cursor: pointer; position: relative;
+      border-radius: 4px; font-size: 11px; cursor: pointer;
     }
     .menu-btn:hover { background: #3c3c3e; color: #fff; }
     .ps-menu-right { display: flex; align-items: center; gap: 8px; }
@@ -72,58 +65,43 @@
 
     /* 2. Contextual Options Bar */
     .ps-optionsbar {
-      height: 36px;
-      background: #252526;
-      border-bottom: 1px solid #141414;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      gap: 10px;
-      flex-shrink: 0;
+      height: 36px; background: #252526; border-bottom: 1px solid #141414;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; gap: 10px; flex-shrink: 0;
     }
-    .opt-left { display: flex; align-items: center; gap: 12px; color: #ccc; font-size: 11px; }
+    .opt-left { display: flex; align-items: center; gap: 8px; color: #ccc; font-size: 11px; flex-wrap: nowrap; }
     .opt-chip {
       background: #1a1a1c; border: 1px solid var(--ps-border); border-radius: 4px;
-      padding: 3px 8px; font-size: 11px; color: #fff; display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 8px; font-size: 11px; color: #fff; display: inline-flex; align-items: center; gap: 5px;
     }
     .opt-right { display: flex; align-items: center; gap: 7px; }
     .btn {
       border-radius: 4px; padding: 4px 10px; font-size: 11px; font-weight: 600;
       cursor: pointer; border: 1px solid #454548; background: #323234; color: #eee;
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
     .btn:hover { background: #404044; border-color: var(--accent); color: #fff; }
     .btn-lime { background: #7ce01a; color: #090d07; border-color: #9ef83c; font-weight: 700; }
     .btn-lime:hover { background: #8df028; color: #090d07; }
     .btn-blue { background: #2663c7; color: #fff; border-color: #3b82f6; }
     .btn-blue:hover { background: #3b82f6; }
-    .btn-xs { padding: 2px 7px; font-size: 10px; }
+    .btn-xs { padding: 2px 6px; font-size: 10px; }
 
     /* 3. Main 3-Column Photoshop Workbench */
     .ps-workbench {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 44px 1fr 348px;
-      min-height: 0;
-      overflow: hidden;
+      flex: 1; display: grid; grid-template-columns: 44px 1fr 336px;
+      min-height: 0; overflow: hidden;
     }
 
-    /* Left Vertical Tool Rail */
+    /* Left Tool Rail */
     .ps-tools {
-      background: #252526;
-      border-right: 1px solid #161616;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 8px 0;
-      gap: 4px;
+      background: #252526; border-right: 1px solid #161616;
+      display: flex; flex-direction: column; align-items: center; padding: 8px 0; gap: 4px;
     }
     .tool-btn {
       width: 34px; height: 34px; border-radius: 5px;
       background: transparent; border: 1px solid transparent;
       color: #b4b4b8; cursor: pointer; display: grid; place-items: center;
-      position: relative;
     }
     .tool-btn:hover { background: #333336; color: #fff; }
     .tool-btn.active {
@@ -133,45 +111,30 @@
     .tool-btn svg { width: 17px; height: 17px; }
     .tool-sep { width: 22px; height: 1px; background: #383838; margin: 4px 0; }
 
-    /* Center Matte Viewport & Document Tabs */
+    /* Center Viewport & Document Tabs */
     .ps-viewport {
-      background: var(--ps-matte);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 0;
-      position: relative;
+      background: var(--ps-matte); display: flex; flex-direction: column;
+      min-width: 0; min-height: 0; position: relative;
     }
     .doc-tabs {
-      height: 30px;
-      background: #1c1c1d;
-      border-bottom: 1px solid #111;
-      display: flex;
-      align-items: stretch;
-      padding: 0 6px;
-      gap: 2px;
-      flex-shrink: 0;
-      overflow-x: auto;
+      height: 30px; background: #1c1c1d; border-bottom: 1px solid #111;
+      display: flex; align-items: stretch; padding: 0 6px; gap: 2px;
+      flex-shrink: 0; overflow-x: auto;
     }
     .doc-tab {
       display: flex; align-items: center; gap: 7px;
       padding: 0 12px; font-size: 11px; color: #9a9a9e;
       background: #242426; border: 1px solid #171718; border-bottom: none;
-      border-radius: 5px 5px 0 0; cursor: pointer; white-space: nowrap;
-      margin-top: 3px;
+      border-radius: 5px 5px 0 0; cursor: pointer; white-space: nowrap; margin-top: 3px;
     }
     .doc-tab:hover { color: #e2e2e2; }
     .doc-tab.active {
-      background: #141416; color: #fff; font-weight: 600;
-      border-top: 2px solid var(--accent);
+      background: #141416; color: #fff; font-weight: 600; border-top: 2px solid var(--accent);
     }
 
     .canvas-stage {
-      flex: 1;
-      overflow: auto;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
+      padding: 16px;
       background-image:
         linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
@@ -180,30 +143,33 @@
     }
     .artboard-wrap {
       transform-origin: center center;
-      transition: transform 0.15s ease;
+      transition: transform 0.12s ease;
       position: relative;
+      flex-shrink: 0;
     }
 
     /* Clickable Photoshop Selection Outline */
     .ps-selectable { position: relative; cursor: pointer; }
     .ps-selectable.ps-selected::after {
       content: ""; position: absolute; inset: -2px;
-      border: 1.5px solid #38bdf8; pointer-events: none; z-index: 20;
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+      border: 1.5px solid #38bdf8; pointer-events: none; z-index: 25;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28);
     }
     .ps-selectable:hover::before {
       content: ""; position: absolute; inset: -1px;
-      border: 1px dashed rgba(124, 224, 26, 0.55); pointer-events: none; z-index: 19;
+      border: 1px dashed rgba(124, 224, 26, 0.65); pointer-events: none; z-index: 24;
     }
 
-    /* Artboard 1: Teacher Command */
+    /* Artboard 1: Full-Fidelity 1140px Synapse Command Window */
     .art-teacher {
-      width: 780px;
+      width: 1140px;
       background: radial-gradient(circle at 22% -5%, #1d2f14 0%, #0c1013 44%, #090b0e 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .sim-titlebar {
       height: 24px; background: #07090b; border-bottom: 1px solid rgba(255,255,255,0.05);
@@ -216,53 +182,146 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .sim-toolbar {
-      display: flex; align-items: center; flex-wrap: wrap;
-      background: rgba(10, 14, 12, 0.28);
+      display: flex; align-items: center; flex-wrap: nowrap;
+      background: rgba(10, 14, 12, 0.25);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       padding: 4px 12px;
+      overflow-x: auto;
     }
     .sim-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       border: 1px solid rgba(255, 255, 255, 0.09); white-space: nowrap; flex-shrink: 0;
+      cursor: pointer; transition: filter 0.12s ease;
     }
+    .sim-btn:hover { filter: brightness(1.18); }
     .sim-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
     .sim-sep { width: 1px; background: rgba(255, 255, 255, 0.09); flex-shrink: 0; }
+
+    .sim-subheader {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; background: rgba(10, 14, 12, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 10px; color: #d4d4d8;
+    }
+    .sim-sub-controls { display: flex; align-items: center; gap: 8px; }
+    .sim-seg {
+      display: inline-flex; background: #191b20; border: 1px solid #252830;
+      border-radius: 6px; padding: 1px; gap: 1px;
+    }
+    .sim-seg span {
+      padding: 2px 8px; border-radius: 4px; font-size: 9px; color: #a1a1aa; font-weight: 600;
+    }
+    .sim-seg span.on { background: rgba(183, 227, 75, 0.14); color: #b7e34b; }
+    .sim-combo {
+      background: rgba(18, 22, 26, 0.86); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px; color: #fafafa; padding: 2px 9px; font-size: 9px; font-weight: 600;
+    }
+
     .sim-body {
-      display: grid; grid-template-columns: 145px 1fr 175px; gap: 10px;
-      padding: 10px 12px; height: 290px; background: rgba(10, 12, 14, 0.45); position: relative;
+      display: grid; grid-template-columns: 185px 1fr 225px; gap: 10px;
+      padding: 10px 12px; height: 390px; background: rgba(10, 12, 14, 0.48); position: relative;
     }
     .sim-panel {
       background: rgba(12, 16, 19, 0.84); border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 8px; padding: 8px; overflow: hidden;
+      border-radius: 10px; padding: 9px; display: flex; flex-direction: column; overflow: hidden;
     }
-    .sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
+    .sim-tree-filter {
+      margin: 7px 0; background: #191b20; border: 1px solid #252830; border-radius: 5px;
+      padding: 4px 8px; font-size: 9px; color: #71717a;
+    }
+    .sim-save-btn {
+      margin-top: auto; background: #191b20; border: 1px solid #252830; border-radius: 6px;
+      padding: 5px 8px; text-align: center; font-size: 10px; color: #c5c9d1; font-weight: 500;
+    }
+
+    .sim-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-content: start; }
     .sim-pc {
       background: #191b20; border: 1px solid #303a32; border-radius: 7px; padding: 6px;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .sim-pc.sel { background: #20251b; border-color: #b7e34b; }
     .sim-screen {
-      height: 52px; border-radius: 4px; background: #131920; position: relative; margin-bottom: 4px;
+      height: 76px; border-radius: 4px; background: linear-gradient(135deg, #171e26, #0f1318);
+      border: 1px solid rgba(255,255,255,0.05); position: relative; padding: 6px; overflow: hidden;
+    }
+    .sim-mini-win {
+      width: 78%; height: 42px; border-radius: 3px; background: #202731;
+      border: 1px solid rgba(255,255,255,0.08); padding: 4px;
     }
     .sim-badge {
-      position: absolute; top: 3px; right: 3px; font-size: 8px; font-weight: 700;
-      padding: 1px 5px; border-radius: 4px; background: #153528; color: #35c982;
+      position: absolute; top: 4px; right: 4px; font-size: 8px; font-weight: 700;
+      padding: 1px 6px; border-radius: 4px; background: #153528; color: #35c982;
     }
 
-    /* Artboard 2: Student Lock & Timer Screen */
-    .art-lock {
-      width: 720px; height: 420px;
-      background: linear-gradient(135deg, #10161c 0%, #090b0f 100%);
+    /* Full Inspector Telemetry */
+    .insp-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+      background: #191b20; border: 1px solid #252830; border-radius: 6px; padding: 2px; margin: 7px 0;
+    }
+    .insp-tabs span { text-align: center; font-size: 9px; padding: 3px; border-radius: 4px; color: #d4d4d8; font-weight: 600; }
+    .insp-tabs span.on { background: #1e2417; border: 1px solid #4a5b28; color: #b7e34b; }
+    .insp-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px; }
+    .insp-tile { background: #191b20; border-radius: 6px; padding: 6px 8px; }
+    .insp-tile small { display: block; font-size: 8px; color: #9298a2; }
+    .insp-tile b { font-size: 14px; }
+    .avail-bar { height: 5px; border-radius: 3px; background: #252830; overflow: hidden; display: flex; margin: 5px 0 8px; }
+    .insp-action {
+      background: #14171c; border: 1px solid #252830; border-radius: 5px;
+      padding: 5px 8px; font-size: 9px; color: #e4e4e7; display: flex; justify-content: space-between; margin-bottom: 4px;
+    }
+    .insp-kv {
+      display: flex; justify-content: space-between; font-size: 9px; padding: 3px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* Bottom App Statusbar */
+    .sim-statusbar {
+      height: 32px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.06); background: rgba(8, 10, 12, 0.65);
+      font-size: 10px; color: #d4d4d8;
+    }
+    .sb-left, .sb-right { display: flex; align-items: center; gap: 8px; }
+    .sb-btn {
+      background: rgba(18, 22, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 6px; padding: 3px 9px; font-size: 9px; font-weight: 600; color: #d4d4d8;
+    }
+    .sb-btn.on { background: #172610; border-color: #4a7c22; color: #8ce628; }
+    .sb-slider { width: 70px; height: 4px; background: #252830; border-radius: 2px; position: relative; }
+    .sb-slider-fill { width: 55%; height: 100%; background: #b7e34b; border-radius: 2px; }
+
+    /* In-App Modal Overlay inside Teacher Command Preview */
+    .inapp-overlay {
+      position: absolute; inset: 0; background: rgba(6, 8, 10, 0.62);
+      display: none; align-items: center; justify-content: center;
+      backdrop-filter: blur(2px); z-index: 30;
+    }
+    .inapp-overlay.show { display: flex; }
+    .inapp-dlg {
+      width: 310px; border-radius: 12px; padding: 16px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Client Artboards (Full Desktop Framing) */
+    .client-desktop {
+      width: 820px; height: 480px;
+      background: linear-gradient(135deg, #101720 0%, #0a0d12 100%);
       border: 1px solid #353840; border-radius: 10px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
-      display: grid; place-items: center; position: relative; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
     }
-    .lock-bg-blur {
-      position: absolute; inset: 0; opacity: 0.22;
-      background: radial-gradient(circle at 20% 20%, #2a3f5f, transparent 50%),
-                  radial-gradient(circle at 80% 70%, #203818, transparent 55%);
+    .client-stage {
+      flex: 1; display: grid; place-items: center; position: relative;
+      background: radial-gradient(circle at 22% 20%, rgba(42, 63, 95, 0.26), transparent 52%),
+                  radial-gradient(circle at 78% 75%, rgba(32, 56, 24, 0.24), transparent 55%);
     }
+    .win-taskbar {
+      height: 28px; background: rgba(12, 14, 18, 0.94); border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      font-size: 9px; color: #8c95a3;
+    }
+
     .lock-card {
-      position: relative; width: 560px; padding: 26px 32px;
+      position: relative; width: 580px; padding: 28px 34px;
       background: rgba(25, 27, 32, 0.96); border: 1.5px solid #252830; border-radius: 7px;
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
@@ -272,9 +331,7 @@
       background: #1E2417; border: 1px solid #4A5B28; color: #B7E34B;
       font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
     }
-    .lock-msg {
-      color: #F4F4F5; font-size: 20px; font-weight: 600; line-height: 1.35; max-width: 480px;
-    }
+    .lock-msg { color: #F4F4F5; font-size: 20px; font-weight: 600; line-height: 1.35; max-width: 500px; }
     .lock-timer-box {
       padding: 10px 28px; border-radius: 6px;
       background: rgba(30, 36, 23, 0.94); border: 1.5px solid #4A5B28; color: #B7E34B;
@@ -282,16 +339,7 @@
     }
     .lock-footer { font-size: 11px; color: #A1A1AA; }
 
-    /* Artboard 3: Student Message Box */
-    .art-msgbox-stage {
-      width: 680px; height: 390px;
-      background: radial-gradient(circle at 30% 30%, #1c242d, #0f1216);
-      border: 1px solid #353840; border-radius: 10px;
-      display: grid; place-items: center; box-shadow: 0 22px 54px rgba(0,0,0,0.7);
-    }
-    .client-msgbox {
-      width: 420px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.75);
-    }
+    .client-msgbox { width: 440px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.75); }
     .win-bar {
       height: 28px; background: #14171c; border-bottom: 1px solid rgba(255,255,255,0.08);
       padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
@@ -304,11 +352,7 @@
     }
     .msgbox-foot { padding: 0 20px 16px; display: flex; justify-content: flex-end; }
 
-    /* Artboard 4: Student Shutdown Countdown */
-    .art-shutdown {
-      width: 480px; padding: 18px 24px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
-    }
+    .art-shutdown { width: 480px; padding: 18px 24px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78); }
     .sd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 700; font-size: 13px; }
     .sd-body { text-align: center; margin-bottom: 14px; line-height: 1.4; }
     .sd-meta { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
@@ -321,19 +365,12 @@
       font-size: 10px; color: var(--ps-muted); flex-shrink: 0;
     }
 
-    /* Right Photoshop Dock: Properties (top) + Layers (bottom) */
+    /* Right Photoshop Dock */
     .ps-dock {
-      background: var(--ps-panel);
-      border-left: 1px solid #161616;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
+      background: var(--ps-panel); border-left: 1px solid #161616;
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
-    .dock-section {
-      display: flex; flex-direction: column; min-height: 0;
-      border-bottom: 1px solid #161616;
-    }
+    .dock-section { display: flex; flex-direction: column; min-height: 0; border-bottom: 1px solid #161616; }
     .dock-header {
       height: 28px; background: #2c2c2e; border-bottom: 1px solid #1b1b1d;
       padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
@@ -344,20 +381,25 @@
     .dock-layers { flex: 0.85; }
 
     .prop-group { margin-bottom: 12px; }
-    .prop-title {
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
-      color: var(--ps-muted); margin-bottom: 7px;
+    .prop-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--ps-muted); margin-bottom: 7px; }
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .preset-card {
+      background: #1b1b1c; border: 1px solid #333336; border-radius: 6px;
+      padding: 7px 8px; cursor: pointer;
     }
+    .preset-card:hover { border-color: var(--accent); background: #21291f; }
+    .preset-card strong { display: block; font-size: 11px; color: #fff; }
+    .preset-card span { font-size: 9px; color: var(--ps-muted); }
+
     .ctrl-row {
-      display: grid; grid-template-columns: 108px 1fr 48px;
+      display: grid; grid-template-columns: 104px 1fr 46px;
       align-items: center; gap: 7px; margin-bottom: 7px;
     }
     .ctrl-row label { font-size: 11px; color: #d4d4d8; }
     .ctrl-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .val-pill {
       text-align: right; font-family: Consolas, monospace; font-size: 10px;
-      color: var(--lime); background: #18181a; border: 1px solid #353538;
-      padding: 2px 4px; border-radius: 3px;
+      color: var(--lime); background: #18181a; border: 1px solid #353538; padding: 2px 4px; border-radius: 3px;
     }
     .text-in, .textarea-in {
       width: 100%; background: #18181a; border: 1px solid #3c3c40; color: #fff;
@@ -365,11 +407,9 @@
       margin-bottom: 8px; user-select: text;
     }
     .text-in:focus, .textarea-in:focus { outline: none; border-color: var(--accent); }
-
     .color-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 8px; background: #1c1c1e; border: 1px solid #323236;
-      border-radius: 4px; margin-bottom: 5px;
+      padding: 5px 8px; background: #1c1c1e; border: 1px solid #323236; border-radius: 4px; margin-bottom: 5px;
     }
     .color-row span { font-size: 11px; color: #d4d4d8; }
     .color-inputs { display: flex; align-items: center; gap: 6px; }
@@ -378,13 +418,9 @@
       width: 64px; background: #141416; border: 1px solid #38383c; color: #fff;
       border-radius: 3px; padding: 2px 5px; font-family: Consolas, monospace; font-size: 10px; user-select: text;
     }
-
     .swatches { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
-    .swatch {
-      width: 18px; height: 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
-    }
+    .swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
 
-    /* Photoshop Layers Panel */
     .layer-row {
       display: flex; align-items: center; justify-content: space-between;
       padding: 5px 7px; border-radius: 4px; margin-bottom: 2px;
@@ -405,22 +441,17 @@
       background: #2a2a2d; color: #ccc; font-size: 10px; cursor: pointer; display: grid; place-items: center;
     }
     .mini-btn:hover { border-color: var(--accent); color: #fff; }
-
     textarea.qss-box {
       width: 100%; height: 250px; background: #141416; color: #d9e2ec;
       border: 1px solid #38383c; border-radius: 4px; padding: 8px;
       font-family: Consolas, monospace; font-size: 10px; line-height: 1.4; user-select: text;
     }
-
-    .toast {
-      padding: 2px 9px; border-radius: 4px; font-weight: 600; display: none; font-size: 10px;
-    }
+    .toast { padding: 2px 9px; border-radius: 4px; font-weight: 600; display: none; font-size: 10px; }
     .toast.ok { display: inline-block; background: #172610; color: #b7e34b; border: 1px solid #4a7c22; }
     .toast.err { display: inline-block; background: #44161c; color: #fca5a5; border: 1px solid #991b1b; }
   </style>
 </head>
 <body>
-  <!-- 1. Photoshop Menu Bar -->
   <header class="ps-menubar">
     <div class="ps-menu-left">
       <div class="ps-badge">Sy</div>
@@ -439,19 +470,19 @@
     </div>
   </header>
 
-  <!-- 2. Contextual Options Bar -->
   <div class="ps-optionsbar">
     <div class="opt-left">
       <div class="opt-chip">Artboard: <b id="optArtboard" style="color:var(--lime);">Teacher_Command.syn</b></div>
-      <div class="opt-chip">Selected Layer: <b id="optLayer" style="color:#38bdf8;">Toolbar Buttons</b></div>
+      <div class="opt-chip">Layer: <b id="optLayer" style="color:#38bdf8;">Toolbar Buttons</b></div>
       <div class="opt-chip">
         Zoom:
+        <button class="btn btn-xs" onclick="setZoom('fit')">Fit</button>
         <button class="btn btn-xs" onclick="setZoom(0.75)">75%</button>
         <button class="btn btn-xs" onclick="setZoom(0.9)">90%</button>
         <button class="btn btn-xs" onclick="setZoom(1)">100%</button>
       </div>
-      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
-        <input type="checkbox" id="chkPayload" checked /> Sync Auto-Updater Payload
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;">
+        <input type="checkbox" id="chkPayload" checked /> Sync Payload
       </label>
     </div>
     <div class="opt-right">
@@ -461,9 +492,7 @@
     </div>
   </div>
 
-  <!-- 3. Photoshop 3-Column Workbench -->
   <div class="ps-workbench">
-    <!-- Far-Left Vertical Tool Rail -->
     <aside class="ps-tools">
       <button class="tool-btn active" title="Teacher App &amp; Move Tool (V)" onclick="selectTool('teacher', 'toolbar', this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
@@ -490,7 +519,6 @@
       </button>
     </aside>
 
-    <!-- Center Matte Canvas & Document Tabs -->
     <section class="ps-viewport">
       <div class="doc-tabs">
         <div class="doc-tab active" id="dtab-teacher" onclick="switchArtboard('teacher')">Teacher_Command.syn</div>
@@ -499,22 +527,21 @@
         <div class="doc-tab" id="dtab-shutdown" onclick="switchArtboard('shutdown')">Student_Shutdown.syn</div>
       </div>
 
-      <div class="canvas-stage">
+      <div id="canvasStage" class="canvas-stage">
         <div id="artboardWrap" class="artboard-wrap"></div>
       </div>
 
       <div class="canvas-statusbar">
-        <div id="canvasCoords">Click any element on the canvas to select &amp; edit its properties</div>
-        <div id="zoomLabel">100% &bull; Synapse Studio Pro</div>
+        <div id="canvasCoords">Click Power off / Timer / Message inside Teacher App to preview modals, or switch Artboards above</div>
+        <div id="zoomLabel">Fit &bull; Synapse Studio Pro</div>
       </div>
     </section>
 
-    <!-- Right Photoshop Dock: Properties + Layers -->
     <aside class="ps-dock">
       <div class="dock-section dock-props">
         <div class="dock-header">
           <span id="propHeader">Properties</span>
-          <span id="propSub" style="color:var(--lime);font-weight:600;font-size:10px;">Live</span>
+          <span style="color:var(--lime);font-weight:600;font-size:10px;">Live Sync</span>
         </div>
         <div id="propsPanel" class="dock-scroll"></div>
       </div>
@@ -522,9 +549,7 @@
       <div class="dock-section dock-layers">
         <div class="dock-header">
           <span>Layers</span>
-          <div style="display:flex;gap:4px;">
-            <button class="mini-btn" style="width:auto;padding:0 6px;" onclick="addSeparator()">+ Sep</button>
-          </div>
+          <button class="mini-btn" style="width:auto;padding:0 6px;" onclick="addSeparator()">+ Sep</button>
         </div>
         <div id="layersPanel" class="dock-scroll"></div>
       </div>
@@ -554,9 +579,11 @@
     const SWATCHES = ["#7CE01A", "#B7E34B", "#35C982", "#38BDF8", "#F59E0B", "#EF4444", "#FCA5A5", "#111518", "#181D22", "#2A3139", "#FAFAFA"];
 
     let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {} };
-    let ACTIVE_ARTBOARD = "teacher"; // teacher | lock | msgbox | shutdown
-    let SELECTED_LAYER = "toolbar";  // toolbar | sizing | colors | qss | lock_card | msgbox_win | sd_win
-    let ZOOM = 1;
+    let ACTIVE_ARTBOARD = "teacher";
+    let SELECTED_LAYER = "toolbar";
+    let INAPP_MODAL = null; // null | "power" | "lock" | "msg"
+    let ACTIVE_BTN = "ComputerMonitoring";
+    let ZOOM_MODE = "fit";
 
     async function loadState() {
       const res = await fetch("/api/state");
@@ -571,14 +598,35 @@
       return Math.max(54, Math.min(160, Math.round((base + s.btn_pad_x * 2 + 22) * (s.btn_width_scale / 100))));
     }
 
-    function setZoom(z) {
-      ZOOM = z;
-      document.getElementById("artboardWrap").style.transform = `scale(${z})`;
-      document.getElementById("zoomLabel").textContent = `${Math.round(z * 100)}% \u2022 Synapse Studio Pro`;
+    function applyCanvasScale() {
+      const stage = document.getElementById("canvasStage");
+      const wrap = document.getElementById("artboardWrap");
+      const art = wrap.firstElementChild;
+      if (!stage || !art) return;
+      let scale = ZOOM_MODE;
+      if (ZOOM_MODE === "fit") {
+        const availW = stage.clientWidth - 32;
+        const availH = stage.clientHeight - 32;
+        const aw = art.offsetWidth || 1040;
+        const ah = art.offsetHeight || 560;
+        scale = Math.min(1, availW / aw, availH / ah);
+        scale = Math.max(0.55, Math.round(scale * 100) / 100);
+      }
+      wrap.style.transform = `scale(${scale})`;
+      document.getElementById("zoomLabel").textContent =
+        (ZOOM_MODE === "fit" ? `Fit (${Math.round(scale * 100)}%)` : `${Math.round(scale * 100)}%`) + " \u2022 Synapse Studio Pro";
     }
+
+    function setZoom(z) {
+      ZOOM_MODE = z;
+      applyCanvasScale();
+    }
+
+    window.addEventListener("resize", () => { if (ZOOM_MODE === "fit") applyCanvasScale(); });
 
     function switchArtboard(ab) {
       ACTIVE_ARTBOARD = ab;
+      INAPP_MODAL = null;
       document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
       document.getElementById("dtab-" + ab).classList.add("active");
       const map = { teacher: "toolbar", lock: "lock_card", msgbox: "msgbox_win", shutdown: "sd_win" };
@@ -597,18 +645,14 @@
       document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
       ACTIVE_ARTBOARD = ab;
+      INAPP_MODAL = null;
       document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
       document.getElementById("dtab-" + ab).classList.add("active");
       SELECTED_LAYER = layer;
       renderAll();
     }
 
-    function selectLayer(layer, ab) {
-      if (ab && ab !== ACTIVE_ARTBOARD) {
-        ACTIVE_ARTBOARD = ab;
-        document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
-        document.getElementById("dtab-" + ab).classList.add("active");
-      }
+    function selectLayer(layer) {
       SELECTED_LAYER = layer;
       renderAll();
     }
@@ -638,6 +682,65 @@
       renderCanvas();
       renderProperties();
       renderLayers();
+      requestAnimationFrame(applyCanvasScale);
+    }
+
+    function handlePreviewBtnClick(ev, key) {
+      ev.stopPropagation();
+      if (key === "PowerDown") INAPP_MODAL = "power";
+      else if (key === "TimedLock") INAPP_MODAL = "lock";
+      else if (key === "TextMessage") INAPP_MODAL = "msg";
+      else { ACTIVE_BTN = key; INAPP_MODAL = null; SELECTED_LAYER = "toolbar"; }
+      renderAll();
+    }
+
+    function buildInAppModalHtml(s) {
+      if (!INAPP_MODAL) return "";
+      if (INAPP_MODAL === "power") {
+        return `
+          <div class="inapp-overlay show" onclick="INAPP_MODAL=null;renderAll()">
+            <div class="inapp-dlg" onclick="event.stopPropagation()" style="background:${s.dialog_bg_hex};border:1px solid ${s.border_hex};color:#FAFAFA;">
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.4px;margin-bottom:4px;">POWER DOWN COMPUTERS</div>
+              <div style="font-size:11px;font-weight:600;color:${s.highlight_hex};margin-bottom:10px;">20 computers selected</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                <div style="width:52px;height:28px;border-radius:7px;background:#0c1013;border:1px solid ${s.accent_hex};display:grid;place-items:center;font-weight:700;">5</div>
+                <span style="font-size:11px;color:#d4d4d8;">minutes</span>
+                <div style="width:52px;height:28px;border-radius:7px;background:${s.input_bg_hex};border:1px solid ${s.border_hex};display:grid;place-items:center;font-weight:700;">0</div>
+                <span style="font-size:11px;color:#d4d4d8;">seconds</span>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <div style="background:#B91C1C;border:1px solid #EF4444;color:#fff;padding:5px 14px;border-radius:6px;font-size:11px;font-weight:700;">Power Down</div>
+                <div style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;padding:5px 14px;border-radius:6px;font-size:11px;cursor:pointer;" onclick="INAPP_MODAL=null;renderAll()">Cancel</div>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (INAPP_MODAL === "lock") {
+        return `
+          <div class="inapp-overlay show" onclick="INAPP_MODAL=null;renderAll()">
+            <div class="inapp-dlg" onclick="event.stopPropagation()" style="background:${s.dialog_bg_hex};border:1px solid ${s.border_hex};color:#FAFAFA;">
+              <div style="font-size:12px;font-weight:700;margin-bottom:4px;">TIMED LOCK / FOCUS SESSION</div>
+              <div style="font-size:11px;color:#D4D4D8;margin-bottom:10px;">Select duration and lock workstations</div>
+              <div style="background:${s.input_bg_hex};border:1px solid ${s.accent_hex};border-radius:6px;padding:6px 10px;font-size:12px;margin-bottom:12px;">15 minutes</div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <div style="background:${s.accent_hex};color:#090D07;padding:5px 14px;border-radius:6px;font-size:11px;font-weight:700;">Start Lock</div>
+                <div style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;padding:5px 14px;border-radius:6px;font-size:11px;cursor:pointer;" onclick="INAPP_MODAL=null;renderAll()">Cancel</div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="inapp-overlay show" onclick="INAPP_MODAL=null;renderAll()">
+          <div class="inapp-dlg" onclick="event.stopPropagation()" style="background:${s.dialog_bg_hex};border:1px solid ${s.border_hex};color:#FAFAFA;">
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">SEND TEXT MESSAGE</div>
+            <div style="font-size:11px;color:${s.highlight_hex};margin-bottom:8px;">Broadcast to 22 selected workstations</div>
+            <div style="background:${s.input_bg_hex};border:1px solid ${s.accent_hex};border-radius:6px;padding:8px 10px;font-size:11px;margin-bottom:12px;color:#e4e4e7;">Please save your work before closing.</div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <div style="background:${s.accent_hex};color:#090D07;padding:5px 14px;border-radius:6px;font-size:11px;font-weight:700;">Send</div>
+              <div style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;padding:5px 14px;border-radius:6px;font-size:11px;cursor:pointer;" onclick="INAPP_MODAL=null;renderAll()">Cancel</div>
+            </div>
+          </div>
+        </div>`;
     }
 
     function renderCanvas() {
@@ -658,12 +761,12 @@
           let bg = `rgba(16, 20, 24, ${(s.glass_alpha / 100).toFixed(2)})`;
           let bdr = "rgba(255,255,255,0.09)";
           let col = s.btn_text_hex;
-          if (key === "ComputerMonitoring") {
+          if (key === ACTIVE_BTN) {
             bg = "linear-gradient(180deg,#233B14,#16260C)"; bdr = s.accent_hex; col = s.highlight_hex;
           } else if (meta.role === "danger") {
             bg = s.danger_bg_hex + "aa"; bdr = "rgba(248,113,113,0.35)"; col = s.danger_hex;
           }
-          btnsHtml += `<div class="sim-btn" style="width:${w}px;height:${s.btn_height}px;border-radius:${s.btn_radius}px;font-size:${s.btn_font_size}px;padding:0 ${s.btn_pad_x}px;background:${bg};border-color:${bdr};color:${col};font-weight:600;">${ICONS[meta.icon] || ICONS.grid}<span>${meta.label}</span></div>`;
+          btnsHtml += `<div class="sim-btn" onclick="handlePreviewBtnClick(event,'${key}')" style="width:${w}px;height:${s.btn_height}px;border-radius:${s.btn_radius}px;font-size:${s.btn_font_size}px;padding:0 ${s.btn_pad_x}px;background:${bg};border-color:${bdr};color:${col};font-weight:600;">${ICONS[meta.icon] || ICONS.grid}<span>${meta.label}</span></div>`;
         }
 
         const selToolbar = SELECTED_LAYER === "toolbar" || SELECTED_LAYER === "sizing" ? "ps-selected" : "";
@@ -672,38 +775,89 @@
             <div class="sim-titlebar"><span>Synapse Command</span><span>&mdash; &nbsp; &#9633; &nbsp; &times;</span></div>
             <div class="sim-header ps-selectable ${SELECTED_LAYER==='colors'?'ps-selected':''}" onclick="selectLayer('colors')">
               <div style="display:flex;align-items:center;gap:8px;">
-                <div style="width:24px;height:24px;border-radius:5px;background:#191b20;border:1px solid #252830;display:grid;place-items:center;color:${s.highlight_hex};font-weight:800;">S</div>
+                <div style="width:26px;height:26px;border-radius:6px;background:#191b20;border:1px solid #252830;display:grid;place-items:center;color:${s.highlight_hex};font-weight:800;">S</div>
                 <div><strong style="font-size:12px;">Synapse Command</strong><span style="display:block;font-size:9px;color:#9298a2;">One network &bull; Every classroom</span></div>
               </div>
               <div style="display:flex;gap:6px;align-items:center;">
-                <div style="width:140px;height:22px;border-radius:11px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);padding:0 9px;display:flex;align-items:center;font-size:9px;color:#888;">Search computers...</div>
-                <div style="width:22px;height:22px;border-radius:11px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:10px;">&#128276;</div>
-                <div style="width:22px;height:22px;border-radius:11px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:10px;">&#9881;</div>
+                <div style="width:180px;height:26px;border-radius:13px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);padding:0 11px;display:flex;align-items:center;font-size:10px;color:#888;">Search computers...</div>
+                <div style="width:26px;height:26px;border-radius:13px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:11px;">&#128276;</div>
+                <div style="width:26px;height:26px;border-radius:13px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:11px;">&#9881;</div>
               </div>
             </div>
+
             <div class="sim-toolbar ps-selectable ${selToolbar}" style="gap:${s.bar_spacing}px;padding:${s.bar_pad_y}px 12px;" onclick="selectLayer('toolbar')">${btnsHtml}</div>
+
+            <div class="sim-subheader">
+              <div><span style="color:#35c982;">&#9679;</span> <strong>DIGIHUB</strong> &bull; 50 Computers &bull; 22 Online &bull; 28 Offline &bull; 0 Idle</div>
+              <div class="sim-sub-controls">
+                <div class="sim-seg"><span>All</span><span class="on">&#9679; Online</span><span>Offline</span></div>
+                <div class="sim-combo">Sort: Online First &#9662;</div>
+                <div class="sim-seg"><span>Compact</span><span class="on">Balanced</span><span>Live</span></div>
+              </div>
+            </div>
+
             <div class="sim-body">
               <div class="sim-panel">
-                <div style="font-size:9px;font-weight:700;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.06);">Locations / Computers</div>
-                <div style="font-size:10px;padding:4px 6px;margin-top:4px;border-radius:4px;background:rgba(124,224,26,0.15);color:${s.highlight_hex};">&#9662; DIGIHUB (22)</div>
-                <div style="font-size:10px;padding:3px 10px;color:#ccc;">computer 15</div>
-                <div style="font-size:10px;padding:3px 10px;color:#ccc;">computer 23</div>
-                <div style="font-size:10px;padding:3px 10px;color:#ccc;">computer 28</div>
+                <div style="font-size:10px;font-weight:700;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;"><span>Locations / Computers</span><span>&times;</span></div>
+                <div class="sim-tree-filter">Filter computers...</div>
+                <div style="font-size:10px;padding:4px 6px;border-radius:4px;background:rgba(124,224,26,0.15);color:${s.highlight_hex};font-weight:600;">&#9662; DIGIHUB (22)</div>
+                <div style="font-size:10px;padding:3px 12px;color:#cbd2dc;">computer 15</div>
+                <div style="font-size:10px;padding:3px 12px;color:#cbd2dc;">computer 23</div>
+                <div style="font-size:10px;padding:3px 12px;color:#cbd2dc;">computer 27</div>
+                <div style="font-size:10px;padding:3px 12px;color:#cbd2dc;">computer 28</div>
+                <div style="font-size:10px;padding:3px 12px;color:#cbd2dc;">computer 32</div>
+                <div class="sim-save-btn">Save current list</div>
               </div>
+
               <div class="sim-grid">
-                ${[23,28,32,15,27,11].map((n, i) => `
+                ${[23,28,32,15,27,11,14,19].map((n, i) => `
                   <div class="sim-pc ${i===0?'sel':''}" style="${i===0?'border-color:'+s.highlight_hex:''}">
-                    <div class="sim-screen"><span class="sim-badge">Online &bull;</span></div>
-                    <div style="font-size:9px;font-weight:700;">computer ${n}</div>
-                    <div style="font-size:8px;color:#8c95a3;">DIGIHUB &bull; .1${n}</div>
+                    <div class="sim-screen">
+                      <div class="sim-mini-win">
+                        <div style="height:4px;width:70%;background:rgba(255,255,255,0.18);border-radius:2px;margin-bottom:4px;"></div>
+                        <div style="height:4px;width:45%;background:rgba(124,224,26,0.28);border-radius:2px;"></div>
+                      </div>
+                      <span class="sim-badge">Online &bull;</span>
+                    </div>
+                    <div style="font-size:10px;font-weight:700;">computer ${n}</div>
+                    <div style="font-size:8px;color:#8c95a3;">DIGIHUB\6${n} &bull; 192.168.1.1${n}</div>
                   </div>`).join("")}
               </div>
+
               <div class="sim-panel">
-                <div style="font-size:9px;font-weight:700;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;"><span>Inspector</span><span style="color:${s.highlight_hex};">Global</span></div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;">
-                  <div style="background:#191b20;padding:5px;border-radius:4px;"><small style="font-size:8px;color:#888;display:block;">Total</small><b>22</b></div>
-                  <div style="background:#191b20;padding:5px;border-radius:4px;"><small style="font-size:8px;color:#888;display:block;">Online</small><b style="color:#35c982;">22</b></div>
+                <div style="font-size:10px;font-weight:700;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;"><span>Fleet Inspector</span><span style="color:${s.highlight_hex};">Live</span></div>
+                <div class="insp-tabs"><span class="on">Global</span><span>Computer</span><span>Details</span></div>
+                <div class="insp-stats">
+                  <div class="insp-tile"><small>Total Devices</small><b>50</b></div>
+                  <div class="insp-tile"><small>Online</small><b style="color:#35c982;">22</b></div>
+                  <div class="insp-tile"><small>Standby</small><b style="color:${s.highlight_hex};">0</b></div>
+                  <div class="insp-tile"><small>Offline</small><b style="color:#9298a2;">28</b></div>
                 </div>
+                <div style="display:flex;justify-content:space-between;font-size:9px;color:#9298a2;"><span>FLEET AVAILABILITY</span><span style="color:#35c982;font-weight:700;">44%</span></div>
+                <div class="avail-bar"><div style="width:44%;background:#35c982;"></div></div>
+                <div class="insp-action"><span>Lock All Online</span><span>&rsaquo;</span></div>
+                <div class="insp-action"><span>Broadcast Message</span><span>&rsaquo;</span></div>
+                <div style="margin-top:4px;">
+                  <div class="insp-kv"><span style="color:#9298a2">Discovery</span><span style="color:#35c982">LAN + TS</span></div>
+                  <div class="insp-kv"><span style="color:#9298a2">Transport</span><span>VNC :11100</span></div>
+                  <div class="insp-kv"><span style="color:#9298a2">Auth Mode</span><span style="color:${s.highlight_hex}">Key File</span></div>
+                </div>
+              </div>
+
+              ${buildInAppModalHtml(s)}
+            </div>
+
+            <div class="sim-statusbar">
+              <div class="sb-left">
+                <span style="color:#35c982;">&#9679;</span> <span>Ready</span>
+                <span class="sb-btn on">Locations</span>
+                <span class="sb-btn">Screenshots</span>
+              </div>
+              <div class="sb-right">
+                <div class="sb-slider"><div class="sb-slider-fill"></div></div>
+                <span class="sb-btn">Auto</span>
+                <span style="font-family:monospace;color:#a1a1aa;">07:40</span>
+                <span class="sb-btn on">Inspector</span>
               </div>
             </div>
           </div>`;
@@ -715,44 +869,52 @@
           ? `&#9201; Timed Focus Session in progress &bull; Screen will auto-unlock at 00:00`
           : `&#128274; Workstation locked by teacher &bull; Mouse and keyboard disabled`;
         wrap.innerHTML = `
-          <div class="art-lock">
-            <div class="lock-bg-blur"></div>
-            <div class="lock-card ps-selectable ps-selected" onclick="selectLayer('lock_card')">
-              <div class="lock-title-badge">${escHtml(c.lock_title)}</div>
-              <div class="lock-msg">${escHtml(c.lock_message)}</div>
-              ${timerBadge}
-              <div class="lock-footer">${footer}</div>
+          <div class="client-desktop">
+            <div class="client-stage">
+              <div class="lock-card ps-selectable ps-selected" onclick="selectLayer('lock_card')">
+                <div class="lock-title-badge">${escHtml(c.lock_title)}</div>
+                <div class="lock-msg">${escHtml(c.lock_message)}</div>
+                ${timerBadge}
+                <div class="lock-footer">${footer}</div>
+              </div>
             </div>
+            <div class="win-taskbar"><span>Windows Student Desktop (Locked Input)</span><span>07:40</span></div>
           </div>`;
       } else if (ACTIVE_ARTBOARD === "msgbox") {
         wrap.innerHTML = `
-          <div class="art-msgbox-stage">
-            <div class="client-msgbox ps-selectable ps-selected" onclick="selectLayer('msgbox_win')"
-                 style="background:${c.msg_bg_hex};border:1px solid ${c.msg_border_hex};border-radius:8px;">
-              <div class="win-bar"><span>Message from teacher</span><span>&times;</span></div>
-              <div class="msgbox-body">
-                <div class="msgbox-icon">i</div>
-                <div style="color:${c.msg_text_hex};font-size:${c.msg_font_size}px;line-height:1.45;user-select:none;">
-                  Please save your work and submit Lab Exercise 4 on the portal before 10:30 AM.
+          <div class="client-desktop">
+            <div class="client-stage">
+              <div class="client-msgbox ps-selectable ps-selected" onclick="selectLayer('msgbox_win')"
+                   style="background:${c.msg_bg_hex};border:1px solid ${c.msg_border_hex};border-radius:8px;">
+                <div class="win-bar"><span>Message from teacher</span><span>&times;</span></div>
+                <div class="msgbox-body">
+                  <div class="msgbox-icon">i</div>
+                  <div style="color:${c.msg_text_hex};font-size:${c.msg_font_size}px;line-height:1.45;user-select:none;">
+                    Please save your work and submit Lab Exercise 4 on the portal before 10:30 AM.
+                  </div>
+                </div>
+                <div class="msgbox-foot">
+                  <div style="background:${c.msg_btn_bg_hex};color:${c.msg_btn_text_hex};border:1px solid ${c.msg_btn_hover_hex};border-radius:${c.msg_btn_radius}px;padding:6px 22px;font-weight:700;font-size:12px;">OK</div>
                 </div>
               </div>
-              <div class="msgbox-foot">
-                <div style="background:${c.msg_btn_bg_hex};color:${c.msg_btn_text_hex};border:1px solid ${c.msg_btn_hover_hex};border-radius:${c.msg_btn_radius}px;padding:6px 22px;font-weight:700;font-size:12px;">OK</div>
-              </div>
             </div>
+            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:40</span></div>
           </div>`;
       } else {
         wrap.innerHTML = `
-          <div class="art-msgbox-stage">
-            <div class="art-shutdown ps-selectable ps-selected" onclick="selectLayer('sd_win')"
-                 style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;">
-              <div class="sd-head"><span style="color:${c.sd_text_hex};">&#9211; &nbsp; Synapse Power Down</span><span>&times;</span></div>
-              <div class="sd-body" style="color:${c.sd_text_hex};font-size:${c.sd_font_size}px;">
-                Synapse will power this computer down in <b>45 seconds</b>.<br/><br/>Please save your work and close all programs.
+          <div class="client-desktop">
+            <div class="client-stage">
+              <div class="art-shutdown ps-selectable ps-selected" onclick="selectLayer('sd_win')"
+                   style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;">
+                <div class="sd-head"><span style="color:${c.sd_text_hex};">&#9211; &nbsp; Synapse Power Down</span><span>&times;</span></div>
+                <div class="sd-body" style="color:${c.sd_text_hex};font-size:${c.sd_font_size}px;">
+                  Synapse will power this computer down in <b>45 seconds</b>.<br/><br/>Please save your work and close all programs.
+                </div>
+                <div class="sd-meta"><span style="color:#D4D4D8;">Shutdown Countdown</span><span style="color:#F87171;font-family:monospace;font-weight:700;">0:45 remaining</span></div>
+                <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
               </div>
-              <div class="sd-meta"><span style="color:#D4D4D8;">Shutdown Countdown</span><span style="color:#F87171;font-family:monospace;font-weight:700;">0:45 remaining</span></div>
-              <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
             </div>
+            <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:40</span></div>
           </div>`;
       }
     }
@@ -767,7 +929,7 @@
       const c = STATE.client;
 
       if (SELECTED_LAYER === "toolbar" || SELECTED_LAYER === "sizing") {
-        document.getElementById("propHeader").textContent = "Properties — Toolbar";
+        document.getElementById("propHeader").textContent = "Properties \u2014 Toolbar";
         p.innerHTML = `
           <div class="prop-group">
             <div class="prop-title">Presets</div>
@@ -799,7 +961,7 @@
             ${sliderRow("Glass Opacity", "glass_alpha", 25, 100, s.glass_alpha, "%")}
           </div>`;
       } else if (SELECTED_LAYER === "colors") {
-        document.getElementById("propHeader").textContent = "Properties — Swatches";
+        document.getElementById("propHeader").textContent = "Properties \u2014 Swatches";
         const fields = [
           ["accent_hex", "Primary Accent & Focus"],
           ["highlight_hex", "Active Label Lime"],
@@ -828,10 +990,8 @@
             <div class="prop-title">Live Client Config (client_config.json)</div>
             <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Lab Title Badge</label>
             <input class="text-in" value="${escHtml(c.lock_title)}" oninput="STATE.client.lock_title=this.value;renderCanvas()" />
-
             <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Default Lock Message</label>
             <textarea class="textarea-in" rows="3" oninput="STATE.client.lock_message=this.value;renderCanvas()">${escHtml(c.lock_message)}</textarea>
-
             <label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;cursor:pointer;">
               <input type="checkbox" ${c.lock_timer_enabled?'checked':''} onchange="STATE.client.lock_timer_enabled=this.checked;renderCanvas()" />
               Show Default Focus Countdown Timer
@@ -851,7 +1011,7 @@
             ${colorRow("client", "msg_btn_hover_hex", "OK Button Hover", c.msg_btn_hover_hex)}
             ${sliderRow("Text Size", "msg_font_size", 10, 22, c.msg_font_size, "px", true)}
             ${sliderRow("Button Radius", "msg_btn_radius", 0, 14, c.msg_btn_radius, "px", true)}
-            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> above to write Message Box changes into textmessage.dll and Auto-Updater Payload.</p>
+            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> to write changes to textmessage.dll &amp; Payload.</p>
           </div>`;
       } else if (SELECTED_LAYER === "sd_win") {
         document.getElementById("propHeader").textContent = "Client Shutdown Alert";
@@ -865,10 +1025,10 @@
             ${colorRow("client", "sd_chunk_hex", "Progress Fill", c.sd_chunk_hex)}
             ${sliderRow("Text Size", "sd_font_size", 10, 20, c.sd_font_size, "px", true)}
             ${sliderRow("Corner Radius", "sd_radius", 0, 18, c.sd_radius, "px", true)}
-            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> above to write Countdown Box changes into powercontrol.dll and Auto-Updater Payload.</p>
+            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> to write changes to powercontrol.dll &amp; Payload.</p>
           </div>`;
       } else {
-        document.getElementById("propHeader").textContent = "Properties — Raw QSS";
+        document.getElementById("propHeader").textContent = "Properties \u2014 Raw QSS";
         p.innerHTML = `
           <div class="prop-group">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -991,20 +1151,20 @@
       const t = idx + d;
       if (t < 0 || t >= STATE.layout.order.length) return;
       [STATE.layout.order[idx], STATE.layout.order[t]] = [STATE.layout.order[t], STATE.layout.order[idx]];
-      renderCanvas(); renderLayers();
+      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
     }
     function hideItem(idx) {
       const r = STATE.layout.order.splice(idx, 1)[0];
       if (r !== "separator") STATE.layout.hidden.push(r);
-      renderCanvas(); renderLayers();
+      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
     }
     function restoreItem(idx) {
       STATE.layout.order.push(STATE.layout.hidden.splice(idx, 1)[0]);
-      renderCanvas(); renderLayers();
+      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
     }
     function addSeparator() {
       STATE.layout.order.push("separator");
-      renderCanvas(); renderLayers();
+      renderCanvas(); renderLayers(); requestAnimationFrame(applyCanvasScale);
     }
 
     function showToast(msg, ok) {
