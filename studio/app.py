@@ -108,6 +108,7 @@ PRESETS: dict[str, dict[str, Any]] = {
 }
 
 app = Flask(__name__)
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 
 def _hex_to_rgb(hx: str, fallback: tuple[int, int, int] = (124, 224, 26)) -> tuple[int, int, int]:

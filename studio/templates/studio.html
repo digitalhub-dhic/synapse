@@ -17,6 +17,11 @@
       --danger: #f87171;
     }
     * { box-sizing: border-box; user-select: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
     body {
       margin: 0;
       background: radial-gradient(circle at 20% 0%, #152410 0%, #0b0e11 45%);
@@ -34,18 +39,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 18px;
-      background: rgba(9, 12, 10, 0.72);
+      padding: 10px 18px;
+      background: rgba(9, 12, 10, 0.78);
       border-bottom: 1px solid var(--border);
       gap: 14px;
+      flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-mark {
-      width: 32px; height: 32px; border-radius: 8px;
+      width: 30px; height: 30px; border-radius: 8px;
       background: linear-gradient(135deg, #1d3210, #11161b);
       border: 1px solid rgba(124, 224, 26, 0.4);
       display: grid; place-items: center;
-      color: var(--lime); font-weight: 800; font-size: 15px;
+      color: var(--lime); font-weight: 800; font-size: 14px;
     }
     .brand h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
     .brand span { display: block; font-size: 11px; color: var(--muted); }
@@ -60,7 +66,7 @@
     .dot.on { background: #35c982; box-shadow: 0 0 8px rgba(53, 201, 130, 0.6); }
 
     .btn {
-      border-radius: 7px; padding: 7px 13px; font-size: 12px; font-weight: 600;
+      border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: 600;
       cursor: pointer; border: 1px solid var(--border); background: #181d22; color: #e4e8ee;
       transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 6px;
     }
@@ -69,105 +75,218 @@
       background: #7ce01a; color: #090d07; border-color: #9ef83c; font-weight: 700;
     }
     .btn-primary:hover { background: #8df028; color: #090d07; }
-    .btn-danger {
-      background: rgba(54, 16, 20, 0.72); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35);
-    }
-    .btn-danger:hover { background: #b91c1c; color: #fff; border-color: #ef4444; }
     .btn-sm { padding: 4px 9px; font-size: 11px; }
 
-    /* Live Preview Stage */
+    /* Professional Full-Window Simulator Preview */
     .preview-stage {
-      background: linear-gradient(180deg, rgba(16, 26, 13, 0.85), rgba(11, 14, 17, 0.96));
+      background: #0a0c0e;
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 14px;
-      align-items: center;
+      padding: 10px 18px 12px;
+      flex-shrink: 0;
     }
-    .preview-label {
-      font-size: 10px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.7px; color: var(--muted); margin-bottom: 6px;
+    .preview-controls {
       display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; gap: 12px;
     }
-    .sim-toolbar {
-      display: flex; align-items: center; flex-wrap: wrap;
-      background: rgba(10, 14, 12, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+    .preview-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.7px; color: var(--muted);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .seg-group {
+      display: inline-flex; background: #13171b; border: 1px solid var(--border);
+      border-radius: 7px; padding: 2px; gap: 2px;
+    }
+    .seg-btn {
+      padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: 600;
+      color: var(--muted); cursor: pointer; border: none; background: transparent;
+    }
+    .seg-btn.active { background: rgba(124, 224, 26, 0.16); color: var(--lime); }
+
+    .app-frame {
+      position: relative;
+      background: radial-gradient(circle at 28% -10%, #1c2d13 0%, #0d1114 48%, #0a0c0e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 10px;
-      padding: 5px 12px;
-      min-height: 44px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .sim-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(8, 12, 10, 0.45);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .sim-app-id { display: flex; align-items: center; gap: 9px; }
+    .sim-logo {
+      width: 26px; height: 26px; border-radius: 6px; background: #191b20;
+      border: 1px solid #252830; display: grid; place-items: center; color: var(--lime); font-weight: 800; font-size: 12px;
+    }
+    .sim-app-id strong { display: block; font-size: 12px; color: #fafafa; line-height: 1.1; }
+    .sim-app-id span { font-size: 9px; color: #9298a2; }
+    .sim-header-right { display: flex; align-items: center; gap: 6px; }
+    .sim-search {
+      width: 155px; height: 24px; border-radius: 12px;
+      background: rgba(18, 22, 26, 0.78); border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0 10px; display: flex; align-items: center; font-size: 10px; color: #717985;
+    }
+    .sim-circle {
+      width: 24px; height: 24px; border-radius: 12px;
+      background: rgba(18, 22, 26, 0.78); border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid; place-items: center; color: #e4e8ee; font-size: 11px; position: relative;
+    }
+    .sim-circle-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: #ef4444;
+      position: absolute; top: 3px; right: 4px;
+    }
+
+    .sim-toolbar {
+      display: flex; align-items: center; flex-wrap: nowrap;
+      background: rgba(10, 14, 12, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 4px 12px;
       overflow-x: auto;
     }
     .sim-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       border: 1px solid rgba(255, 255, 255, 0.09);
       white-space: nowrap; flex-shrink: 0;
-      transition: all 0.12s ease; cursor: default;
+      transition: all 0.12s ease; cursor: pointer;
     }
-    .sim-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .sim-btn:hover { filter: brightness(1.18); transform: translateY(-0.5px); }
+    .sim-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
     .sim-sep { width: 1px; background: rgba(255, 255, 255, 0.09); flex-shrink: 0; }
 
-    /* Mini Dialog Preview */
+    .sim-subheader {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px;
+      background: rgba(10, 14, 12, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 10px; color: #d4d4d8;
+    }
+    .sim-pills { display: flex; gap: 6px; align-items: center; }
+    .sim-pill {
+      padding: 2px 8px; border-radius: 5px; background: #191b20;
+      border: 1px solid #252830; font-size: 9px; color: #a1a1aa; font-weight: 600;
+    }
+    .sim-pill.on { background: rgba(183, 227, 75, 0.14); color: #b7e34b; border-color: rgba(183, 227, 75, 0.3); }
+
+    .sim-body {
+      display: grid; grid-template-columns: 155px 1fr 195px;
+      gap: 10px; padding: 10px 12px; height: 162px; position: relative;
+      background: rgba(10, 12, 14, 0.45);
+    }
+    .sim-body.compact-hidden { display: none; }
+    .sim-panel {
+      background: rgba(12, 16, 19, 0.82); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+      overflow: hidden;
+    }
+    .sim-panel-h {
+      font-size: 9px; font-weight: 700; color: #fafafa; padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; justify-content: space-between;
+    }
+    .sim-tree-row {
+      font-size: 10px; padding: 3px 6px; border-radius: 4px; color: #cbd2dc;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .sim-tree-row.sel { background: rgba(124, 224, 26, 0.16); color: #b7e34b; font-weight: 600; }
+
+    .sim-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      align-content: start;
+    }
+    .sim-pc {
+      background: #191b20; border: 1px solid #303a32; border-radius: 7px; padding: 6px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .sim-pc.sel { background: #20251b; border-color: #b7e34b; }
+    .sim-screen {
+      height: 44px; border-radius: 4px;
+      background: linear-gradient(135deg, #1b242d, #11161c);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative; overflow: hidden; padding: 4px;
+    }
+    .sim-badge {
+      position: absolute; top: 3px; right: 3px; font-size: 8px; font-weight: 700;
+      padding: 1px 5px; border-radius: 4px; background: #153528; color: #35c982;
+    }
+    .sim-pc-name { font-size: 9px; font-weight: 700; color: #fafafa; }
+    .sim-pc-ip { font-size: 8px; color: #8c95a3; }
+
+    .sim-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .sim-stat { background: #191b20; border-radius: 5px; padding: 5px 6px; }
+    .sim-stat small { display: block; font-size: 8px; color: #9298a2; }
+    .sim-stat b { font-size: 13px; color: #fafafa; }
+
+    /* Modal Backdrop inside App Preview */
+    .sim-modal-overlay {
+      position: absolute; inset: 0; background: rgba(6, 8, 10, 0.62);
+      display: none; align-items: center; justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+    .sim-modal-overlay.show { display: flex; }
     .sim-dialog {
-      border-radius: 10px; padding: 10px 12px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      width: 270px; border-radius: 10px; padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
     }
     .sim-dlg-head { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 3px; }
     .sim-dlg-sub { font-size: 10px; font-weight: 600; margin-bottom: 8px; }
-    .sim-dlg-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .sim-dlg-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .sim-spin {
-      width: 48px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+      width: 50px; height: 24px; border-radius: 6px; display: grid; place-items: center;
       font-size: 11px; font-weight: 700;
     }
+    .sim-input-mock {
+      width: 100%; height: 26px; border-radius: 6px; padding: 0 8px;
+      display: flex; align-items: center; font-size: 10px; color: #d4d4d8; margin-bottom: 8px;
+    }
     .sim-dlg-btns { display: flex; gap: 6px; justify-content: flex-end; }
-    .sim-dlg-btn { padding: 4px 10px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+    .sim-dlg-btn { padding: 4px 12px; border-radius: 6px; font-size: 10px; font-weight: 700; }
 
     /* Main Scroll Workspace */
-    .workspace {
-      flex: 1; display: flex; flex-direction: column; min-height: 0;
-    }
+    .workspace { flex: 1; display: flex; flex-direction: column; min-height: 0; }
     .tabs {
-      display: flex; gap: 6px; padding: 10px 18px 0;
-      border-bottom: 1px solid var(--border); background: rgba(11, 14, 17, 0.7);
+      display: flex; gap: 6px; padding: 6px 18px 0;
+      border-bottom: 1px solid var(--border); background: rgba(11, 14, 17, 0.72);
+      flex-shrink: 0;
     }
     .tab {
-      padding: 8px 14px; font-size: 12px; font-weight: 600; color: var(--muted);
+      padding: 7px 14px; font-size: 12px; font-weight: 600; color: var(--muted);
       cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
     }
     .tab.active { color: var(--lime); border-bottom-color: var(--accent); }
-    .tab-body { flex: 1; overflow-y: auto; padding: 16px 18px 24px; display: none; }
+    .tab-body { flex: 1; overflow-y: auto; padding: 14px 18px 20px; display: none; min-height: 0; }
     .tab-body.active { display: block; }
 
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
     .card {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 11px; padding: 14px 16px; margin-bottom: 14px;
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
     }
     .card h2 {
       margin: 0 0 4px; font-size: 13px; font-weight: 700;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .card p.hint { margin: 0 0 12px; font-size: 11px; color: var(--muted); }
+    .card p.hint { margin: 0 0 10px; font-size: 11px; color: var(--muted); }
 
-    /* Presets */
-    .preset-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .preset-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .preset-card {
       background: var(--well); border: 1px solid var(--border); border-radius: 9px;
-      padding: 10px 12px; cursor: pointer; transition: all 0.14s ease;
+      padding: 9px 11px; cursor: pointer; transition: all 0.14s ease;
     }
     .preset-card:hover { border-color: rgba(124, 224, 26, 0.55); background: #1a211b; }
     .preset-card strong { display: block; font-size: 12px; color: #fff; margin-bottom: 2px; }
     .preset-card span { font-size: 10px; color: var(--muted); line-height: 1.3; display: block; }
 
-    /* Drag & Drop Toolbar List */
     .chip-list {
-      display: flex; flex-direction: column; gap: 6px;
-      max-height: 390px; overflow-y: auto; padding-right: 4px;
+      display: flex; flex-direction: column; gap: 5px;
+      max-height: 290px; overflow-y: auto; padding-right: 4px;
     }
     .chip-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 10px; background: var(--well); border: 1px solid var(--border);
+      padding: 6px 10px; background: var(--well); border: 1px solid var(--border);
       border-radius: 8px; gap: 8px; cursor: grab;
     }
     .chip-row.sep-row {
@@ -186,10 +305,9 @@
     }
     .icon-btn:hover { border-color: var(--accent); color: #fff; }
 
-    /* Sliders & Controls */
     .ctrl-row {
-      display: grid; grid-template-columns: 155px 1fr 56px;
-      align-items: center; gap: 10px; margin-bottom: 10px;
+      display: grid; grid-template-columns: 145px 1fr 56px;
+      align-items: center; gap: 10px; margin-bottom: 9px;
     }
     .ctrl-row label { font-size: 12px; color: #d7dce3; font-weight: 500; }
     .ctrl-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
@@ -217,7 +335,7 @@
     }
 
     textarea.qss-box {
-      width: 100%; height: 340px; background: #0c0f13; color: #d9e2ec;
+      width: 100%; height: 280px; background: #0c0f13; color: #d9e2ec;
       border: 1px solid var(--border); border-radius: 8px; padding: 12px;
       font-family: Consolas, "Cascadia Code", monospace; font-size: 12px;
       line-height: 1.45; resize: vertical; user-select: text;
@@ -225,12 +343,11 @@
 
     .footer-note {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 18px; border-top: 1px solid var(--border);
+      padding: 7px 18px; border-top: 1px solid var(--border);
       background: rgba(9, 12, 10, 0.85); font-size: 11px; color: var(--muted);
+      flex-shrink: 0;
     }
-    .toast {
-      padding: 4px 10px; border-radius: 6px; font-weight: 600; display: none;
-    }
+    .toast { padding: 3px 10px; border-radius: 6px; font-weight: 600; display: none; }
     .toast.ok { display: inline-block; background: rgba(23, 38, 16, 0.9); color: #b7e34b; border: 1px solid #4a7c22; }
     .toast.err { display: inline-block; background: rgba(68, 22, 28, 0.9); color: #fca5a5; border: 1px solid #991b1b; }
     .toggle-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #cbd2dc; cursor: pointer; }
@@ -253,28 +370,99 @@
     </div>
   </header>
 
+  <!-- Interactive Full-App Preview -->
   <section class="preview-stage">
-    <div>
-      <div class="preview-label">
-        <span>Live Toolbar Preview</span>
-        <span id="widthSummary" style="color:#b7e34b;"></span>
+    <div class="preview-controls">
+      <div class="preview-title">
+        <span>Interactive Synapse Command Preview</span>
+        <span id="widthSummary" style="color:#b7e34b; text-transform:none;"></span>
       </div>
-      <div id="simToolbar" class="sim-toolbar"></div>
+      <div class="seg-group">
+        <button class="seg-btn active" onclick="setPreviewMode('full', this)">Full App + Grid</button>
+        <button class="seg-btn" onclick="setPreviewMode('power', this)">Power Down Modal</button>
+        <button class="seg-btn" onclick="setPreviewMode('lock', this)">Timed Lock Modal</button>
+        <button class="seg-btn" onclick="setPreviewMode('msg', this)">Message Modal</button>
+        <button class="seg-btn" onclick="setPreviewMode('bar', this)">Toolbar Only</button>
+      </div>
     </div>
-    <div>
-      <div class="preview-label"><span>Live Dialog Preview</span><span>Power Down / Modals</span></div>
-      <div id="simDialog" class="sim-dialog">
-        <div class="sim-dlg-head">POWER DOWN COMPUTERS</div>
-        <div id="simDlgCount" class="sim-dlg-sub">20 computers selected</div>
-        <div class="sim-dlg-row">
-          <div id="simSpin" class="sim-spin">5</div>
-          <span style="font-size:10px;color:#d4d4d8;">minutes</span>
-          <div id="simSpin2" class="sim-spin">0</div>
-          <span style="font-size:10px;color:#d4d4d8;">sec</span>
+
+    <div class="app-frame">
+      <!-- Simulated Header -->
+      <div class="sim-header">
+        <div class="sim-app-id">
+          <div class="sim-logo">S</div>
+          <div>
+            <strong>Synapse Command</strong>
+            <span>One network &bull; Every classroom</span>
+          </div>
         </div>
-        <div class="sim-dlg-btns">
-          <div id="simDlgPrimary" class="sim-dlg-btn">Apply</div>
-          <div id="simDlgCancel" class="sim-dlg-btn">Cancel</div>
+        <div class="sim-header-right">
+          <div class="sim-search">Search computers...</div>
+          <div class="sim-circle">&#128276;<span class="sim-circle-dot"></span></div>
+          <div class="sim-circle">&#9881;</div>
+        </div>
+      </div>
+
+      <!-- Simulated Main Action Bar -->
+      <div id="simToolbar" class="sim-toolbar"></div>
+
+      <!-- Simulated Subheader -->
+      <div class="sim-subheader">
+        <div><span style="color:#35c982;">&#9679;</span> <strong>DIGIHUB</strong> &bull; BYOD 22 Computers &bull; 22 Online &bull; 0 Offline</div>
+        <div class="sim-pills">
+          <span class="sim-pill">All</span>
+          <span class="sim-pill on">&#9679; Online</span>
+          <span class="sim-pill">Offline</span>
+          <span class="sim-pill">Sort: Online First</span>
+        </div>
+      </div>
+
+      <!-- Simulated 3-Pane Workspace + Modal Overlay -->
+      <div id="simBody" class="sim-body">
+        <div class="sim-panel">
+          <div class="sim-panel-h"><span>Locations / Computers</span><span>&times;</span></div>
+          <div class="sim-tree-row sel">&#9662; DIGIHUB (22)</div>
+          <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 15</div>
+          <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 23</div>
+          <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 28</div>
+          <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 32</div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-pc sel">
+            <div class="sim-screen"><span class="sim-badge">Online &bull;</span></div>
+            <div class="sim-pc-name">computer 23</div>
+            <div class="sim-pc-ip">DIGIHUB\685 &bull; .123</div>
+          </div>
+          <div class="sim-pc">
+            <div class="sim-screen"><span class="sim-badge">Online &bull;</span></div>
+            <div class="sim-pc-name">computer 28</div>
+            <div class="sim-pc-ip">Online &bull; .128</div>
+          </div>
+          <div class="sim-pc">
+            <div class="sim-screen"><span class="sim-badge">Online &bull;</span></div>
+            <div class="sim-pc-name">computer 32</div>
+            <div class="sim-pc-ip">DIGIHUB\737 &bull; .132</div>
+          </div>
+          <div class="sim-pc">
+            <div class="sim-screen"><span class="sim-badge">Online &bull;</span></div>
+            <div class="sim-pc-name">computer 15</div>
+            <div class="sim-pc-ip">DIGIHUB\601 &bull; .115</div>
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <div class="sim-panel-h"><span>Inspector</span><span style="color:#b7e34b;">Global</span></div>
+          <div class="sim-stat-grid">
+            <div class="sim-stat"><small>Total Devices</small><b>22</b></div>
+            <div class="sim-stat"><small>Online</small><b style="color:#35c982;">22</b></div>
+            <div class="sim-stat"><small>Standby</small><b style="color:#b7e34b;">2</b></div>
+            <div class="sim-stat"><small>Offline</small><b style="color:#9298a2;">0</b></div>
+          </div>
+        </div>
+
+        <div id="simModalOverlay" class="sim-modal-overlay">
+          <div id="simDialog" class="sim-dialog"></div>
         </div>
       </div>
     </div>
@@ -299,9 +487,9 @@
           <p class="hint">Drag rows to reorder, insert dividers, or move buttons to Hidden. Changing order/visibility needs "Apply &amp; Restart Command".</p>
           <div id="activeList" class="chip-list"></div>
 
-          <h2 style="margin-top:14px;"><span>Hidden Buttons</span></h2>
+          <h2 style="margin-top:12px;"><span>Hidden Buttons</span></h2>
           <p class="hint">Hidden features can be restored to the main bar anytime with 1 click.</p>
-          <div id="hiddenList" class="chip-list" style="max-height:170px;"></div>
+          <div id="hiddenList" class="chip-list" style="max-height:140px;"></div>
         </div>
 
         <div class="card">
@@ -391,7 +579,7 @@
   </div>
 
   <footer class="footer-note">
-    <div>Target: C:\ProgramData\DigiAgent\custom_theme.qss &amp; toolbar_layout.json</div>
+    <div>Tip: Click any button inside the Interactive Preview (like Power off, Timer, or Message) to inspect its modal!</div>
     <div><span id="toast" class="toast"></span></div>
   </footer>
 
@@ -427,6 +615,8 @@
     ];
 
     let STATE = { settings: {}, layout: { order: [], hidden: [] }, features: {}, presets: {} };
+    let PREVIEW_MODE = "full";
+    let ACTIVE_FEATURE = "ComputerMonitoring";
     let dragSrcIdx = null;
 
     async function loadState() {
@@ -442,6 +632,13 @@
       return Math.max(54, Math.min(160, Math.round((base + s.btn_pad_x * 2 + 22) * (s.btn_width_scale / 100))));
     }
 
+    function setPreviewMode(mode, el) {
+      PREVIEW_MODE = mode;
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderPreview();
+    }
+
     function renderAll() {
       const s = STATE.settings;
       const st = STATE.status || {};
@@ -451,18 +648,15 @@
         document.getElementById("chkPayload").checked = false;
       }
 
-      // Sliders & values
       for (const [k, unit] of [["btn_height","px"],["btn_width_scale","%"],["btn_uniform_width","px"],["btn_radius","px"],["btn_font_size","px"],["btn_pad_x","px"],["bar_spacing","px"],["glass_alpha","%"]]) {
         const el = document.getElementById(k);
         if (el) el.value = s[k] || (k === "btn_uniform_width" ? 86 : 0);
         const vp = document.getElementById("val_" + k);
         if (vp) vp.textContent = (el ? el.value : s[k]) + unit;
       }
-      const modeEl = document.getElementById("widthMode");
-      modeEl.value = s.btn_uniform_width > 0 ? "uniform" : "fit";
+      document.getElementById("widthMode").value = s.btn_uniform_width > 0 ? "uniform" : "fit";
       updateModeRows();
 
-      // Presets
       const pRow = document.getElementById("presetRow");
       pRow.innerHTML = "";
       for (const [pk, p] of Object.entries(STATE.presets)) {
@@ -478,7 +672,6 @@
         pRow.appendChild(d);
       }
 
-      // Color pickers
       const cg = document.getElementById("colorGrid");
       cg.innerHTML = "";
       for (const [key, label] of COLOR_FIELDS) {
@@ -553,7 +746,7 @@
             <span class="handle">::</span>
             <div>
               <div class="chip-name">${isSep ? "Vertical Divider" : meta.label}</div>
-              <div class="chip-meta">${isSep ? "separator" : key + " • ~" + computeWidth(key) + "px"}</div>
+              <div class="chip-meta">${isSep ? "separator" : key + " &bull; ~" + computeWidth(key) + "px"}</div>
             </div>
           </div>
           <div class="chip-actions">
@@ -568,7 +761,6 @@
         const meta = STATE.features[key] || { label: key };
         const row = document.createElement("div");
         row.className = "chip-row";
-        row.draggable = false;
         row.innerHTML = `
           <div class="chip-left">
             <div>
@@ -637,9 +829,9 @@
         btn.style.borderRadius = s.btn_radius + "px";
         btn.style.fontSize = s.btn_font_size + "px";
         btn.style.padding = `0 ${s.btn_pad_x}px`;
-        btn.style.fontWeight = key === "ComputerMonitoring" ? "700" : "600";
+        btn.style.fontWeight = key === ACTIVE_FEATURE ? "700" : "600";
 
-        if (key === "ComputerMonitoring") {
+        if (key === ACTIVE_FEATURE) {
           btn.style.background = "linear-gradient(180deg, #233B14, #16260C)";
           btn.style.borderColor = s.accent_hex;
           btn.style.color = s.highlight_hex;
@@ -653,27 +845,71 @@
           btn.style.color = s.btn_text_hex;
         }
         btn.innerHTML = (ICONS[meta.icon] || ICONS.grid) + `<span>${meta.label}</span>`;
+        btn.onclick = () => {
+          if (key === "PowerDown") setPreviewMode("power", document.querySelectorAll(".seg-btn")[1]);
+          else if (key === "TimedLock") setPreviewMode("lock", document.querySelectorAll(".seg-btn")[2]);
+          else if (key === "TextMessage") setPreviewMode("msg", document.querySelectorAll(".seg-btn")[3]);
+          else { ACTIVE_FEATURE = key; setPreviewMode("full", document.querySelectorAll(".seg-btn")[0]); }
+        };
         bar.appendChild(btn);
       }
-      document.getElementById("widthSummary").textContent = `Height ${s.btn_height}px • Total Bar Width ~${totalW}px`;
+      document.getElementById("widthSummary").textContent = `Height ${s.btn_height}px \u2022 Total Bar Width ~${totalW}px`;
 
-      // Dialog Preview
+      const body = document.getElementById("simBody");
+      const overlay = document.getElementById("simModalOverlay");
       const dlg = document.getElementById("simDialog");
+
+      if (PREVIEW_MODE === "bar") {
+        body.classList.add("compact-hidden");
+        overlay.classList.remove("show");
+        return;
+      }
+      body.classList.remove("compact-hidden");
+
+      if (PREVIEW_MODE === "full") {
+        overlay.classList.remove("show");
+        return;
+      }
+
+      overlay.classList.add("show");
       dlg.style.background = s.dialog_bg_hex;
       dlg.style.border = `1px solid ${s.border_hex}`;
-      document.getElementById("simDlgCount").style.color = s.highlight_hex;
-      for (const id of ["simSpin", "simSpin2"]) {
-        const sp = document.getElementById(id);
-        sp.style.background = s.input_bg_hex;
-        sp.style.border = `1px solid ${id === "simSpin" ? s.accent_hex : s.border_hex}`;
+
+      if (PREVIEW_MODE === "power") {
+        dlg.innerHTML = `
+          <div class="sim-dlg-head">POWER DOWN COMPUTERS</div>
+          <div class="sim-dlg-sub" style="color:${s.highlight_hex}">20 computers selected</div>
+          <div class="sim-dlg-row">
+            <div class="sim-spin" style="background:#0c1013;border:1px solid ${s.accent_hex}">5</div>
+            <span style="font-size:10px;color:#d4d4d8;">minutes</span>
+            <div class="sim-spin" style="background:${s.input_bg_hex};border:1px solid ${s.border_hex}">0</div>
+            <span style="font-size:10px;color:#d4d4d8;">seconds</span>
+          </div>
+          <div class="sim-dlg-btns">
+            <div class="sim-dlg-btn" style="background:#B91C1C;border:1px solid #EF4444;color:#FFFFFF;">Power Down</div>
+            <div class="sim-dlg-btn" style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;" onclick="setPreviewMode('full', document.querySelector('.seg-btn'))">Cancel</div>
+          </div>`;
+      } else if (PREVIEW_MODE === "lock") {
+        dlg.innerHTML = `
+          <div class="sim-dlg-head">TIMED LOCK / FOCUS SESSION</div>
+          <div class="sim-dlg-sub" style="color:${s.highlight_hex}">Select duration and lock workstations</div>
+          <div class="sim-dlg-row">
+            <div class="sim-spin" style="width:100%;background:${s.input_bg_hex};border:1px solid ${s.accent_hex}">15 minutes</div>
+          </div>
+          <div class="sim-dlg-btns">
+            <div class="sim-dlg-btn" style="background:${s.accent_hex};color:#090D07;">Start Lock</div>
+            <div class="sim-dlg-btn" style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;" onclick="setPreviewMode('full', document.querySelector('.seg-btn'))">Cancel</div>
+          </div>`;
+      } else {
+        dlg.innerHTML = `
+          <div class="sim-dlg-head">SEND TEXT MESSAGE</div>
+          <div class="sim-dlg-sub" style="color:${s.highlight_hex}">Broadcast to selected workstations</div>
+          <div class="sim-input-mock" style="background:${s.input_bg_hex};border:1px solid ${s.accent_hex}">Please finish Assignment 3 before 10:30.</div>
+          <div class="sim-dlg-btns">
+            <div class="sim-dlg-btn" style="background:${s.accent_hex};color:#090D07;">Send Message</div>
+            <div class="sim-dlg-btn" style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;" onclick="setPreviewMode('full', document.querySelector('.seg-btn'))">Cancel</div>
+          </div>`;
       }
-      const pri = document.getElementById("simDlgPrimary");
-      pri.style.background = s.accent_hex;
-      pri.style.color = "#090D07";
-      const can = document.getElementById("simDlgCancel");
-      can.style.background = "#1A1F24";
-      can.style.border = `1px solid ${s.border_hex}`;
-      can.style.color = "#D4D4D8";
     }
 
     function switchTab(name, el) {
