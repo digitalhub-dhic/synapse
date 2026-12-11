@@ -8,6 +8,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,7 @@ LIVE_QSS = DATA_DIR / "custom_theme.qss"
 LIVE_LAYOUT = DATA_DIR / "toolbar_layout.json"
 LIVE_CLIENT_CFG = DATA_DIR / "client_config.json"
 DIGICLIENT_EXE = PROG_DIR / "DigiClient.exe"
+DIGICLI_EXE = PROG_DIR / "digiagent-cli.exe"
 PUB_KEY_FILE = DATA_DIR / "keys" / "public" / "Digihub" / "key"
 VERSION_TXT = DATA_DIR / "installed_version.txt"
 PAYLOAD_VER_JSON = PAYLOAD_DIR / "client_version.json"
@@ -150,7 +152,8 @@ PRESETS: dict[str, dict[str, Any]] = {
     },
 }
 
-app = Flask(__name__)
+BASE_BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+app = Flask(__name__, template_folder=str(BASE_BUNDLE_DIR / "templates"))
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 
@@ -754,6 +757,57 @@ def apply_plugin_dll_patches(s: dict[str, Any], c: dict[str, Any], include_paylo
     return synced
 
 
+def read_agent_config() -> dict[str, Any]:
+    cfg: dict[str, Any] = {
+        "Service/HideTrayIcon": False,
+        "Service/Autostart": True,
+        "Service/FailedAuthenticationNotifications": True,
+        "Service/RemoteConnectionNotifications": False,
+        "Service/ClipboardSynchronizationDisabled": False,
+        "Logging/LogLevel": 2,
+        "auth_keys": [],
+        "computer_count": 0,
+        "location_name": "DIGIHUB",
+    }
+    if not DIGICLI_EXE.exists():
+        return cfg
+    try:
+        res = subprocess.run([str(DIGICLI_EXE), "config", "list"], capture_output=True, text=True, timeout=4, creationflags=0x08000000)
+        kv = {}
+        for ln in res.stdout.splitlines():
+            if "=" in ln:
+                k, v = ln.split("=", 1)
+                kv[k.strip()] = v.strip()
+        for bk in (
+            "Service/HideTrayIcon",
+            "Service/Autostart",
+            "Service/FailedAuthenticationNotifications",
+            "Service/RemoteConnectionNotifications",
+            "Service/ClipboardSynchronizationDisabled",
+        ):
+            if bk in kv:
+                cfg[bk] = kv[bk].lower() == "true"
+        if "Logging/LogLevel" in kv:
+            cfg["Logging/LogLevel"] = _clamp_int(kv["Logging/LogLevel"], 0, 5, 2)
+    except Exception:
+        pass
+    try:
+        ak = subprocess.run([str(DIGICLI_EXE), "authkeys", "list"], capture_output=True, text=True, timeout=3, creationflags=0x08000000)
+        cfg["auth_keys"] = [ln.strip() for ln in ak.stdout.splitlines() if ln.strip()]
+    except Exception:
+        pass
+    try:
+        no = subprocess.run([str(DIGICLI_EXE), "networkobjects", "list"], capture_output=True, text=True, timeout=4, creationflags=0x08000000)
+        pcs = [ln for ln in no.stdout.splitlines() if "Computer " in ln]
+        locs = [ln.split('"', 2)[1] for ln in no.stdout.splitlines() if ln.startswith("Location ") and '"' in ln]
+        cfg["computer_count"] = len(pcs)
+        if locs:
+            cfg["location_name"] = locs[0]
+    except Exception:
+        pass
+    return cfg
+
+
 def check_runtime_status() -> dict[str, Any]:
     port_open = False
     try:
@@ -851,6 +905,7 @@ def api_state():
             "presets": PRESETS,
             "raw_qss": raw_qss,
             "status": check_runtime_status(),
+            "agent": read_agent_config(),
         }
     )
 
@@ -951,6 +1006,24 @@ def api_agent_action():
         )
         return jsonify({"ok": True, "status": check_runtime_status(), "message": "Synapse Command restarted"})
     return jsonify({"ok": False, "error": f"Unknown action: {action}"}), 400
+
+
+@app.route("/api/agent/config", methods=["POST"])
+def api_agent_config():
+    if not DIGICLI_EXE.exists():
+        return jsonify({"ok": False, "error": "digiagent-cli.exe not found"}), 404
+    data = request.get_json(force=True) or {}
+    updates = {
+        "Service/HideTrayIcon": "true" if data.get("Service/HideTrayIcon") else "false",
+        "Service/Autostart": "true" if data.get("Service/Autostart", True) else "false",
+        "Service/FailedAuthenticationNotifications": "true" if data.get("Service/FailedAuthenticationNotifications", True) else "false",
+        "Service/RemoteConnectionNotifications": "true" if data.get("Service/RemoteConnectionNotifications") else "false",
+        "Service/ClipboardSynchronizationDisabled": "true" if data.get("Service/ClipboardSynchronizationDisabled") else "false",
+        "Logging/LogLevel": str(_clamp_int(data.get("Logging/LogLevel"), 0, 5, 2)),
+    }
+    for k, v in updates.items():
+        subprocess.run([str(DIGICLI_EXE), "config", "set", k, v], capture_output=True, text=True, timeout=4, creationflags=0x08000000)
+    return jsonify({"ok": True, "agent": read_agent_config(), "message": "Synapse Agent settings saved!"})
 
 
 if __name__ == "__main__":

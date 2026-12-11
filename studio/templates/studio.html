@@ -813,7 +813,7 @@
 
     const SWATCHES = ["#7CE01A", "#B7E34B", "#35C982", "#38BDF8", "#6366F1", "#F59E0B", "#EF4444", "#FCA5A5", "#111518", "#181D22", "#2A3139", "#FAFAFA"];
 
-    let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {}, status: {} };
+    let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {}, status: {}, agent: {} };
     let HISTORY = [];
     let HIST_IDX = -1;
     let ACTIVE_TOOL = "move";
@@ -1216,14 +1216,15 @@
       }
 
       if (ACTIVE_ARTBOARD === "agent") {
+        const ag = STATE.agent || {};
         wrap.innerHTML = `
           <div class="agent-board">
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #262c34;padding-bottom:12px;">
               <div>
-                <h2 style="margin:0;font-size:16px;">Synapse Agent &amp; Fleet Hub</h2>
-                <span style="font-size:11px;color:#9298a2;">Merged service monitor, DigiClient Configurator launcher, client config &amp; Auto-Updater Payload sync</span>
+                <h2 style="margin:0;font-size:16px;">Synapse Agent &amp; Configurator</h2>
+                <span style="font-size:11px;color:#9298a2;">Live service configuration (digiagent-cli), keys, fleet directory &amp; DigiClient launcher</span>
               </div>
-              <button class="btn btn-lime" onclick="runAgentAction('launch_configurator')">Open DigiClient Configurator</button>
+              <button class="btn btn-lime" onclick="runAgentAction('launch_configurator')">Open Legacy DigiClient.exe</button>
             </div>
             <div class="agent-cards">
               <div class="ag-card">
@@ -1232,20 +1233,36 @@
                 <button class="btn btn-xs" onclick="runAgentAction('restart_service')">Restart Service</button>
               </div>
               <div class="ag-card">
-                <small>Synapse Command (:11410)</small>
-                <b style="color:${st.synapse_running?'#35c982':'#f87171'}">${st.synapse_running?'Responding':'Offline'}</b>
-                <button class="btn btn-xs" onclick="runAgentAction('restart_command')">Restart Console</button>
+                <small>Registered Directory (${escHtml(ag.location_name || 'DIGIHUB')})</small>
+                <b style="color:#b7e34b;">${ag.computer_count || 0} Computers</b>
+                <span style="font-size:10px;color:#9ca3af;">Keys: ${(ag.auth_keys||[]).join(', ') || 'Digihub/public'}</span>
               </div>
               <div class="ag-card">
-                <small>Installed / Payload Version</small>
+                <small>Version / Payload Sync</small>
                 <b style="color:#b7e34b;">${st.installed_version || '4.11.9.0'} / ${st.payload_version || 'Synced'}</b>
-                <span style="font-size:10px;color:#9ca3af;">Public Key: ${st.public_key_ok?'Verified':'Missing'} &bull; Payload: ${st.payload_reachable?'Online':'Offline'}</span>
+                <button class="btn btn-xs" onclick="runAgentAction('restart_command')">Restart Synapse Command</button>
               </div>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
-              <button class="btn" onclick="switchArtboard('lock')">Edit Lock &amp; Timer Config</button>
-              <button class="btn" onclick="switchArtboard('msgbox')">Edit Student Message Box</button>
-              <button class="btn" onclick="switchArtboard('shutdown')">Edit Student Shutdown Alert</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;background:#161a1f;border:1px solid #282f38;border-radius:8px;padding:12px;">
+              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" ${ag['Service/Autostart']?'checked':''} onchange="STATE.agent['Service/Autostart']=this.checked" /> Service Autostart on Boot</label>
+              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" ${ag['Service/HideTrayIcon']?'checked':''} onchange="STATE.agent['Service/HideTrayIcon']=this.checked" /> Hide System Tray Icon</label>
+              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" ${ag['Service/FailedAuthenticationNotifications']?'checked':''} onchange="STATE.agent['Service/FailedAuthenticationNotifications']=this.checked" /> Notify on Failed Auth</label>
+              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" ${ag['Service/RemoteConnectionNotifications']?'checked':''} onchange="STATE.agent['Service/RemoteConnectionNotifications']=this.checked" /> Notify on Remote Connection</label>
+              <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" ${ag['Service/ClipboardSynchronizationDisabled']?'checked':''} onchange="STATE.agent['Service/ClipboardSynchronizationDisabled']=this.checked" /> Disable Clipboard Sync</label>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="color:#9ca3af;">Log Level:</span>
+                <select onchange="STATE.agent['Logging/LogLevel']=parseInt(this.value,10)" style="background:#101417;color:#fff;border:1px solid #353c46;border-radius:4px;padding:3px 8px;">
+                  ${[0,1,2,3,4,5].map(v => `<option value="${v}" ${(ag['Logging/LogLevel']??2)===v?'selected':''}>Level ${v}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:10px;">
+              <div style="display:flex;gap:8px;">
+                <button class="btn" onclick="switchArtboard('lock')">Edit Lock &amp; Timer</button>
+                <button class="btn" onclick="switchArtboard('msgbox')">Edit Student Message Box</button>
+                <button class="btn" onclick="switchArtboard('shutdown')">Edit Shutdown Alert</button>
+              </div>
+              <button class="btn btn-lime" onclick="saveAgentConfig()">Save Agent Config</button>
             </div>
           </div>`;
         return;
@@ -1762,6 +1779,23 @@
       t.textContent = msg;
       t.className = "toast " + (ok ? "ok" : "err");
       setTimeout(() => { t.className = "toast"; }, 5500);
+    }
+
+    async function saveAgentConfig() {
+      showToast("Saving Synapse Agent settings...", true);
+      const res = await fetch("/api/agent/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(STATE.agent || {})
+      });
+      const data = await res.json();
+      if (data.ok) {
+        STATE.agent = data.agent;
+        renderAll();
+        showToast(data.message || "Agent config saved!", true);
+      } else {
+        showToast(data.error || "Save failed", false);
+      }
     }
 
     async function runAgentAction(action) {
