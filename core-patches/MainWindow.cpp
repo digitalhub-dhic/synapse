@@ -466,8 +466,8 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"QToolBar {"
 		"   background-color: rgba(10, 14, 12, 0.22);"
 		"   border-bottom: 1px solid rgba(255, 255, 255, 0.06);"
-		"   padding: 6px 14px;"
-		"   spacing: 5px;"
+		"   padding: 4px 14px;"
+		"   spacing: 4px;"
 		"}"
 		"QToolBar QToolButton#qt_toolbar_ext_button {"
 		"   qproperty-visible: false;"
@@ -477,16 +477,16 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"}"
 		"QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {"
 		"   background-color: rgba(16, 20, 24, 0.72);"
-		"   border: 1px solid rgba(255, 255, 255, 0.10);"
-		"   border-radius: 9px;"
+		"   border: 1px solid rgba(255, 255, 255, 0.09);"
+		"   border-radius: 7px;"
 		"   color: #E4E8EE;"
 		"   font-weight: 600;"
 		"   font-size: 11px;"
-		"   padding: 0px 11px;"
-		"   min-width: 74px;"
+		"   padding: 0px 9px;"
+		"   min-width: 68px;"
 		"   max-width: 240px;"
-		"   min-height: 36px;"
-		"   max-height: 36px;"
+		"   min-height: 28px;"
+		"   max-height: 28px;"
 		"}"
 		"QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {"
 		"   background-color: rgba(28, 36, 42, 0.92);"
@@ -526,10 +526,10 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"}"
 				"QToolBar::separator {"
 		"   width: 1px;"
-		"   height: 18px;"
+		"   height: 14px;"
 		"   background-color: rgba(255, 255, 255, 0.08);"
 		"   border: none;"
-		"   margin: 9px 3px;"
+		"   margin: 7px 3px;"
 		"}"
 		"QToolBar::separator:horizontal {"
 		"   width: 1px;"
@@ -760,7 +760,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
-	ui->toolBar->setFixedHeight( 64 );
+	ui->toolBar->setFixedHeight( 40 );
 
 	// add widgets to status bar
 	auto* readyWidget = new QWidget( ui->statusBar );
@@ -1378,7 +1378,7 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 	ui->toolBar->toggleViewAction()->setEnabled( false );
 	ui->toolBar->setToolButtonStyle( Qt::ToolButtonTextBesideIcon );
 	ui->toolBar->setIconSize( QSize( 16, 16 ) );
-	ui->toolBar->setFixedHeight( 64 );
+	ui->toolBar->setFixedHeight( 40 );
 	ui->toolBar->setMovable( false );
 	ui->toolBar->setFloatable( false );
 	ui->toolBar->setVisible( true );
@@ -2018,8 +2018,8 @@ void MainWindow::addFeaturesToToolBar()
 		btnMeasureFont.setWeight( QFont::DemiBold );
 		btn->setIconSize( QSize( 17, 17 ) );
 		const int textAdv = QFontMetrics( btnMeasureFont ).horizontalAdvance( text );
-		const int btnWidth = qMax( 92, textAdv + 58 );
-		btn->setFixedSize( btnWidth, 48 );
+		const int btnWidth = qMax( 78, textAdv + 44 );
+		btn->setFixedSize( btnWidth, 28 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
 			{
@@ -2152,7 +2152,7 @@ void MainWindow::addFeaturesToToolBar()
 					auto* sep = new QFrame( ui->toolBar );
 					sep->setFrameShape( QFrame::VLine );
 					sep->setFixedWidth( 1 );
-					sep->setFixedHeight( 24 );
+					sep->setFixedHeight( 16 );
 					sep->setStyleSheet( QStringLiteral("QFrame { background-color: #282C36; border: none; margin: 0px 4px; }") );
 					ui->toolBar->addWidget( sep );
 					continue;

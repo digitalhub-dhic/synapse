@@ -21,14 +21,14 @@ QToolBar#headerToolBar QToolButton {
 QToolBar {
     background-color: rgba(10, 14, 12, 0.22);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 5px 14px;
-    spacing: 5px;
+    padding: 4px 14px;
+    spacing: 4px;
 }
 QToolBar#toolBar {
     background-color: rgba(10, 14, 12, 0.22);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    min-height: 50px;
-    max-height: 50px;
+    min-height: 40px;
+    max-height: 40px;
 }
 QToolBar QToolButton#qt_toolbar_ext_button {
     qproperty-visible: false;
@@ -46,16 +46,16 @@ QToolBar QToolButton#qt_toolbar_ext_button {
 
 QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {
     background-color: rgba(16, 20, 24, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 7px;
     color: #E4E8EE;
     font-weight: 600;
     font-size: 11px;
-    padding: 0px 11px;
-    min-width: 74px;
+    padding: 0px 9px;
+    min-width: 68px;
     max-width: 240px;
-    min-height: 36px;
-    max-height: 36px;
+    min-height: 28px;
+    max-height: 28px;
 }
 QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {
     background-color: rgba(28, 36, 42, 0.92);
@@ -96,17 +96,17 @@ QToolBar#mainToolBar QToolButton:disabled, QToolBar#toolBar QToolButton:disabled
 }
 QToolBar::separator {
     width: 1px;
-    height: 18px;
+    height: 14px;
     background-color: rgba(255, 255, 255, 0.08);
     border: none;
-    margin: 9px 3px;
+    margin: 7px 3px;
 }
 QToolBar::separator:horizontal {
     width: 1px;
-    height: 18px;
+    height: 14px;
     background-color: rgba(255, 255, 255, 0.08);
     border: none;
-    margin: 9px 3px;
+    margin: 7px 3px;
 }
 QToolBar::separator:vertical {
     height: 1px;
