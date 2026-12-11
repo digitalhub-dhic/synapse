@@ -586,9 +586,14 @@
     let ZOOM_MODE = "fit";
 
     async function loadState() {
-      const res = await fetch("/api/state");
-      STATE = await res.json();
-      renderAll();
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        STATE = await res.json();
+        renderAll();
+      } catch (err) {
+        showToast("Load error: " + err.message, false);
+      }
     }
 
     function computeWidth(key) {
@@ -820,7 +825,7 @@
                       <span class="sim-badge">Online &bull;</span>
                     </div>
                     <div style="font-size:10px;font-weight:700;">computer ${n}</div>
-                    <div style="font-size:8px;color:#8c95a3;">DIGIHUB\6${n} &bull; 192.168.1.1${n}</div>
+                    <div style="font-size:8px;color:#8c95a3;">DIGIHUB\\6${n} &bull; 192.168.1.1${n}</div>
                   </div>`).join("")}
               </div>
 
