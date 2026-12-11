@@ -51,11 +51,38 @@ QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {
     color: #E4E8EE;
     font-weight: 600;
     font-size: 11px;
-    padding: 0px 9px;
-    min-width: 68px;
-    max-width: 240px;
+    padding: 0px 8px;
+    min-width: 66px;
+    max-width: 92px;
     min-height: 28px;
     max-height: 28px;
+}
+QToolBar#mainToolBar QToolButton[text="Timer"], QToolBar#toolBar QToolButton[text="Timer"],
+QToolBar#mainToolBar QToolButton[text="Log in"], QToolBar#toolBar QToolButton[text="Log in"] {
+    min-width: 68px;
+    max-width: 68px;
+}
+QToolBar#mainToolBar QToolButton[text="Log off"], QToolBar#toolBar QToolButton[text="Log off"],
+QToolBar#mainToolBar QToolButton[text="Launch"], QToolBar#toolBar QToolButton[text="Launch"],
+QToolBar#mainToolBar QToolButton[text="Freeze"], QToolBar#toolBar QToolButton[text="Freeze"] {
+    min-width: 74px;
+    max-width: 74px;
+}
+QToolBar#mainToolBar QToolButton[text="Reboot"], QToolBar#toolBar QToolButton[text="Reboot"],
+QToolBar#mainToolBar QToolButton[text="Remote"], QToolBar#toolBar QToolButton[text="Remote"],
+QToolBar#mainToolBar QToolButton[text="Monitor"], QToolBar#toolBar QToolButton[text="Monitor"] {
+    min-width: 78px;
+    max-width: 78px;
+}
+QToolBar#mainToolBar QToolButton[text="Power on"], QToolBar#toolBar QToolButton[text="Power on"],
+QToolBar#mainToolBar QToolButton[text="Message"], QToolBar#toolBar QToolButton[text="Message"],
+QToolBar#mainToolBar QToolButton[text="Power off"], QToolBar#toolBar QToolButton[text="Power off"] {
+    min-width: 84px;
+    max-width: 84px;
+}
+QToolBar#mainToolBar QToolButton[text="Distribute"], QToolBar#toolBar QToolButton[text="Distribute"] {
+    min-width: 90px;
+    max-width: 90px;
 }
 QToolBar#mainToolBar QToolButton:hover, QToolBar#toolBar QToolButton:hover {
     background-color: rgba(28, 36, 42, 0.92);

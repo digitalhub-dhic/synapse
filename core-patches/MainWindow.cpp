@@ -482,9 +482,9 @@ MainWindow::MainWindow( VeyonMaster &masterCore, QWidget* parent ) :
 		"   color: #E4E8EE;"
 		"   font-weight: 600;"
 		"   font-size: 11px;"
-		"   padding: 0px 9px;"
-		"   min-width: 68px;"
-		"   max-width: 240px;"
+		"   padding: 0px 8px;"
+		"   min-width: 66px;"
+		"   max-width: 92px;"
 		"   min-height: 28px;"
 		"   max-height: 28px;"
 		"}"
@@ -2018,7 +2018,7 @@ void MainWindow::addFeaturesToToolBar()
 		btnMeasureFont.setWeight( QFont::DemiBold );
 		btn->setIconSize( QSize( 17, 17 ) );
 		const int textAdv = QFontMetrics( btnMeasureFont ).horizontalAdvance( text );
-		const int btnWidth = qMax( 78, textAdv + 44 );
+		const int btnWidth = qMax( 68, textAdv + 36 );
 		btn->setFixedSize( btnWidth, 28 );
 		connect(btn, &QToolButton::clicked, this, [=, this] () {
 			if( feature.name().compare( QStringLiteral("PowerDown"), Qt::CaseInsensitive ) == 0 )
