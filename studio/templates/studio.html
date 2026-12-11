@@ -1422,23 +1422,44 @@
             <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:56</span></div>
           </div>`;
       } else {
+        const pos = c.sd_pos || (c.sd_pos = { box:[0,0], head:[0,0], body:[0,0], meta:[0,0], track:[0,0] });
+        const tr = (k) => `transform:translate(${pos[k][0]}px,${pos[k][1]}px);cursor:move;`;
         wrap.innerHTML = `
           <div class="client-desktop">
             <div class="client-stage">
-              <div class="art-shutdown ps-selectable ps-selected" onclick="selectLayer('sd_win')"
-                   style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;">
+              <div class="art-shutdown ps-selectable ps-selected" onmousedown="startSdDrag(event,'box')" onclick="selectLayer('sd_win')"
+                   style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;${tr('box')}">
                 <span class="guide-badge">Shutdown Box 480x180px</span>
-                <div class="sd-head"><span style="color:${c.sd_text_hex};">&#9211; &nbsp; Synapse Power Down</span><span>&times;</span></div>
-                <div class="sd-body" style="color:${c.sd_text_hex};font-size:${c.sd_font_size}px;">
+                <div class="sd-head" onmousedown="startSdDrag(event,'head')" style="${tr('head')}"><span style="color:${c.sd_text_hex};">&#9211; &nbsp; Synapse Power Down</span><span>&times;</span></div>
+                <div class="sd-body" onmousedown="startSdDrag(event,'body')" style="color:${c.sd_text_hex};font-size:${c.sd_font_size}px;${tr('body')}">
                   Synapse will power this computer down in <b>45 seconds</b>.<br/><br/>Please save your work and close all programs.
                 </div>
-                <div class="sd-meta"><span style="color:#D4D4D8;">Shutdown Countdown</span><span style="color:#F87171;font-family:monospace;font-weight:700;">0:45 remaining</span></div>
-                <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
+                <div class="sd-meta" onmousedown="startSdDrag(event,'meta')" style="${tr('meta')}"><span style="color:#D4D4D8;">Shutdown Countdown</span><span style="color:#F87171;font-family:monospace;font-weight:700;">0:45 remaining</span></div>
+                <div class="sd-track" onmousedown="startSdDrag(event,'track')" style="background:${c.sd_track_hex};${tr('track')}"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
               </div>
             </div>
             <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:56</span></div>
           </div>`;
       }
+    }
+
+    function startSdDrag(e, key) {
+      if (e.button !== 0) return;
+      e.stopPropagation();
+      const c = STATE.client;
+      if (!c.sd_pos) c.sd_pos = { box:[0,0], head:[0,0], body:[0,0], meta:[0,0], track:[0,0] };
+      const startX = e.clientX, startY = e.clientY;
+      const origX = c.sd_pos[key][0], origY = c.sd_pos[key][1];
+      const onMove = (ev) => {
+        c.sd_pos[key] = [origX + Math.round(ev.clientX - startX), origY + Math.round(ev.clientY - startY)];
+        renderArtboard();
+      };
+      const onUp = () => {
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
+      };
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
     }
 
     function escHtml(s) {
