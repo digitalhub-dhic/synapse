@@ -3,669 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synapse Studio — Theme &amp; Layout Customizer</title>
+  <title>Synapse Studio PS — Visual Teacher &amp; Client UI Designer</title>
   <style>
     :root {
-      --bg: #0b0e11;
-      --panel: rgba(17, 21, 24, 0.94);
-      --well: #151a1f;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f3f5f8;
-      --muted: #9299a5;
+      --ps-bg: #1e1e1e;
+      --ps-dark: #161616;
+      --ps-panel: #252526;
+      --ps-well: #1b1b1c;
+      --ps-border: #383838;
+      --ps-matte: #141416;
+      --ps-sel: #2c528c;
+      --ps-text: #e6e6e6;
+      --ps-muted: #9a9a9e;
       --accent: #7ce01a;
       --lime: #b7e34b;
-      --danger: #f87171;
     }
     * { box-sizing: border-box; user-select: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: #1a1a1c; }
+    ::-webkit-scrollbar-thumb { background: #444448; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
     body {
       margin: 0;
-      background: #090c0e;
-      color: var(--text);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      font-size: 13px;
+      background: var(--ps-bg);
+      color: var(--ps-text);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 12px;
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* Top Chrome */
-    .topbar {
+    /* 1. Photoshop Menu & Action Bar */
+    .ps-menubar {
+      height: 32px;
+      background: #2b2b2c;
+      border-bottom: 1px solid #161616;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
-      background: rgba(9, 12, 10, 0.92);
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
+      padding: 0 12px;
       flex-shrink: 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: linear-gradient(135deg, #1d3210, #11161b);
-      border: 1px solid rgba(124, 224, 26, 0.4);
-      display: grid; place-items: center;
-      color: var(--lime); font-weight: 800; font-size: 14px;
+    .ps-menu-left { display: flex; align-items: center; gap: 10px; }
+    .ps-badge {
+      width: 22px; height: 22px; border-radius: 4px;
+      background: #142210; border: 1px solid #7ce01a;
+      color: #b7e34b; font-weight: 800; font-size: 11px;
+      display: grid; place-items: center; letter-spacing: -0.5px;
     }
-    .brand h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand span { display: block; font-size: 11px; color: var(--muted); }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .menu-items { display: flex; gap: 2px; }
+    .menu-btn {
+      background: transparent; border: none; color: #dcdcdc; padding: 4px 9px;
+      border-radius: 4px; font-size: 11px; cursor: pointer; position: relative;
+    }
+    .menu-btn:hover { background: #3c3c3e; color: #fff; }
+    .ps-menu-right { display: flex; align-items: center; gap: 8px; }
 
     .status-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--muted);
+      padding: 2px 9px; border-radius: 4px; font-size: 10px; font-weight: 600;
+      background: #1c1c1e; border: 1px solid var(--ps-border); color: var(--ps-muted);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; }
-    .dot.on { background: #35c982; box-shadow: 0 0 8px rgba(53, 201, 130, 0.6); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #64748b; }
+    .dot.on { background: #35c982; }
 
+    /* 2. Contextual Options Bar */
+    .ps-optionsbar {
+      height: 36px;
+      background: #252526;
+      border-bottom: 1px solid #141414;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .opt-left { display: flex; align-items: center; gap: 12px; color: #ccc; font-size: 11px; }
+    .opt-chip {
+      background: #1a1a1c; border: 1px solid var(--ps-border); border-radius: 4px;
+      padding: 3px 8px; font-size: 11px; color: #fff; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .opt-right { display: flex; align-items: center; gap: 7px; }
     .btn {
-      border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: 600;
-      cursor: pointer; border: 1px solid var(--border); background: #181d22; color: #e4e8ee;
-      transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 4px; padding: 4px 10px; font-size: 11px; font-weight: 600;
+      cursor: pointer; border: 1px solid #454548; background: #323234; color: #eee;
+      display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn:hover { background: #222930; border-color: rgba(124, 224, 26, 0.45); color: #fff; }
-    .btn-primary {
-      background: #7ce01a; color: #090d07; border-color: #9ef83c; font-weight: 700;
-    }
-    .btn-primary:hover { background: #8df028; color: #090d07; }
-    .btn-sm { padding: 4px 9px; font-size: 11px; }
+    .btn:hover { background: #404044; border-color: var(--accent); color: #fff; }
+    .btn-lime { background: #7ce01a; color: #090d07; border-color: #9ef83c; font-weight: 700; }
+    .btn-lime:hover { background: #8df028; color: #090d07; }
+    .btn-blue { background: #2663c7; color: #fff; border-color: #3b82f6; }
+    .btn-blue:hover { background: #3b82f6; }
+    .btn-xs { padding: 2px 7px; font-size: 10px; }
 
-    /* Two-Pane Studio Split: Left Editor Sidebar | Right Live Canvas */
-    .studio-main {
+    /* 3. Main 3-Column Photoshop Workbench */
+    .ps-workbench {
       flex: 1;
       display: grid;
-      grid-template-columns: 430px 1fr;
+      grid-template-columns: 44px 1fr 348px;
       min-height: 0;
       overflow: hidden;
     }
 
-    /* Left Sidebar Controls */
-    .sidebar {
-      background: rgba(13, 17, 20, 0.96);
-      border-right: 1px solid var(--border);
+    /* Left Vertical Tool Rail */
+    .ps-tools {
+      background: #252526;
+      border-right: 1px solid #161616;
       display: flex;
       flex-direction: column;
-      min-height: 0;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 10px 0;
-      border-bottom: 1px solid var(--border);
-      background: rgba(9, 12, 14, 0.8);
-      flex-shrink: 0;
+      align-items: center;
+      padding: 8px 0;
       gap: 4px;
     }
-    .tab {
-      text-align: center;
-      padding: 8px 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
+    .tool-btn {
+      width: 34px; height: 34px; border-radius: 5px;
+      background: transparent; border: 1px solid transparent;
+      color: #b4b4b8; cursor: pointer; display: grid; place-items: center;
+      position: relative;
     }
-    .tab.active { color: var(--lime); border-bottom-color: var(--accent); }
-    .tab-body { flex: 1; overflow-y: auto; padding: 12px 14px 20px; display: none; min-height: 0; }
-    .tab-body.active { display: block; }
+    .tool-btn:hover { background: #333336; color: #fff; }
+    .tool-btn.active {
+      background: #171718; border-color: #4f4f54; color: var(--lime);
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+    .tool-btn svg { width: 17px; height: 17px; }
+    .tool-sep { width: 22px; height: 1px; background: #383838; margin: 4px 0; }
 
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 13px; margin-bottom: 12px;
-    }
-    .card h2 {
-      margin: 0 0 4px; font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .card p.hint { margin: 0 0 10px; font-size: 11px; color: var(--muted); line-height: 1.35; }
-
-    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px; }
-    .preset-card {
-      background: var(--well); border: 1px solid var(--border); border-radius: 8px;
-      padding: 8px 10px; cursor: pointer; transition: all 0.14s ease;
-    }
-    .preset-card:hover { border-color: rgba(124, 224, 26, 0.55); background: #1a211b; }
-    .preset-card strong { display: block; font-size: 11px; color: #fff; margin-bottom: 2px; }
-    .preset-card span { font-size: 10px; color: var(--muted); line-height: 1.25; display: block; }
-
-    .chip-list {
-      display: flex; flex-direction: column; gap: 5px;
-    }
-    .chip-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 9px; background: var(--well); border: 1px solid var(--border);
-      border-radius: 7px; gap: 8px; cursor: grab;
-    }
-    .chip-row.sep-row {
-      background: rgba(255, 255, 255, 0.02); border-style: dashed; opacity: 0.82;
-    }
-    .chip-row.dragging { opacity: 0.45; border-color: var(--accent); }
-    .chip-left { display: flex; align-items: center; gap: 8px; }
-    .handle { color: #525b68; font-weight: 700; cursor: grab; }
-    .chip-name { font-weight: 600; font-size: 12px; }
-    .chip-meta { font-size: 10px; color: var(--muted); }
-    .chip-actions { display: flex; gap: 4px; }
-    .icon-btn {
-      width: 23px; height: 23px; border-radius: 5px; border: 1px solid var(--border);
-      background: #1b2128; color: #cdd3dc; cursor: pointer; font-size: 11px;
-      display: grid; place-items: center;
-    }
-    .icon-btn:hover { border-color: var(--accent); color: #fff; }
-
-    .ctrl-row {
-      display: grid; grid-template-columns: 128px 1fr 52px;
-      align-items: center; gap: 8px; margin-bottom: 10px;
-    }
-    .ctrl-row label { font-size: 11px; color: #d7dce3; font-weight: 500; }
-    .ctrl-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .val-pill {
-      text-align: right; font-family: Consolas, monospace; font-size: 11px;
-      color: var(--lime); background: #14191e; border: 1px solid var(--border);
-      padding: 2px 5px; border-radius: 5px;
-    }
-
-    .color-list { display: flex; flex-direction: column; gap: 8px; }
-    .color-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 10px; background: var(--well); border: 1px solid var(--border); border-radius: 8px;
-    }
-    .color-item span { font-size: 11px; font-weight: 500; }
-    .color-inputs { display: flex; align-items: center; gap: 6px; }
-    input[type="color"] {
-      width: 24px; height: 24px; border: none; border-radius: 5px;
-      background: transparent; cursor: pointer; padding: 0;
-    }
-    .hex-in {
-      width: 70px; background: #101417; border: 1px solid var(--border); color: #fff;
-      border-radius: 5px; padding: 3px 6px; font-family: Consolas, monospace; font-size: 11px;
-      user-select: text;
-    }
-
-    textarea.qss-box {
-      width: 100%; height: 420px; background: #0c0f13; color: #d9e2ec;
-      border: 1px solid var(--border); border-radius: 8px; padding: 10px;
-      font-family: Consolas, "Cascadia Code", monospace; font-size: 11px;
-      line-height: 1.45; resize: vertical; user-select: text;
-    }
-
-    /* Right Spacious Live Canvas */
-    .canvas-pane {
-      background: radial-gradient(circle at 50% 10%, #101a0f 0%, #090b0d 75%);
+    /* Center Matte Viewport & Document Tabs */
+    .ps-viewport {
+      background: var(--ps-matte);
       display: flex;
       flex-direction: column;
-      padding: 14px 18px;
       min-width: 0;
       min-height: 0;
-    }
-    .preview-controls {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px; gap: 10px; flex-wrap: wrap; flex-shrink: 0;
-    }
-    .preview-title {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.7px; color: var(--muted);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .seg-group {
-      display: inline-flex; background: #13171b; border: 1px solid var(--border);
-      border-radius: 7px; padding: 2px; gap: 2px;
-    }
-    .seg-btn {
-      padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 600;
-      color: var(--muted); cursor: pointer; border: none; background: transparent;
-    }
-    .seg-btn.active { background: rgba(124, 224, 26, 0.16); color: var(--lime); }
-
-    .app-frame {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
       position: relative;
+    }
+    .doc-tabs {
+      height: 30px;
+      background: #1c1c1d;
+      border-bottom: 1px solid #111;
+      display: flex;
+      align-items: stretch;
+      padding: 0 6px;
+      gap: 2px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+    .doc-tab {
+      display: flex; align-items: center; gap: 7px;
+      padding: 0 12px; font-size: 11px; color: #9a9a9e;
+      background: #242426; border: 1px solid #171718; border-bottom: none;
+      border-radius: 5px 5px 0 0; cursor: pointer; white-space: nowrap;
+      margin-top: 3px;
+    }
+    .doc-tab:hover { color: #e2e2e2; }
+    .doc-tab.active {
+      background: #141416; color: #fff; font-weight: 600;
+      border-top: 2px solid var(--accent);
+    }
+
+    .canvas-stage {
+      flex: 1;
+      overflow: auto;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 20px 20px;
+      position: relative;
+    }
+    .artboard-wrap {
+      transform-origin: center center;
+      transition: transform 0.15s ease;
+      position: relative;
+    }
+
+    /* Clickable Photoshop Selection Outline */
+    .ps-selectable { position: relative; cursor: pointer; }
+    .ps-selectable.ps-selected::after {
+      content: ""; position: absolute; inset: -2px;
+      border: 1.5px solid #38bdf8; pointer-events: none; z-index: 20;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .ps-selectable:hover::before {
+      content: ""; position: absolute; inset: -1px;
+      border: 1px dashed rgba(124, 224, 26, 0.55); pointer-events: none; z-index: 19;
+    }
+
+    /* Artboard 1: Teacher Command */
+    .art-teacher {
+      width: 780px;
       background: radial-gradient(circle at 22% -5%, #1d2f14 0%, #0c1013 44%, #090b0e 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
       overflow: hidden;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
-      min-height: 0;
     }
     .sim-titlebar {
       height: 24px; background: #07090b; border-bottom: 1px solid rgba(255,255,255,0.05);
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
-      font-size: 10px; color: #8c95a3; flex-shrink: 0;
+      font-size: 10px; color: #8c95a3;
     }
     .sim-header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 8px 14px;
-      background: rgba(8, 12, 10, 0.45);
+      padding: 8px 14px; background: rgba(8, 12, 10, 0.45);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      flex-shrink: 0;
     }
-    .sim-app-id { display: flex; align-items: center; gap: 9px; }
-    .sim-logo {
-      width: 28px; height: 28px; border-radius: 6px; background: #191b20;
-      border: 1px solid #252830; display: grid; place-items: center; color: var(--lime); font-weight: 800; font-size: 13px;
-    }
-    .sim-app-id strong { display: block; font-size: 12px; color: #fafafa; line-height: 1.1; }
-    .sim-app-id span { font-size: 9px; color: #9298a2; }
-    .sim-header-right { display: flex; align-items: center; gap: 6px; }
-    .sim-search {
-      width: 165px; height: 26px; border-radius: 13px;
-      background: rgba(18, 22, 26, 0.78); border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0 10px; display: flex; align-items: center; font-size: 10px; color: #717985;
-    }
-    .sim-circle {
-      width: 26px; height: 26px; border-radius: 13px;
-      background: rgba(18, 22, 26, 0.78); border: 1px solid rgba(255, 255, 255, 0.12);
-      display: grid; place-items: center; color: #e4e8ee; font-size: 11px; position: relative;
-    }
-    .sim-circle-dot {
-      width: 5px; height: 5px; border-radius: 50%; background: #ef4444;
-      position: absolute; top: 4px; right: 4px;
-    }
-
     .sim-toolbar {
       display: flex; align-items: center; flex-wrap: wrap;
       background: rgba(10, 14, 12, 0.28);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       padding: 4px 12px;
-      flex-shrink: 0;
     }
     .sim-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      white-space: nowrap; flex-shrink: 0;
-      transition: all 0.12s ease; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.09); white-space: nowrap; flex-shrink: 0;
     }
-    .sim-btn:hover { filter: brightness(1.18); transform: translateY(-0.5px); }
     .sim-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
     .sim-sep { width: 1px; background: rgba(255, 255, 255, 0.09); flex-shrink: 0; }
-
-    .sim-subheader {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 14px;
-      background: rgba(10, 14, 12, 0.35);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 10px; color: #d4d4d8;
-      flex-shrink: 0;
-    }
-    .sim-pills { display: flex; gap: 6px; align-items: center; }
-    .sim-pill {
-      padding: 2px 8px; border-radius: 5px; background: #191b20;
-      border: 1px solid #252830; font-size: 9px; color: #a1a1aa; font-weight: 600;
-    }
-    .sim-pill.on { background: rgba(183, 227, 75, 0.14); color: #b7e34b; border-color: rgba(183, 227, 75, 0.3); }
-
     .sim-body {
-      flex: 1;
-      display: grid; grid-template-columns: 155px 1fr 195px;
-      gap: 10px; padding: 10px 12px; position: relative;
-      background: rgba(10, 12, 14, 0.45);
-      min-height: 0;
+      display: grid; grid-template-columns: 145px 1fr 175px; gap: 10px;
+      padding: 10px 12px; height: 290px; background: rgba(10, 12, 14, 0.45); position: relative;
     }
     .sim-panel {
-      background: rgba(12, 16, 19, 0.82); border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px; padding: 9px; display: flex; flex-direction: column; gap: 6px;
-      overflow: hidden;
+      background: rgba(12, 16, 19, 0.84); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px; padding: 8px; overflow: hidden;
     }
-    .sim-panel-h {
-      font-size: 10px; font-weight: 700; color: #fafafa; padding-bottom: 5px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex; justify-content: space-between;
-    }
-    .sim-tree-row {
-      font-size: 10px; padding: 4px 6px; border-radius: 5px; color: #cbd2dc;
-      display: flex; align-items: center; gap: 5px;
-    }
-    .sim-tree-row.sel { background: rgba(124, 224, 26, 0.16); color: #b7e34b; font-weight: 600; }
-
-    .sim-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
-      align-content: start; overflow: hidden;
-    }
+    .sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
     .sim-pc {
-      background: #191b20; border: 1px solid #303a32; border-radius: 8px; padding: 7px;
-      display: flex; flex-direction: column; gap: 5px;
+      background: #191b20; border: 1px solid #303a32; border-radius: 7px; padding: 6px;
     }
     .sim-pc.sel { background: #20251b; border-color: #b7e34b; }
     .sim-screen {
-      height: 68px; border-radius: 5px;
-      background: linear-gradient(135deg, #1b242d, #11161c);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      position: relative; overflow: hidden; padding: 4px;
-    }
-    .sim-screen-line {
-      height: 4px; border-radius: 2px; background: rgba(255,255,255,0.08); margin: 5px 4px;
+      height: 52px; border-radius: 4px; background: #131920; position: relative; margin-bottom: 4px;
     }
     .sim-badge {
-      position: absolute; top: 4px; right: 4px; font-size: 8px; font-weight: 700;
-      padding: 2px 6px; border-radius: 4px; background: #153528; color: #35c982;
-    }
-    .sim-pc-name { font-size: 10px; font-weight: 700; color: #fafafa; }
-    .sim-pc-ip { font-size: 9px; color: #8c95a3; }
-
-    .sim-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .sim-stat { background: #191b20; border-radius: 6px; padding: 7px 8px; }
-    .sim-stat small { display: block; font-size: 9px; color: #9298a2; }
-    .sim-stat b { font-size: 15px; color: #fafafa; }
-    .sim-health-row {
-      display: flex; justify-content: space-between; font-size: 10px; padding: 3px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      position: absolute; top: 3px; right: 3px; font-size: 8px; font-weight: 700;
+      padding: 1px 5px; border-radius: 4px; background: #153528; color: #35c982;
     }
 
-    .sim-statusbar {
-      height: 28px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
-      border-top: 1px solid rgba(255,255,255,0.06); background: rgba(8,10,12,0.5);
-      font-size: 10px; color: #d4d4d8; flex-shrink: 0;
+    /* Artboard 2: Student Lock & Timer Screen */
+    .art-lock {
+      width: 720px; height: 420px;
+      background: linear-gradient(135deg, #10161c 0%, #090b0f 100%);
+      border: 1px solid #353840; border-radius: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .lock-bg-blur {
+      position: absolute; inset: 0; opacity: 0.22;
+      background: radial-gradient(circle at 20% 20%, #2a3f5f, transparent 50%),
+                  radial-gradient(circle at 80% 70%, #203818, transparent 55%);
+    }
+    .lock-card {
+      position: relative; width: 560px; padding: 26px 32px;
+      background: rgba(25, 27, 32, 0.96); border: 1.5px solid #252830; border-radius: 7px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .lock-title-badge {
+      padding: 6px 24px; border-radius: 6px;
+      background: #1E2417; border: 1px solid #4A5B28; color: #B7E34B;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    }
+    .lock-msg {
+      color: #F4F4F5; font-size: 20px; font-weight: 600; line-height: 1.35; max-width: 480px;
+    }
+    .lock-timer-box {
+      padding: 10px 28px; border-radius: 6px;
+      background: rgba(30, 36, 23, 0.94); border: 1.5px solid #4A5B28; color: #B7E34B;
+      font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .lock-footer { font-size: 11px; color: #A1A1AA; }
+
+    /* Artboard 3: Student Message Box */
+    .art-msgbox-stage {
+      width: 680px; height: 390px;
+      background: radial-gradient(circle at 30% 30%, #1c242d, #0f1216);
+      border: 1px solid #353840; border-radius: 10px;
+      display: grid; place-items: center; box-shadow: 0 22px 54px rgba(0,0,0,0.7);
+    }
+    .client-msgbox {
+      width: 420px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.75);
+    }
+    .win-bar {
+      height: 28px; background: #14171c; border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: #d4d4d8; font-weight: 600;
+    }
+    .msgbox-body { padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
+    .msgbox-icon {
+      width: 34px; height: 34px; border-radius: 17px; background: #1c2a3a; border: 1px solid #3b82f6;
+      color: #60a5fa; display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0;
+    }
+    .msgbox-foot { padding: 0 20px 16px; display: flex; justify-content: flex-end; }
+
+    /* Artboard 4: Student Shutdown Countdown */
+    .art-shutdown {
+      width: 480px; padding: 18px 24px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+    }
+    .sd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 700; font-size: 13px; }
+    .sd-body { text-align: center; margin-bottom: 14px; line-height: 1.4; }
+    .sd-meta { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; }
+    .sd-track { height: 8px; border-radius: 4px; overflow: hidden; border: 1px solid #2A3139; }
+    .sd-chunk { width: 65%; height: 100%; border-radius: 3px; }
+
+    .canvas-statusbar {
+      height: 24px; background: #1f1f21; border-top: 1px solid #111;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      font-size: 10px; color: var(--ps-muted); flex-shrink: 0;
     }
 
-    /* Modal Backdrop inside App Preview */
-    .sim-modal-overlay {
-      position: absolute; inset: 0; background: rgba(6, 8, 10, 0.64);
-      display: none; align-items: center; justify-content: center;
-      backdrop-filter: blur(3px);
+    /* Right Photoshop Dock: Properties (top) + Layers (bottom) */
+    .ps-dock {
+      background: var(--ps-panel);
+      border-left: 1px solid #161616;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
     }
-    .sim-modal-overlay.show { display: flex; }
-    .sim-dialog {
-      width: 310px; border-radius: 12px; padding: 15px 17px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+    .dock-section {
+      display: flex; flex-direction: column; min-height: 0;
+      border-bottom: 1px solid #161616;
     }
-    .sim-dlg-head { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 4px; }
-    .sim-dlg-sub { font-size: 11px; font-weight: 600; margin-bottom: 10px; }
-    .sim-dlg-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .sim-spin {
-      width: 54px; height: 28px; border-radius: 7px; display: grid; place-items: center;
-      font-size: 12px; font-weight: 700;
+    .dock-header {
+      height: 28px; background: #2c2c2e; border-bottom: 1px solid #1b1b1d;
+      padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 700; color: #e2e2e6; flex-shrink: 0;
     }
-    .sim-input-mock {
-      width: 100%; height: 34px; border-radius: 6px; padding: 0 10px;
-      display: flex; align-items: center; font-size: 11px; color: #d4d4d8; margin-bottom: 12px;
-    }
-    .sim-dlg-btns { display: flex; gap: 8px; justify-content: flex-end; }
-    .sim-dlg-btn { padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .dock-scroll { padding: 10px 12px; overflow-y: auto; flex: 1; }
+    .dock-props { flex: 1.15; }
+    .dock-layers { flex: 0.85; }
 
-    .footer-note {
+    .prop-group { margin-bottom: 12px; }
+    .prop-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--ps-muted); margin-bottom: 7px;
+    }
+    .ctrl-row {
+      display: grid; grid-template-columns: 108px 1fr 48px;
+      align-items: center; gap: 7px; margin-bottom: 7px;
+    }
+    .ctrl-row label { font-size: 11px; color: #d4d4d8; }
+    .ctrl-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .val-pill {
+      text-align: right; font-family: Consolas, monospace; font-size: 10px;
+      color: var(--lime); background: #18181a; border: 1px solid #353538;
+      padding: 2px 4px; border-radius: 3px;
+    }
+    .text-in, .textarea-in {
+      width: 100%; background: #18181a; border: 1px solid #3c3c40; color: #fff;
+      border-radius: 4px; padding: 6px 8px; font-size: 11px; font-family: inherit;
+      margin-bottom: 8px; user-select: text;
+    }
+    .text-in:focus, .textarea-in:focus { outline: none; border-color: var(--accent); }
+
+    .color-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 16px; border-top: 1px solid var(--border);
-      background: rgba(9, 12, 10, 0.92); font-size: 11px; color: var(--muted);
-      flex-shrink: 0;
+      padding: 5px 8px; background: #1c1c1e; border: 1px solid #323236;
+      border-radius: 4px; margin-bottom: 5px;
     }
-    .toast { padding: 3px 10px; border-radius: 6px; font-weight: 600; display: none; }
-    .toast.ok { display: inline-block; background: rgba(23, 38, 16, 0.9); color: #b7e34b; border: 1px solid #4a7c22; }
-    .toast.err { display: inline-block; background: rgba(68, 22, 28, 0.9); color: #fca5a5; border: 1px solid #991b1b; }
-    .toggle-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #cbd2dc; cursor: pointer; }
+    .color-row span { font-size: 11px; color: #d4d4d8; }
+    .color-inputs { display: flex; align-items: center; gap: 6px; }
+    input[type="color"] { width: 22px; height: 22px; border: none; background: transparent; cursor: pointer; padding: 0; }
+    .hex-in {
+      width: 64px; background: #141416; border: 1px solid #38383c; color: #fff;
+      border-radius: 3px; padding: 2px 5px; font-family: Consolas, monospace; font-size: 10px; user-select: text;
+    }
+
+    .swatches { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .swatch {
+      width: 18px; height: 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
+    }
+
+    /* Photoshop Layers Panel */
+    .layer-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 7px; border-radius: 4px; margin-bottom: 2px;
+      background: #202022; border: 1px solid transparent; cursor: pointer;
+    }
+    .layer-row:hover { background: #2d2d30; }
+    .layer-row.active { background: #2c4466; border-color: #4f7bb5; }
+    .layer-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .eye-btn {
+      width: 20px; height: 20px; border-radius: 3px; border: 1px solid #38383c;
+      background: #1a1a1c; color: #e2e2e6; cursor: pointer; font-size: 10px; display: grid; place-items: center;
+    }
+    .eye-btn.off { color: #525258; }
+    .layer-name { font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .layer-acts { display: flex; gap: 2px; }
+    .mini-btn {
+      width: 19px; height: 19px; border-radius: 3px; border: 1px solid #3c3c40;
+      background: #2a2a2d; color: #ccc; font-size: 10px; cursor: pointer; display: grid; place-items: center;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: #fff; }
+
+    textarea.qss-box {
+      width: 100%; height: 250px; background: #141416; color: #d9e2ec;
+      border: 1px solid #38383c; border-radius: 4px; padding: 8px;
+      font-family: Consolas, monospace; font-size: 10px; line-height: 1.4; user-select: text;
+    }
+
+    .toast {
+      padding: 2px 9px; border-radius: 4px; font-weight: 600; display: none; font-size: 10px;
+    }
+    .toast.ok { display: inline-block; background: #172610; color: #b7e34b; border: 1px solid #4a7c22; }
+    .toast.err { display: inline-block; background: #44161c; color: #fca5a5; border: 1px solid #991b1b; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">S</div>
-      <div>
-        <h1>Synapse Studio</h1>
-        <span>Visual layout, sizing &amp; theme designer for Synapse Command</span>
+  <!-- 1. Photoshop Menu Bar -->
+  <header class="ps-menubar">
+    <div class="ps-menu-left">
+      <div class="ps-badge">Sy</div>
+      <strong style="font-size:12px;">Synapse Studio</strong>
+      <div class="menu-items">
+        <button class="menu-btn" onclick="switchArtboard('teacher')">Teacher App</button>
+        <button class="menu-btn" onclick="switchArtboard('lock')">Lock &amp; Timer</button>
+        <button class="menu-btn" onclick="switchArtboard('msgbox')">Message Box</button>
+        <button class="menu-btn" onclick="switchArtboard('shutdown')">Shutdown Box</button>
+        <button class="menu-btn" onclick="loadPreset('synapse_slim')">Reset Slim Preset</button>
       </div>
     </div>
-    <div class="top-actions">
+    <div class="ps-menu-right">
+      <span id="toast" class="toast"></span>
       <div class="status-pill"><span id="runDot" class="dot"></span><span id="runTxt">Checking...</span></div>
-      <label class="toggle-wrap"><input type="checkbox" id="chkPayload" checked /> Sync Auto-Updater Payload</label>
-      <button class="btn" onclick="applyChanges(false)">Apply Live (Hot-Reload)</button>
-      <button class="btn btn-primary" onclick="applyChanges(true)">Apply &amp; Restart Command</button>
     </div>
   </header>
 
-  <main class="studio-main">
-    <!-- LEFT SIDEBAR: Controls & Reorder -->
-    <aside class="sidebar">
-      <nav class="tabs">
-        <div class="tab active" onclick="switchTab('buttons', this)">Buttons</div>
-        <div class="tab" onclick="switchTab('sizing', this)">Sizing</div>
-        <div class="tab" onclick="switchTab('colors', this)">Colors</div>
-        <div class="tab" onclick="switchTab('qss', this)">QSS Code</div>
-      </nav>
-
-      <!-- Tab 1: Toolbar Order & Hidden -->
-      <div id="tab-buttons" class="tab-body active">
-        <div class="card">
-          <h2><span>Quick Presets</span></h2>
-          <p class="hint">Load a cohesive button &amp; spacing preset in one click.</p>
-          <div id="presetRow" class="preset-grid"></div>
-        </div>
-
-        <div class="card">
-          <h2>
-            <span>Active Toolbar Order</span>
-            <button class="btn btn-sm" onclick="addSeparator()">+ Divider</button>
-          </h2>
-          <p class="hint">Drag rows to reorder. Reorder/hide needs "Apply &amp; Restart Command".</p>
-          <div id="activeList" class="chip-list"></div>
-        </div>
-
-        <div class="card">
-          <h2><span>Hidden Buttons</span></h2>
-          <p class="hint">Restore optional features into the active bar.</p>
-          <div id="hiddenList" class="chip-list"></div>
-        </div>
+  <!-- 2. Contextual Options Bar -->
+  <div class="ps-optionsbar">
+    <div class="opt-left">
+      <div class="opt-chip">Artboard: <b id="optArtboard" style="color:var(--lime);">Teacher_Command.syn</b></div>
+      <div class="opt-chip">Selected Layer: <b id="optLayer" style="color:#38bdf8;">Toolbar Buttons</b></div>
+      <div class="opt-chip">
+        Zoom:
+        <button class="btn btn-xs" onclick="setZoom(0.75)">75%</button>
+        <button class="btn btn-xs" onclick="setZoom(0.9)">90%</button>
+        <button class="btn btn-xs" onclick="setZoom(1)">100%</button>
       </div>
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+        <input type="checkbox" id="chkPayload" checked /> Sync Auto-Updater Payload
+      </label>
+    </div>
+    <div class="opt-right">
+      <button class="btn" onclick="saveAndApply(false, false)">Apply Live (QSS + Lock Text)</button>
+      <button class="btn btn-blue" onclick="saveAndApply(true, false)">Restart Command</button>
+      <button class="btn btn-lime" onclick="saveAndApply(true, true)">Sync All + Client DLLs</button>
+    </div>
+  </div>
 
-      <!-- Tab 2: Sizing & Geometry -->
-      <div id="tab-sizing" class="tab-body">
-        <div class="card">
-          <h2><span>Button Geometry &amp; Length</span></h2>
-          <p class="hint">Adjust height, length, padding, and spacing — QSS changes hot-reload instantly.</p>
-
-          <div class="ctrl-row">
-            <label>Length Mode</label>
-            <select id="widthMode" onchange="toggleWidthMode()" style="background:#101417;color:#fff;border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:11px;">
-              <option value="fit">Fit to label</option>
-              <option value="uniform">Uniform width</option>
-            </select>
-            <div class="val-pill" id="valMode">Fit</div>
-          </div>
-
-          <div class="ctrl-row" id="rowScale">
-            <label>Length Scale</label>
-            <input type="range" id="btn_width_scale" min="72" max="145" value="100" oninput="onSlider('btn_width_scale','%')" />
-            <div class="val-pill" id="val_btn_width_scale">100%</div>
-          </div>
-
-          <div class="ctrl-row" id="rowUniform" style="display:none;">
-            <label>Uniform Width</label>
-            <input type="range" id="btn_uniform_width" min="62" max="140" value="86" oninput="onSlider('btn_uniform_width','px')" />
-            <div class="val-pill" id="val_btn_uniform_width">86px</div>
-          </div>
-
-          <div class="ctrl-row">
-            <label>Button Height</label>
-            <input type="range" id="btn_height" min="24" max="44" value="28" oninput="onSlider('btn_height','px')" />
-            <div class="val-pill" id="val_btn_height">28px</div>
-          </div>
-
-          <div class="ctrl-row">
-            <label>Corner Radius</label>
-            <input type="range" id="btn_radius" min="0" max="18" value="7" oninput="onSlider('btn_radius','px')" />
-            <div class="val-pill" id="val_btn_radius">7px</div>
-          </div>
-
-          <div class="ctrl-row">
-            <label>Font Size</label>
-            <input type="range" id="btn_font_size" min="9" max="14" value="11" oninput="onSlider('btn_font_size','px')" />
-            <div class="val-pill" id="val_btn_font_size">11px</div>
-          </div>
-
-          <div class="ctrl-row">
-            <label>Side Padding</label>
-            <input type="range" id="btn_pad_x" min="2" max="18" value="8" oninput="onSlider('btn_pad_x','px')" />
-            <div class="val-pill" id="val_btn_pad_x">8px</div>
-          </div>
-
-          <div class="ctrl-row">
-            <label>Button Gap</label>
-            <input type="range" id="bar_spacing" min="1" max="12" value="4" oninput="onSlider('bar_spacing','px')" />
-            <div class="val-pill" id="val_bar_spacing">4px</div>
-          </div>
-
-          <div class="ctrl-row">
-            <label>Glass Opacity</label>
-            <input type="range" id="glass_alpha" min="25" max="100" value="72" oninput="onSlider('glass_alpha','%')" />
-            <div class="val-pill" id="val_glass_alpha">72%</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Colors -->
-      <div id="tab-colors" class="tab-body">
-        <div class="card">
-          <h2><span>Theme Color Tokens</span></h2>
-          <p class="hint">Updates toolbar highlights, dialog backgrounds, input fields, and focus glows.</p>
-          <div class="color-list" id="colorGrid"></div>
-        </div>
-      </div>
-
-      <!-- Tab 4: Raw QSS -->
-      <div id="tab-qss" class="tab-body">
-        <div class="card">
-          <h2>
-            <span>custom_theme.qss</span>
-            <button class="btn btn-primary btn-sm" onclick="saveRawQss()">Save QSS Live</button>
-          </h2>
-          <p class="hint">Auto-synced to ProgramData, Program Files, core-patches, and Auto-Updater Payload.</p>
-          <textarea id="rawQssBox" class="qss-box" spellcheck="false"></textarea>
-        </div>
-      </div>
+  <!-- 3. Photoshop 3-Column Workbench -->
+  <div class="ps-workbench">
+    <!-- Far-Left Vertical Tool Rail -->
+    <aside class="ps-tools">
+      <button class="tool-btn active" title="Teacher App &amp; Move Tool (V)" onclick="selectTool('teacher', 'toolbar', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l7 16 2.5-6.5L20 11 4 4z"/></svg>
+      </button>
+      <button class="tool-btn" title="Button Sizing &amp; Proportions (B)" onclick="selectTool('teacher', 'sizing', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 12h8"/></svg>
+      </button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" title="Client Lock &amp; Timer Screen (L)" onclick="selectTool('lock', 'lock_card', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+      <button class="tool-btn" title="Client Message Box (M)" onclick="selectTool('msgbox', 'msgbox_win', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="tool-btn" title="Client Shutdown Countdown (P)" onclick="selectTool('shutdown', 'sd_win', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5"/></svg>
+      </button>
+      <div class="tool-sep"></div>
+      <button class="tool-btn" title="Theme Color Swatches (I)" onclick="selectTool(ACTIVE_ARTBOARD, 'colors', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button class="tool-btn" title="Raw QSS Code Editor (Q)" onclick="selectTool('teacher', 'qss', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+      </button>
     </aside>
 
-    <!-- RIGHT PANE: Full-Height Interactive Live Preview -->
-    <section class="canvas-pane">
-      <div class="preview-controls">
-        <div class="preview-title">
-          <span>Live Application Preview</span>
-          <span id="widthSummary" style="color:#b7e34b; text-transform:none;"></span>
-        </div>
-        <div class="seg-group">
-          <button class="seg-btn active" onclick="setPreviewMode('full', this)">App + Grid</button>
-          <button class="seg-btn" onclick="setPreviewMode('power', this)">Power Down</button>
-          <button class="seg-btn" onclick="setPreviewMode('lock', this)">Timed Lock</button>
-          <button class="seg-btn" onclick="setPreviewMode('msg', this)">Message</button>
-        </div>
+    <!-- Center Matte Canvas & Document Tabs -->
+    <section class="ps-viewport">
+      <div class="doc-tabs">
+        <div class="doc-tab active" id="dtab-teacher" onclick="switchArtboard('teacher')">Teacher_Command.syn</div>
+        <div class="doc-tab" id="dtab-lock" onclick="switchArtboard('lock')">Student_Lock_Timer.syn</div>
+        <div class="doc-tab" id="dtab-msgbox" onclick="switchArtboard('msgbox')">Student_MessageBox.syn</div>
+        <div class="doc-tab" id="dtab-shutdown" onclick="switchArtboard('shutdown')">Student_Shutdown.syn</div>
       </div>
 
-      <div class="app-frame">
-        <div class="sim-titlebar">
-          <span>Synapse Command</span>
-          <span>&#9472; &nbsp; &#9633; &nbsp; &#10005;</span>
-        </div>
+      <div class="canvas-stage">
+        <div id="artboardWrap" class="artboard-wrap"></div>
+      </div>
 
-        <div class="sim-header">
-          <div class="sim-app-id">
-            <div class="sim-logo">S</div>
-            <div>
-              <strong>Synapse Command</strong>
-              <span>One network &bull; Every classroom</span>
-            </div>
-          </div>
-          <div class="sim-header-right">
-            <div class="sim-search">Search computers...</div>
-            <div class="sim-circle">&#128276;<span class="sim-circle-dot"></span></div>
-            <div class="sim-circle">&#9881;</div>
-          </div>
-        </div>
-
-        <div id="simToolbar" class="sim-toolbar"></div>
-
-        <div class="sim-subheader">
-          <div><span style="color:#35c982;">&#9679;</span> <strong>DIGIHUB</strong> &bull; BYOD 22 Computers &bull; 22 Online &bull; 0 Offline</div>
-          <div class="sim-pills">
-            <span class="sim-pill">All</span>
-            <span class="sim-pill on">&#9679; Online</span>
-            <span class="sim-pill">Offline</span>
-            <span class="sim-pill">Sort: Online First</span>
-          </div>
-        </div>
-
-        <div class="sim-body">
-          <div class="sim-panel">
-            <div class="sim-panel-h"><span>Locations / Computers</span><span>&times;</span></div>
-            <div class="sim-tree-row sel">&#9662; DIGIHUB (22)</div>
-            <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 15</div>
-            <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 23</div>
-            <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 27</div>
-            <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 28</div>
-            <div class="sim-tree-row">&nbsp;&nbsp;&#128421; computer 32</div>
-          </div>
-
-          <div class="sim-grid">
-            <div class="sim-pc sel">
-              <div class="sim-screen"><div class="sim-screen-line"></div><div class="sim-screen-line" style="width:65%"></div><span class="sim-badge">Online &bull;</span></div>
-              <div class="sim-pc-name">computer 23</div>
-              <div class="sim-pc-ip">DIGIHUB\685 &bull; .123</div>
-            </div>
-            <div class="sim-pc">
-              <div class="sim-screen"><div class="sim-screen-line"></div><div class="sim-screen-line" style="width:75%"></div><span class="sim-badge">Online &bull;</span></div>
-              <div class="sim-pc-name">computer 28</div>
-              <div class="sim-pc-ip">Online &bull; .128</div>
-            </div>
-            <div class="sim-pc">
-              <div class="sim-screen"><div class="sim-screen-line"></div><div class="sim-screen-line" style="width:55%"></div><span class="sim-badge">Online &bull;</span></div>
-              <div class="sim-pc-name">computer 32</div>
-              <div class="sim-pc-ip">DIGIHUB\737 &bull; .132</div>
-            </div>
-            <div class="sim-pc">
-              <div class="sim-screen"><div class="sim-screen-line"></div><div class="sim-screen-line" style="width:80%"></div><span class="sim-badge">Online &bull;</span></div>
-              <div class="sim-pc-name">computer 15</div>
-              <div class="sim-pc-ip">DIGIHUB\601 &bull; .115</div>
-            </div>
-            <div class="sim-pc">
-              <div class="sim-screen"><div class="sim-screen-line"></div><div class="sim-screen-line" style="width:60%"></div><span class="sim-badge">Online &bull;</span></div>
-              <div class="sim-pc-name">computer 27</div>
-              <div class="sim-pc-ip">DIGIHUB\672 &bull; .127</div>
-            </div>
-            <div class="sim-pc">
-              <div class="sim-screen"><div class="sim-screen-line"></div><div class="sim-screen-line" style="width:70%"></div><span class="sim-badge">Online &bull;</span></div>
-              <div class="sim-pc-name">computer 11</div>
-              <div class="sim-pc-ip">DIGIHUB\612 &bull; .111</div>
-            </div>
-          </div>
-
-          <div class="sim-panel">
-            <div class="sim-panel-h"><span>Inspector</span><span style="color:#b7e34b;">Global</span></div>
-            <div class="sim-stat-grid">
-              <div class="sim-stat"><small>Total</small><b>22</b></div>
-              <div class="sim-stat"><small>Online</small><b style="color:#35c982;">22</b></div>
-              <div class="sim-stat"><small>Standby</small><b style="color:#b7e34b;">2</b></div>
-              <div class="sim-stat"><small>Offline</small><b style="color:#9298a2;">0</b></div>
-            </div>
-            <div style="margin-top:6px;">
-              <div class="sim-health-row"><span style="color:#9298a2">Discovery</span><span style="color:#35c982">LAN + TS</span></div>
-              <div class="sim-health-row"><span style="color:#9298a2">Transport</span><span>VNC :11100</span></div>
-              <div class="sim-health-row"><span style="color:#9298a2">Auth Mode</span><span style="color:#b7e34b">Key File</span></div>
-              <div class="sim-health-row"><span style="color:#9298a2">Auto-Sync</span><span style="color:#e0a34a">Active</span></div>
-            </div>
-          </div>
-
-          <div id="simModalOverlay" class="sim-modal-overlay">
-            <div id="simDialog" class="sim-dialog"></div>
-          </div>
-        </div>
-
-        <div class="sim-statusbar">
-          <div><span style="color:#35c982;">&#9679;</span> Ready &bull; Monitoring 22 workstations</div>
-          <div>Inspector &bull; Auto</div>
-        </div>
+      <div class="canvas-statusbar">
+        <div id="canvasCoords">Click any element on the canvas to select &amp; edit its properties</div>
+        <div id="zoomLabel">100% &bull; Synapse Studio Pro</div>
       </div>
     </section>
-  </main>
 
-  <footer class="footer-note">
-    <div>Tip: Click Power off, Timer, or Message in the live preview to test dialogs alongside your edits.</div>
-    <div><span id="toast" class="toast"></span></div>
-  </footer>
+    <!-- Right Photoshop Dock: Properties + Layers -->
+    <aside class="ps-dock">
+      <div class="dock-section dock-props">
+        <div class="dock-header">
+          <span id="propHeader">Properties</span>
+          <span id="propSub" style="color:var(--lime);font-weight:600;font-size:10px;">Live</span>
+        </div>
+        <div id="propsPanel" class="dock-scroll"></div>
+      </div>
+
+      <div class="dock-section dock-layers">
+        <div class="dock-header">
+          <span>Layers</span>
+          <div style="display:flex;gap:4px;">
+            <button class="mini-btn" style="width:auto;padding:0 6px;" onclick="addSeparator()">+ Sep</button>
+          </div>
+        </div>
+        <div id="layersPanel" class="dock-scroll"></div>
+      </div>
+    </aside>
+  </div>
 
   <script>
     const ICONS = {
@@ -687,21 +551,12 @@
       globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
     };
 
-    const COLOR_FIELDS = [
-      ["accent_hex", "Primary Accent & Focus"],
-      ["highlight_hex", "Active Label Lime"],
-      ["danger_hex", "Danger Command Text"],
-      ["danger_bg_hex", "Danger Pill Tint"],
-      ["dialog_bg_hex", "Modal Surface"],
-      ["input_bg_hex", "Input / SpinBox Fill"],
-      ["border_hex", "Card & Input Border"],
-      ["btn_text_hex", "Toolbar Text Color"]
-    ];
+    const SWATCHES = ["#7CE01A", "#B7E34B", "#35C982", "#38BDF8", "#F59E0B", "#EF4444", "#FCA5A5", "#111518", "#181D22", "#2A3139", "#FAFAFA"];
 
-    let STATE = { settings: {}, layout: { order: [], hidden: [] }, features: {}, presets: {} };
-    let PREVIEW_MODE = "full";
-    let ACTIVE_FEATURE = "ComputerMonitoring";
-    let dragSrcIdx = null;
+    let STATE = { settings: {}, client: {}, layout: { order: [], hidden: [] }, features: {}, presets: {} };
+    let ACTIVE_ARTBOARD = "teacher"; // teacher | lock | msgbox | shutdown
+    let SELECTED_LAYER = "toolbar";  // toolbar | sizing | colors | qss | lock_card | msgbox_win | sd_win
+    let ZOOM = 1;
 
     async function loadState() {
       const res = await fetch("/api/state");
@@ -716,316 +571,475 @@
       return Math.max(54, Math.min(160, Math.round((base + s.btn_pad_x * 2 + 22) * (s.btn_width_scale / 100))));
     }
 
-    function setPreviewMode(mode, el) {
-      PREVIEW_MODE = mode;
-      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    function setZoom(z) {
+      ZOOM = z;
+      document.getElementById("artboardWrap").style.transform = `scale(${z})`;
+      document.getElementById("zoomLabel").textContent = `${Math.round(z * 100)}% \u2022 Synapse Studio Pro`;
+    }
+
+    function switchArtboard(ab) {
+      ACTIVE_ARTBOARD = ab;
+      document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById("dtab-" + ab).classList.add("active");
+      const map = { teacher: "toolbar", lock: "lock_card", msgbox: "msgbox_win", shutdown: "sd_win" };
+      SELECTED_LAYER = map[ab] || "toolbar";
+      const titles = {
+        teacher: "Teacher_Command.syn",
+        lock: "Student_Lock_Timer.syn",
+        msgbox: "Student_MessageBox.syn",
+        shutdown: "Student_Shutdown.syn",
+      };
+      document.getElementById("optArtboard").textContent = titles[ab];
+      renderAll();
+    }
+
+    function selectTool(ab, layer, el) {
+      document.querySelectorAll(".tool-btn").forEach(b => b.classList.remove("active"));
       if (el) el.classList.add("active");
-      renderPreview();
+      ACTIVE_ARTBOARD = ab;
+      document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById("dtab-" + ab).classList.add("active");
+      SELECTED_LAYER = layer;
+      renderAll();
+    }
+
+    function selectLayer(layer, ab) {
+      if (ab && ab !== ACTIVE_ARTBOARD) {
+        ACTIVE_ARTBOARD = ab;
+        document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
+        document.getElementById("dtab-" + ab).classList.add("active");
+      }
+      SELECTED_LAYER = layer;
+      renderAll();
+    }
+
+    function loadPreset(pk) {
+      const p = STATE.presets[pk];
+      if (!p) return;
+      STATE.settings = { ...STATE.settings, ...p };
+      delete STATE.settings.name; delete STATE.settings.desc;
+      renderAll();
+      showToast(`Loaded "${p.name}" preset`, true);
     }
 
     function renderAll() {
-      const s = STATE.settings;
       const st = STATE.status || {};
       document.getElementById("runDot").className = "dot" + (st.synapse_running ? " on" : "");
-      document.getElementById("runTxt").textContent = st.synapse_running ? "Synapse Command Running (:11410)" : "Synapse Command Offline";
-      if (!st.payload_reachable) {
-        document.getElementById("chkPayload").checked = false;
-      }
+      document.getElementById("runTxt").textContent = st.synapse_running ? "Command :11410 Online" : "Command Offline";
+      if (!st.payload_reachable) document.getElementById("chkPayload").checked = false;
 
-      for (const [k, unit] of [["btn_height","px"],["btn_width_scale","%"],["btn_uniform_width","px"],["btn_radius","px"],["btn_font_size","px"],["btn_pad_x","px"],["bar_spacing","px"],["glass_alpha","%"]]) {
-        const el = document.getElementById(k);
-        if (el) el.value = s[k] || (k === "btn_uniform_width" ? 86 : 0);
-        const vp = document.getElementById("val_" + k);
-        if (vp) vp.textContent = (el ? el.value : s[k]) + unit;
-      }
-      document.getElementById("widthMode").value = s.btn_uniform_width > 0 ? "uniform" : "fit";
-      updateModeRows();
+      const names = {
+        toolbar: "Toolbar Buttons", sizing: "Button Geometry", colors: "Theme Swatches",
+        qss: "Raw QSS Layer", lock_card: "Client Lock & Timer", msgbox_win: "Client Message Box",
+        sd_win: "Client Shutdown Alert"
+      };
+      document.getElementById("optLayer").textContent = names[SELECTED_LAYER] || SELECTED_LAYER;
 
-      const pRow = document.getElementById("presetRow");
-      pRow.innerHTML = "";
-      for (const [pk, p] of Object.entries(STATE.presets)) {
-        const d = document.createElement("div");
-        d.className = "preset-card";
-        d.innerHTML = `<strong>${p.name}</strong><span>${p.desc}</span>`;
-        d.onclick = () => {
-          STATE.settings = { ...STATE.settings, ...p };
-          delete STATE.settings.name; delete STATE.settings.desc;
-          renderAll();
-          showToast("Preset loaded — click Apply Live to preview in Synapse", true);
-        };
-        pRow.appendChild(d);
-      }
+      renderCanvas();
+      renderProperties();
+      renderLayers();
+    }
 
-      const cg = document.getElementById("colorGrid");
-      cg.innerHTML = "";
-      for (const [key, label] of COLOR_FIELDS) {
-        const div = document.createElement("div");
-        div.className = "color-item";
-        div.innerHTML = `
+    function renderCanvas() {
+      const wrap = document.getElementById("artboardWrap");
+      const s = STATE.settings;
+      const c = STATE.client;
+
+      if (ACTIVE_ARTBOARD === "teacher") {
+        let btnsHtml = "";
+        for (const key of STATE.layout.order) {
+          if (key === "separator") {
+            const sh = Math.min(s.btn_height - 4, s.sep_height);
+            btnsHtml += `<div class="sim-sep" style="height:${sh}px;margin:0 2px;"></div>`;
+            continue;
+          }
+          const meta = STATE.features[key] || { label: key, icon: "grid", role: "default" };
+          const w = computeWidth(key);
+          let bg = `rgba(16, 20, 24, ${(s.glass_alpha / 100).toFixed(2)})`;
+          let bdr = "rgba(255,255,255,0.09)";
+          let col = s.btn_text_hex;
+          if (key === "ComputerMonitoring") {
+            bg = "linear-gradient(180deg,#233B14,#16260C)"; bdr = s.accent_hex; col = s.highlight_hex;
+          } else if (meta.role === "danger") {
+            bg = s.danger_bg_hex + "aa"; bdr = "rgba(248,113,113,0.35)"; col = s.danger_hex;
+          }
+          btnsHtml += `<div class="sim-btn" style="width:${w}px;height:${s.btn_height}px;border-radius:${s.btn_radius}px;font-size:${s.btn_font_size}px;padding:0 ${s.btn_pad_x}px;background:${bg};border-color:${bdr};color:${col};font-weight:600;">${ICONS[meta.icon] || ICONS.grid}<span>${meta.label}</span></div>`;
+        }
+
+        const selToolbar = SELECTED_LAYER === "toolbar" || SELECTED_LAYER === "sizing" ? "ps-selected" : "";
+        wrap.innerHTML = `
+          <div class="art-teacher">
+            <div class="sim-titlebar"><span>Synapse Command</span><span>&mdash; &nbsp; &#9633; &nbsp; &times;</span></div>
+            <div class="sim-header ps-selectable ${SELECTED_LAYER==='colors'?'ps-selected':''}" onclick="selectLayer('colors')">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:24px;height:24px;border-radius:5px;background:#191b20;border:1px solid #252830;display:grid;place-items:center;color:${s.highlight_hex};font-weight:800;">S</div>
+                <div><strong style="font-size:12px;">Synapse Command</strong><span style="display:block;font-size:9px;color:#9298a2;">One network &bull; Every classroom</span></div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <div style="width:140px;height:22px;border-radius:11px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);padding:0 9px;display:flex;align-items:center;font-size:9px;color:#888;">Search computers...</div>
+                <div style="width:22px;height:22px;border-radius:11px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:10px;">&#128276;</div>
+                <div style="width:22px;height:22px;border-radius:11px;background:rgba(18,22,26,0.78);border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-size:10px;">&#9881;</div>
+              </div>
+            </div>
+            <div class="sim-toolbar ps-selectable ${selToolbar}" style="gap:${s.bar_spacing}px;padding:${s.bar_pad_y}px 12px;" onclick="selectLayer('toolbar')">${btnsHtml}</div>
+            <div class="sim-body">
+              <div class="sim-panel">
+                <div style="font-size:9px;font-weight:700;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.06);">Locations / Computers</div>
+                <div style="font-size:10px;padding:4px 6px;margin-top:4px;border-radius:4px;background:rgba(124,224,26,0.15);color:${s.highlight_hex};">&#9662; DIGIHUB (22)</div>
+                <div style="font-size:10px;padding:3px 10px;color:#ccc;">computer 15</div>
+                <div style="font-size:10px;padding:3px 10px;color:#ccc;">computer 23</div>
+                <div style="font-size:10px;padding:3px 10px;color:#ccc;">computer 28</div>
+              </div>
+              <div class="sim-grid">
+                ${[23,28,32,15,27,11].map((n, i) => `
+                  <div class="sim-pc ${i===0?'sel':''}" style="${i===0?'border-color:'+s.highlight_hex:''}">
+                    <div class="sim-screen"><span class="sim-badge">Online &bull;</span></div>
+                    <div style="font-size:9px;font-weight:700;">computer ${n}</div>
+                    <div style="font-size:8px;color:#8c95a3;">DIGIHUB &bull; .1${n}</div>
+                  </div>`).join("")}
+              </div>
+              <div class="sim-panel">
+                <div style="font-size:9px;font-weight:700;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;"><span>Inspector</span><span style="color:${s.highlight_hex};">Global</span></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;">
+                  <div style="background:#191b20;padding:5px;border-radius:4px;"><small style="font-size:8px;color:#888;display:block;">Total</small><b>22</b></div>
+                  <div style="background:#191b20;padding:5px;border-radius:4px;"><small style="font-size:8px;color:#888;display:block;">Online</small><b style="color:#35c982;">22</b></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (ACTIVE_ARTBOARD === "lock") {
+        const timerBadge = c.lock_timer_enabled
+          ? `<div class="lock-timer-box">FOCUS SESSION &bull; ${String(c.lock_timer_min).padStart(2,'0')}:00 REMAINING</div>`
+          : `<div class="lock-timer-box" style="opacity:0.45;">TIMER OFF (Enable in Properties to show countdown)</div>`;
+        const footer = c.lock_timer_enabled
+          ? `&#9201; Timed Focus Session in progress &bull; Screen will auto-unlock at 00:00`
+          : `&#128274; Workstation locked by teacher &bull; Mouse and keyboard disabled`;
+        wrap.innerHTML = `
+          <div class="art-lock">
+            <div class="lock-bg-blur"></div>
+            <div class="lock-card ps-selectable ps-selected" onclick="selectLayer('lock_card')">
+              <div class="lock-title-badge">${escHtml(c.lock_title)}</div>
+              <div class="lock-msg">${escHtml(c.lock_message)}</div>
+              ${timerBadge}
+              <div class="lock-footer">${footer}</div>
+            </div>
+          </div>`;
+      } else if (ACTIVE_ARTBOARD === "msgbox") {
+        wrap.innerHTML = `
+          <div class="art-msgbox-stage">
+            <div class="client-msgbox ps-selectable ps-selected" onclick="selectLayer('msgbox_win')"
+                 style="background:${c.msg_bg_hex};border:1px solid ${c.msg_border_hex};border-radius:8px;">
+              <div class="win-bar"><span>Message from teacher</span><span>&times;</span></div>
+              <div class="msgbox-body">
+                <div class="msgbox-icon">i</div>
+                <div style="color:${c.msg_text_hex};font-size:${c.msg_font_size}px;line-height:1.45;user-select:none;">
+                  Please save your work and submit Lab Exercise 4 on the portal before 10:30 AM.
+                </div>
+              </div>
+              <div class="msgbox-foot">
+                <div style="background:${c.msg_btn_bg_hex};color:${c.msg_btn_text_hex};border:1px solid ${c.msg_btn_hover_hex};border-radius:${c.msg_btn_radius}px;padding:6px 22px;font-weight:700;font-size:12px;">OK</div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        wrap.innerHTML = `
+          <div class="art-msgbox-stage">
+            <div class="art-shutdown ps-selectable ps-selected" onclick="selectLayer('sd_win')"
+                 style="background:${c.sd_bg_hex};border:1px solid ${c.sd_border_hex};border-radius:${c.sd_radius}px;">
+              <div class="sd-head"><span style="color:${c.sd_text_hex};">&#9211; &nbsp; Synapse Power Down</span><span>&times;</span></div>
+              <div class="sd-body" style="color:${c.sd_text_hex};font-size:${c.sd_font_size}px;">
+                Synapse will power this computer down in <b>45 seconds</b>.<br/><br/>Please save your work and close all programs.
+              </div>
+              <div class="sd-meta"><span style="color:#D4D4D8;">Shutdown Countdown</span><span style="color:#F87171;font-family:monospace;font-weight:700;">0:45 remaining</span></div>
+              <div class="sd-track" style="background:${c.sd_track_hex};"><div class="sd-chunk" style="background:${c.sd_chunk_hex};"></div></div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function renderProperties() {
+      const p = document.getElementById("propsPanel");
+      const s = STATE.settings;
+      const c = STATE.client;
+
+      if (SELECTED_LAYER === "toolbar" || SELECTED_LAYER === "sizing") {
+        document.getElementById("propHeader").textContent = "Properties — Toolbar";
+        p.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Presets</div>
+            <div class="preset-grid">
+              ${Object.entries(STATE.presets).map(([k, pr]) => `
+                <div class="preset-card" onclick="loadPreset('${k}')">
+                  <strong>${pr.name}</strong><span>${pr.desc}</span>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="prop-group">
+            <div class="prop-title">Button Geometry &amp; Length</div>
+            <div class="ctrl-row">
+              <label>Length Mode</label>
+              <select id="widthMode" onchange="toggleWidthMode()" style="background:#18181a;color:#fff;border:1px solid #3c3c40;border-radius:4px;padding:3px 6px;font-size:11px;">
+                <option value="fit" ${s.btn_uniform_width===0?'selected':''}>Fit label</option>
+                <option value="uniform" ${s.btn_uniform_width>0?'selected':''}>Uniform</option>
+              </select>
+              <div class="val-pill">${s.btn_uniform_width>0?'Same':'Fit'}</div>
+            </div>
+            ${s.btn_uniform_width === 0
+              ? sliderRow("Length Scale", "btn_width_scale", 72, 145, s.btn_width_scale, "%")
+              : sliderRow("Uniform Width", "btn_uniform_width", 62, 140, s.btn_uniform_width, "px")}
+            ${sliderRow("Button Height", "btn_height", 24, 44, s.btn_height, "px")}
+            ${sliderRow("Corner Radius", "btn_radius", 0, 18, s.btn_radius, "px")}
+            ${sliderRow("Font Size", "btn_font_size", 9, 14, s.btn_font_size, "px")}
+            ${sliderRow("Side Padding", "btn_pad_x", 2, 18, s.btn_pad_x, "px")}
+            ${sliderRow("Button Gap", "bar_spacing", 1, 12, s.bar_spacing, "px")}
+            ${sliderRow("Glass Opacity", "glass_alpha", 25, 100, s.glass_alpha, "%")}
+          </div>`;
+      } else if (SELECTED_LAYER === "colors") {
+        document.getElementById("propHeader").textContent = "Properties — Swatches";
+        const fields = [
+          ["accent_hex", "Primary Accent & Focus"],
+          ["highlight_hex", "Active Label Lime"],
+          ["danger_hex", "Danger Command Text"],
+          ["danger_bg_hex", "Danger Pill Tint"],
+          ["dialog_bg_hex", "Modal Surface"],
+          ["input_bg_hex", "Input / SpinBox Fill"],
+          ["border_hex", "Card & Input Border"],
+          ["btn_text_hex", "Toolbar Text"]
+        ];
+        p.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Quick Accent Swatches</div>
+            <div class="swatches">
+              ${SWATCHES.map(hx => `<div class="swatch" style="background:${hx}" title="${hx}" onclick="setSettingColor('accent_hex','${hx}')"></div>`).join("")}
+            </div>
+          </div>
+          <div class="prop-group">
+            <div class="prop-title">Global Theme Tokens</div>
+            ${fields.map(([k, lbl]) => colorRow("settings", k, lbl, s[k])).join("")}
+          </div>`;
+      } else if (SELECTED_LAYER === "lock_card") {
+        document.getElementById("propHeader").textContent = "Client Lock & Timer Screen";
+        p.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Live Client Config (client_config.json)</div>
+            <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Lab Title Badge</label>
+            <input class="text-in" value="${escHtml(c.lock_title)}" oninput="STATE.client.lock_title=this.value;renderCanvas()" />
+
+            <label style="font-size:11px;color:#ccc;display:block;margin-bottom:3px;">Default Lock Message</label>
+            <textarea class="textarea-in" rows="3" oninput="STATE.client.lock_message=this.value;renderCanvas()">${escHtml(c.lock_message)}</textarea>
+
+            <label style="display:flex;align-items:center;gap:6px;margin-bottom:10px;cursor:pointer;">
+              <input type="checkbox" ${c.lock_timer_enabled?'checked':''} onchange="STATE.client.lock_timer_enabled=this.checked;renderCanvas()" />
+              Show Default Focus Countdown Timer
+            </label>
+            ${sliderRow("Default Timer", "lock_timer_min", 1, 180, c.lock_timer_min, "m", true)}
+          </div>`;
+      } else if (SELECTED_LAYER === "msgbox_win") {
+        document.getElementById("propHeader").textContent = "Client Message Box";
+        p.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Message Box Styling (textmessage.dll)</div>
+            ${colorRow("client", "msg_bg_hex", "Box Background", c.msg_bg_hex)}
+            ${colorRow("client", "msg_border_hex", "Box Border", c.msg_border_hex)}
+            ${colorRow("client", "msg_text_hex", "Message Text Color", c.msg_text_hex)}
+            ${colorRow("client", "msg_btn_bg_hex", "OK Button Fill", c.msg_btn_bg_hex)}
+            ${colorRow("client", "msg_btn_text_hex", "OK Button Text", c.msg_btn_text_hex)}
+            ${colorRow("client", "msg_btn_hover_hex", "OK Button Hover", c.msg_btn_hover_hex)}
+            ${sliderRow("Text Size", "msg_font_size", 10, 22, c.msg_font_size, "px", true)}
+            ${sliderRow("Button Radius", "msg_btn_radius", 0, 14, c.msg_btn_radius, "px", true)}
+            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> above to write Message Box changes into textmessage.dll and Auto-Updater Payload.</p>
+          </div>`;
+      } else if (SELECTED_LAYER === "sd_win") {
+        document.getElementById("propHeader").textContent = "Client Shutdown Alert";
+        p.innerHTML = `
+          <div class="prop-group">
+            <div class="prop-title">Countdown Dialog (powercontrol.dll)</div>
+            ${colorRow("client", "sd_bg_hex", "Alert Background", c.sd_bg_hex)}
+            ${colorRow("client", "sd_border_hex", "Alert Border", c.sd_border_hex)}
+            ${colorRow("client", "sd_text_hex", "Warning Text Color", c.sd_text_hex)}
+            ${colorRow("client", "sd_track_hex", "Progress Track", c.sd_track_hex)}
+            ${colorRow("client", "sd_chunk_hex", "Progress Fill", c.sd_chunk_hex)}
+            ${sliderRow("Text Size", "sd_font_size", 10, 20, c.sd_font_size, "px", true)}
+            ${sliderRow("Corner Radius", "sd_radius", 0, 18, c.sd_radius, "px", true)}
+            <p class="hint" style="margin-top:8px;">Click <b>Sync All + Client DLLs</b> above to write Countdown Box changes into powercontrol.dll and Auto-Updater Payload.</p>
+          </div>`;
+      } else {
+        document.getElementById("propHeader").textContent = "Properties — Raw QSS";
+        p.innerHTML = `
+          <div class="prop-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="prop-title" style="margin:0;">custom_theme.qss</span>
+              <button class="btn btn-lime btn-xs" onclick="saveRawQss()">Save QSS Live</button>
+            </div>
+            <textarea id="rawQssBox" class="qss-box" spellcheck="false">${escHtml(STATE.raw_qss || "")}</textarea>
+          </div>`;
+      }
+    }
+
+    function sliderRow(label, key, min, max, val, unit, isClient=false) {
+      return `
+        <div class="ctrl-row">
+          <label>${label}</label>
+          <input type="range" min="${min}" max="${max}" value="${val}"
+                 oninput="onAnySlider('${key}','${unit}',this.value,${isClient})" />
+          <div class="val-pill" id="vp_${key}">${val}${unit}</div>
+        </div>`;
+    }
+
+    function colorRow(scope, key, label, val) {
+      return `
+        <div class="color-row">
           <span>${label}</span>
           <div class="color-inputs">
-            <input type="color" value="${s[key]}" onchange="setColor('${key}', this.value)" />
-            <input class="hex-in" value="${s[key]}" onchange="setColor('${key}', this.value)" />
-          </div>`;
-        cg.appendChild(div);
-      }
-
-      document.getElementById("rawQssBox").value = STATE.raw_qss || "";
-      renderLists();
-      renderPreview();
+            <input type="color" value="${val}" onchange="setAnyColor('${scope}','${key}',this.value)" />
+            <input class="hex-in" value="${val}" onchange="setAnyColor('${scope}','${key}',this.value)" />
+          </div>
+        </div>`;
     }
 
-    function updateModeRows() {
-      const isUniform = document.getElementById("widthMode").value === "uniform";
-      document.getElementById("rowScale").style.display = isUniform ? "none" : "grid";
-      document.getElementById("rowUniform").style.display = isUniform ? "grid" : "none";
-      document.getElementById("valMode").textContent = isUniform ? "Uniform" : "Fit";
+    function onAnySlider(key, unit, v, isClient) {
+      const n = parseInt(v, 10);
+      if (isClient) STATE.client[key] = n;
+      else STATE.settings[key] = n;
+      const vp = document.getElementById("vp_" + key);
+      if (vp) vp.textContent = n + unit;
+      renderCanvas();
     }
 
-    function toggleWidthMode() {
-      const isUniform = document.getElementById("widthMode").value === "uniform";
-      STATE.settings.btn_uniform_width = isUniform ? parseInt(document.getElementById("btn_uniform_width").value || "86", 10) : 0;
-      updateModeRows();
-      renderPreview();
-    }
-
-    function onSlider(key, unit) {
-      const val = parseInt(document.getElementById(key).value, 10);
-      STATE.settings[key] = val;
-      document.getElementById("val_" + key).textContent = val + unit;
-      renderPreview();
-    }
-
-    function setColor(key, val) {
+    function setSettingColor(k, val) { setAnyColor("settings", k, val); }
+    function setAnyColor(scope, k, val) {
       if (/^#[0-9A-Fa-f]{6}$/.test(val.trim())) {
-        STATE.settings[key] = val.trim().toUpperCase();
+        STATE[scope][k] = val.trim().toUpperCase();
         renderAll();
       }
     }
 
-    function renderLists() {
-      const act = document.getElementById("activeList");
-      const hid = document.getElementById("hiddenList");
-      act.innerHTML = "";
-      hid.innerHTML = "";
+    function toggleWidthMode() {
+      const m = document.getElementById("widthMode").value;
+      STATE.settings.btn_uniform_width = m === "uniform" ? 86 : 0;
+      renderAll();
+    }
 
-      STATE.layout.order.forEach((key, idx) => {
-        const isSep = key === "separator";
-        const meta = STATE.features[key] || { label: key, group: "custom" };
-        const row = document.createElement("div");
-        row.className = "chip-row" + (isSep ? " sep-row" : "");
-        row.draggable = true;
-        row.ondragstart = () => { dragSrcIdx = idx; row.classList.add("dragging"); };
-        row.ondragend = () => { row.classList.remove("dragging"); dragSrcIdx = null; };
-        row.ondragover = (e) => e.preventDefault();
-        row.ondrop = () => {
-          if (dragSrcIdx === null || dragSrcIdx === idx) return;
-          const item = STATE.layout.order.splice(dragSrcIdx, 1)[0];
-          STATE.layout.order.splice(idx, 0, item);
-          renderLists(); renderPreview();
-        };
-
-        row.innerHTML = `
-          <div class="chip-left">
-            <span class="handle">::</span>
-            <div>
-              <div class="chip-name">${isSep ? "Vertical Divider" : meta.label}</div>
-              <div class="chip-meta">${isSep ? "separator" : key + " \u2022 ~" + computeWidth(key) + "px"}</div>
-            </div>
+    function renderLayers() {
+      const lp = document.getElementById("layersPanel");
+      if (ACTIVE_ARTBOARD === "lock") {
+        lp.innerHTML = `
+          <div class="layer-row active" onclick="selectLayer('lock_card')">
+            <div class="layer-left"><button class="eye-btn" onclick="event.stopPropagation()">&#128065;</button><span class="layer-name">Lock Overlay Card</span></div>
           </div>
-          <div class="chip-actions">
-            <button class="icon-btn" title="Move Up" onclick="moveItem(${idx}, -1)">&uarr;</button>
-            <button class="icon-btn" title="Move Down" onclick="moveItem(${idx}, 1)">&darr;</button>
-            <button class="icon-btn" title="${isSep ? 'Remove Divider' : 'Hide Button'}" onclick="hideItem(${idx})">&times;</button>
+          <div class="layer-row" onclick="selectLayer('lock_card')">
+            <div class="layer-left"><button class="eye-btn ${STATE.client.lock_timer_enabled?'':'off'}" onclick="event.stopPropagation();STATE.client.lock_timer_enabled=!STATE.client.lock_timer_enabled;renderAll();">&#128065;</button><span class="layer-name">Focus Session Timer Box</span></div>
           </div>`;
-        act.appendChild(row);
-      });
-
-      STATE.layout.hidden.forEach((key, idx) => {
-        const meta = STATE.features[key] || { label: key };
-        const row = document.createElement("div");
-        row.className = "chip-row";
-        row.innerHTML = `
-          <div class="chip-left">
-            <div>
-              <div class="chip-name">${meta.label}</div>
-              <div class="chip-meta">${key}</div>
-            </div>
-          </div>
-          <div class="chip-actions">
-            <button class="btn btn-sm" onclick="restoreItem(${idx})">+ Show</button>
-          </div>`;
-        hid.appendChild(row);
-      });
-    }
-
-    function moveItem(idx, delta) {
-      const target = idx + delta;
-      if (target < 0 || target >= STATE.layout.order.length) return;
-      const arr = STATE.layout.order;
-      [arr[idx], arr[target]] = [arr[target], arr[idx]];
-      renderLists(); renderPreview();
-    }
-
-    function hideItem(idx) {
-      const removed = STATE.layout.order.splice(idx, 1)[0];
-      if (removed !== "separator") STATE.layout.hidden.push(removed);
-      renderLists(); renderPreview();
-    }
-
-    function restoreItem(idx) {
-      const key = STATE.layout.hidden.splice(idx, 1)[0];
-      STATE.layout.order.push(key);
-      renderLists(); renderPreview();
-    }
-
-    function addSeparator() {
-      STATE.layout.order.push("separator");
-      renderLists(); renderPreview();
-    }
-
-    function renderPreview() {
-      const s = STATE.settings;
-      const bar = document.getElementById("simToolbar");
-      bar.innerHTML = "";
-      bar.style.gap = s.bar_spacing + "px";
-      bar.style.padding = `${s.bar_pad_y}px 12px`;
-
-      let totalW = 0;
-      for (const key of STATE.layout.order) {
-        if (key === "separator") {
-          const sep = document.createElement("div");
-          sep.className = "sim-sep";
-          sep.style.height = Math.min(s.btn_height - 4, s.sep_height) + "px";
-          sep.style.margin = "0 2px";
-          bar.appendChild(sep);
-          totalW += 5;
-          continue;
-        }
-        const meta = STATE.features[key] || { label: key, icon: "grid", role: "default" };
-        const w = computeWidth(key);
-        totalW += w + s.bar_spacing;
-
-        const btn = document.createElement("div");
-        btn.className = "sim-btn";
-        btn.style.width = w + "px";
-        btn.style.height = s.btn_height + "px";
-        btn.style.borderRadius = s.btn_radius + "px";
-        btn.style.fontSize = s.btn_font_size + "px";
-        btn.style.padding = `0 ${s.btn_pad_x}px`;
-        btn.style.fontWeight = key === ACTIVE_FEATURE ? "700" : "600";
-
-        if (key === ACTIVE_FEATURE) {
-          btn.style.background = "linear-gradient(180deg, #233B14, #16260C)";
-          btn.style.borderColor = s.accent_hex;
-          btn.style.color = s.highlight_hex;
-        } else if (meta.role === "danger") {
-          btn.style.background = s.danger_bg_hex + "aa";
-          btn.style.borderColor = "rgba(248, 113, 113, 0.35)";
-          btn.style.color = s.danger_hex;
-        } else {
-          btn.style.background = `rgba(16, 20, 24, ${(s.glass_alpha / 100).toFixed(2)})`;
-          btn.style.borderColor = "rgba(255, 255, 255, 0.09)";
-          btn.style.color = s.btn_text_hex;
-        }
-        btn.innerHTML = (ICONS[meta.icon] || ICONS.grid) + `<span>${meta.label}</span>`;
-        btn.onclick = () => {
-          if (key === "PowerDown") setPreviewMode("power", document.querySelectorAll(".seg-btn")[1]);
-          else if (key === "TimedLock") setPreviewMode("lock", document.querySelectorAll(".seg-btn")[2]);
-          else if (key === "TextMessage") setPreviewMode("msg", document.querySelectorAll(".seg-btn")[3]);
-          else { ACTIVE_FEATURE = key; setPreviewMode("full", document.querySelectorAll(".seg-btn")[0]); }
-        };
-        bar.appendChild(btn);
+        return;
       }
-      document.getElementById("widthSummary").textContent = `Height ${s.btn_height}px \u2022 Total Bar Width ~${totalW}px`;
-
-      const overlay = document.getElementById("simModalOverlay");
-      const dlg = document.getElementById("simDialog");
-
-      if (PREVIEW_MODE === "full") {
-        overlay.classList.remove("show");
+      if (ACTIVE_ARTBOARD === "msgbox") {
+        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Student QMessageBox</span></div></div>`;
+        return;
+      }
+      if (ACTIVE_ARTBOARD === "shutdown") {
+        lp.innerHTML = `<div class="layer-row active"><div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name">Shutdown Countdown Dialog</span></div></div>`;
         return;
       }
 
-      overlay.classList.add("show");
-      dlg.style.background = s.dialog_bg_hex;
-      dlg.style.border = `1px solid ${s.border_hex}`;
+      let html = `
+        <div class="layer-row ${SELECTED_LAYER==='toolbar'?'active':''}" onclick="selectLayer('toolbar')">
+          <div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name"><b>Main Toolbar Layer</b></span></div>
+        </div>
+        <div class="layer-row ${SELECTED_LAYER==='colors'?'active':''}" onclick="selectLayer('colors')">
+          <div class="layer-left"><button class="eye-btn">&#128065;</button><span class="layer-name"><b>Header &amp; Theme Swatches</b></span></div>
+        </div>
+        <div style="font-size:10px;color:var(--ps-muted);margin:8px 0 4px;font-weight:700;">VISIBLE BUTTONS (${STATE.layout.order.length})</div>`;
 
-      if (PREVIEW_MODE === "power") {
-        dlg.innerHTML = `
-          <div class="sim-dlg-head">POWER DOWN COMPUTERS</div>
-          <div class="sim-dlg-sub" style="color:${s.highlight_hex}">20 computers selected</div>
-          <div class="sim-dlg-row">
-            <div class="sim-spin" style="background:#0c1013;border:1px solid ${s.accent_hex}">5</div>
-            <span style="font-size:11px;color:#d4d4d8;">minutes</span>
-            <div class="sim-spin" style="background:${s.input_bg_hex};border:1px solid ${s.border_hex}">0</div>
-            <span style="font-size:11px;color:#d4d4d8;">seconds</span>
-          </div>
-          <div class="sim-dlg-btns">
-            <div class="sim-dlg-btn" style="background:#B91C1C;border:1px solid #EF4444;color:#FFFFFF;">Power Down</div>
-            <div class="sim-dlg-btn" style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;" onclick="setPreviewMode('full', document.querySelector('.seg-btn'))">Cancel</div>
+      STATE.layout.order.forEach((key, idx) => {
+        const isSep = key === "separator";
+        const meta = STATE.features[key] || { label: key };
+        html += `
+          <div class="layer-row" onclick="selectLayer('toolbar')">
+            <div class="layer-left">
+              <button class="eye-btn" title="Hide" onclick="event.stopPropagation();hideItem(${idx})">&#128065;</button>
+              <span class="layer-name">${isSep ? "--- Divider ---" : meta.label}</span>
+            </div>
+            <div class="layer-acts">
+              <button class="mini-btn" onclick="event.stopPropagation();moveItem(${idx},-1)">&uarr;</button>
+              <button class="mini-btn" onclick="event.stopPropagation();moveItem(${idx},1)">&darr;</button>
+            </div>
           </div>`;
-      } else if (PREVIEW_MODE === "lock") {
-        dlg.innerHTML = `
-          <div class="sim-dlg-head">TIMED LOCK / FOCUS SESSION</div>
-          <div class="sim-dlg-sub" style="color:${s.highlight_hex}">Select duration and lock workstations</div>
-          <div class="sim-dlg-row">
-            <div class="sim-spin" style="width:100%;background:${s.input_bg_hex};border:1px solid ${s.accent_hex}">15 minutes</div>
-          </div>
-          <div class="sim-dlg-btns">
-            <div class="sim-dlg-btn" style="background:${s.accent_hex};color:#090D07;">Start Lock</div>
-            <div class="sim-dlg-btn" style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;" onclick="setPreviewMode('full', document.querySelector('.seg-btn'))">Cancel</div>
-          </div>`;
-      } else {
-        dlg.innerHTML = `
-          <div class="sim-dlg-head">SEND TEXT MESSAGE</div>
-          <div class="sim-dlg-sub" style="color:${s.highlight_hex}">Broadcast to selected workstations</div>
-          <div class="sim-input-mock" style="background:${s.input_bg_hex};border:1px solid ${s.accent_hex}">Please finish Assignment 3 before 10:30.</div>
-          <div class="sim-dlg-btns">
-            <div class="sim-dlg-btn" style="background:${s.accent_hex};color:#090D07;">Send Message</div>
-            <div class="sim-dlg-btn" style="background:#1A1F24;border:1px solid ${s.border_hex};color:#D4D4D8;" onclick="setPreviewMode('full', document.querySelector('.seg-btn'))">Cancel</div>
-          </div>`;
+      });
+
+      if (STATE.layout.hidden.length) {
+        html += `<div style="font-size:10px;color:var(--ps-muted);margin:8px 0 4px;font-weight:700;">HIDDEN LAYERS</div>`;
+        STATE.layout.hidden.forEach((key, idx) => {
+          const meta = STATE.features[key] || { label: key };
+          html += `
+            <div class="layer-row" style="opacity:0.65;">
+              <div class="layer-left">
+                <button class="eye-btn off" title="Show" onclick="restoreItem(${idx})">&empty;</button>
+                <span class="layer-name">${meta.label}</span>
+              </div>
+              <button class="mini-btn" style="width:auto;padding:0 5px;" onclick="restoreItem(${idx})">+Show</button>
+            </div>`;
+        });
       }
+      lp.innerHTML = html;
     }
 
-    function switchTab(name, el) {
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll(".tab-body").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      document.getElementById("tab-" + name).classList.add("active");
+    function moveItem(idx, d) {
+      const t = idx + d;
+      if (t < 0 || t >= STATE.layout.order.length) return;
+      [STATE.layout.order[idx], STATE.layout.order[t]] = [STATE.layout.order[t], STATE.layout.order[idx]];
+      renderCanvas(); renderLayers();
+    }
+    function hideItem(idx) {
+      const r = STATE.layout.order.splice(idx, 1)[0];
+      if (r !== "separator") STATE.layout.hidden.push(r);
+      renderCanvas(); renderLayers();
+    }
+    function restoreItem(idx) {
+      STATE.layout.order.push(STATE.layout.hidden.splice(idx, 1)[0]);
+      renderCanvas(); renderLayers();
+    }
+    function addSeparator() {
+      STATE.layout.order.push("separator");
+      renderCanvas(); renderLayers();
     }
 
     function showToast(msg, ok) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.className = "toast " + (ok ? "ok" : "err");
-      setTimeout(() => { t.className = "toast"; }, 5000);
+      setTimeout(() => { t.className = "toast"; }, 5500);
     }
 
-    async function applyChanges(restartApp) {
-      const payload = {
-        settings: STATE.settings,
-        layout: STATE.layout,
-        sync_payload: document.getElementById("chkPayload").checked,
-        restart_app: restartApp
-      };
+    async function saveAndApply(restartApp, syncPlugins) {
+      showToast(syncPlugins ? "Syncing QSS + client_config + plugin DLLs..." : "Applying...", true);
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          settings: STATE.settings,
+          client: STATE.client,
+          layout: STATE.layout,
+          sync_payload: document.getElementById("chkPayload").checked,
+          restart_app: restartApp,
+          sync_plugins: syncPlugins
+        })
       });
       const data = await res.json();
       if (data.ok) {
         STATE.raw_qss = data.raw_qss;
-        document.getElementById("rawQssBox").value = data.raw_qss;
-        const msg = restartApp
-          ? `Applied & restarted (${data.synced_paths.length} targets synced)`
-          : data.layout_changed
-            ? "Style hot-reloaded! Click 'Apply & Restart Command' for button order/visibility."
-            : `Live hot-reloaded (${data.synced_paths.length} targets synced)`;
+        const msg = syncPlugins
+          ? `Synced App + Client DLLs (${data.synced_paths.length} targets)!`
+          : restartApp
+            ? `Applied & restarted Synapse Command (${data.synced_paths.length} targets)`
+            : `Live applied QSS + client_config (${data.synced_paths.length} targets)`;
         showToast(msg, true);
+        if (SELECTED_LAYER === "qss") renderProperties();
       } else {
-        showToast(data.error || "Failed to apply", false);
+        showToast(data.error || "Apply failed", false);
       }
     }
 
@@ -1039,8 +1053,9 @@
       const data = await res.json();
       if (data.ok) {
         STATE.settings = data.settings;
+        STATE.raw_qss = qss;
         renderAll();
-        showToast("Raw QSS validated & hot-reloaded", true);
+        showToast("Raw QSS hot-reloaded!", true);
       } else {
         showToast(data.error || "Invalid QSS", false);
       }
