@@ -1084,5 +1084,46 @@ def api_attendance():
     })
 
 
+@app.route("/api/blocker", methods=["GET", "POST"])
+def api_blocker():
+    policy_path = DATA_DIR / "blocker_policy.json"
+    payload_policy = PAYLOAD_DIR / "blocker_policy.json"
+    if request.method == "GET":
+        if policy_path.exists():
+            try:
+                return jsonify({"ok": True, "policy": json.loads(policy_path.read_text(encoding="utf-8"))})
+            except Exception:
+                pass
+        return jsonify({"ok": True, "policy": {"enabled": False, "blocked_domains": [], "blocked_apps": []}})
+
+    data = request.get_json(force=True) or {}
+    policy = {
+        "enabled": bool(data.get("enabled", False)),
+        "blocked_domains": [str(x).strip() for x in data.get("blocked_domains", []) if str(x).strip()],
+        "blocked_apps": [str(x).strip() for x in data.get("blocked_apps", []) if str(x).strip()],
+    }
+    raw = json.dumps(policy, indent=2)
+    policy_path.write_text(raw, encoding="utf-8")
+    if PAYLOAD_DIR.exists():
+        try:
+            payload_policy.write_text(raw, encoding="utf-8")
+        except Exception:
+            pass
+    return jsonify({"ok": True, "policy": policy, "message": "Blocker policy saved & synced to Payload"})
+
+
+@app.route("/api/poll", methods=["POST"])
+def api_poll():
+    data = request.get_json(force=True) or {}
+    question = str(data.get("question", "")).strip()
+    options = [str(x).strip() for x in data.get("options", []) if str(x).strip()]
+    if not question:
+        return jsonify({"ok": False, "error": "Question is required"}), 400
+    poll_path = DATA_DIR / "active_poll.json"
+    poll = {"question": question, "options": options}
+    poll_path.write_text(json.dumps(poll, indent=2), encoding="utf-8")
+    return jsonify({"ok": True, "poll": poll, "message": "Poll saved for broadcast"})
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=APP_PORT, debug=False, threaded=True)
