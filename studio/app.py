@@ -1125,5 +1125,19 @@ def api_poll():
     return jsonify({"ok": True, "poll": poll, "message": "Poll saved for broadcast"})
 
 
+@app.route("/api/fleet-health", methods=["GET"])
+def api_fleet_health():
+    payload_ok = PAYLOAD_DIR.exists()
+    theme_synced = (PAYLOAD_DIR / "custom_theme.qss").exists() if payload_ok else False
+    client_cfg_synced = (PAYLOAD_DIR / "client_config.json").exists() if payload_ok else False
+    return jsonify({
+        "ok": True,
+        "runtime": check_runtime_status(),
+        "payload_reachable": payload_ok,
+        "theme_synced": theme_synced,
+        "client_config_synced": client_cfg_synced,
+    })
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=APP_PORT, debug=False, threaded=True)
