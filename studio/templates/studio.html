@@ -734,6 +734,7 @@
         <div class="doc-tab" id="dtab-msgbox" onclick="switchArtboard('msgbox')">Student_MessageBox.syn</div>
         <div class="doc-tab" id="dtab-shutdown" onclick="switchArtboard('shutdown')">Student_Shutdown.syn</div>
         <div class="doc-tab" id="dtab-agent" onclick="switchArtboard('agent')">Synapse_Agent.syn</div>
+        <div class="doc-tab" id="dtab-tools" onclick="switchArtboard('tools')">Classroom_Tools.syn</div>
         <div class="doc-tab" id="dtab-compare" onclick="switchArtboard('compare')">All_Artboards</div>
       </div>
 
@@ -1079,7 +1080,7 @@
       const el = document.getElementById("optionsLeft");
       const titles = {
         teacher: "Teacher_Command.syn", lock: "Student_Lock.syn", msgbox: "Student_MsgBox.syn",
-        shutdown: "Student_Shutdown.syn", agent: "Synapse_Agent.syn", compare: "All_Artboards"
+        shutdown: "Student_Shutdown.syn", agent: "Synapse_Agent.syn", tools: "Classroom_Tools.syn", compare: "All_Artboards"
       };
       el.innerHTML = `
         <div class="opt-chip">Tool: <b style="color:var(--lime);">${ACTIVE_TOOL.toUpperCase()}</b></div>
@@ -1421,6 +1422,35 @@
             </div>
             <div class="win-taskbar"><span>Student Workstation Desktop</span><span>07:56</span></div>
           </div>`;
+      } else if (ACTIVE_ARTBOARD === "tools") {
+        wrap.innerHTML = `
+          <div style="width:920px;background:#111518;border:1px solid #2A3139;border-radius:12px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;color:#FAFAFA;">
+            <div style="background:#181D22;border:1px solid #2A3139;border-radius:8px;padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:#7CE01A;margin-bottom:8px;">Attendance &amp; Fleet Health</div>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <button class="btn-top btn-primary" onclick="runAttendance()">Snapshot Attendance CSV</button>
+                <button class="btn-top" onclick="checkFleetHealth()">Check Fleet Health</button>
+              </div>
+              <div id="ctAttendanceOut" style="font-size:11px;color:#A1A1AA;line-height:1.5;">Click to probe all unique workstations and log CSV.</div>
+            </div>
+            <div style="background:#181D22;border:1px solid #2A3139;border-radius:8px;padding:14px;">
+              <div style="font-weight:700;font-size:13px;color:#7CE01A;margin-bottom:8px;">Website &amp; App Blocker</div>
+              <label style="font-size:11px;display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                <input type="checkbox" id="ctBlockEnabled"/> Enable Blocker Policy
+              </label>
+              <input id="ctBlockDomains" class="text-in" placeholder="Blocked domains (e.g. youtube.com, tiktok.com)" style="margin-bottom:6px;"/>
+              <input id="ctBlockApps" class="text-in" placeholder="Blocked apps (e.g. steam.exe, discord.exe)" style="margin-bottom:8px;"/>
+              <button class="btn-top btn-primary" onclick="saveBlocker()">Save &amp; Sync to Payload</button>
+            </div>
+            <div style="background:#181D22;border:1px solid #2A3139;border-radius:8px;padding:14px;grid-column:1 / -1;">
+              <div style="font-weight:700;font-size:13px;color:#7CE01A;margin-bottom:8px;">Quick Classroom Poll</div>
+              <div style="display:flex;gap:8px;">
+                <input id="ctPollQ" class="text-in" placeholder="Ask a question..." style="flex:2;"/>
+                <input id="ctPollOpts" class="text-in" placeholder="Options (e.g. Yes, No)" style="flex:1;"/>
+                <button class="btn-top btn-primary" onclick="sendPoll()">Save Poll</button>
+              </div>
+            </div>
+          </div>`;
       } else {
         const pos = c.sd_pos || (c.sd_pos = { box:[0,0], head:[0,0], body:[0,0], meta:[0,0], track:[0,0] });
         const tr = (k) => `transform:translate(${pos[k][0]}px,${pos[k][1]}px);cursor:move;`;
@@ -1464,6 +1494,38 @@
 
     function escHtml(s) {
       return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    async function runAttendance() {
+      const el = document.getElementById("ctAttendanceOut");
+      if (el) el.textContent = "Probing workstations...";
+      const r = await fetch("/api/attendance", { method: "POST" });
+      const d = await r.json();
+      if (el) el.textContent = d.ok ? `Online: ${d.online} / ${d.total} | Offline: ${d.offline} | Saved: ${d.csv_path}` : (d.error || "Failed");
+    }
+
+    async function checkFleetHealth() {
+      const el = document.getElementById("ctAttendanceOut");
+      const r = await fetch("/api/fleet-health");
+      const d = await r.json();
+      if (el && d.ok) el.textContent = `Payload: ${d.payload_reachable ? "Reachable" : "Offline"} | Theme Synced: ${d.theme_synced} | Client Config Synced: ${d.client_config_synced}`;
+    }
+
+    async function saveBlocker() {
+      const enabled = document.getElementById("ctBlockEnabled")?.checked || false;
+      const blocked_domains = (document.getElementById("ctBlockDomains")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
+      const blocked_apps = (document.getElementById("ctBlockApps")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
+      const r = await fetch("/api/blocker", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ enabled, blocked_domains, blocked_apps }) });
+      const d = await r.json();
+      setStatus(d.message || "Blocker saved");
+    }
+
+    async function sendPoll() {
+      const question = document.getElementById("ctPollQ")?.value || "";
+      const options = (document.getElementById("ctPollOpts")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
+      const r = await fetch("/api/poll", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ question, options }) });
+      const d = await r.json();
+      setStatus(d.message || d.error || "Poll saved");
     }
 
     function renderTopDock() {
