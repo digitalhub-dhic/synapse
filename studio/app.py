@@ -1026,5 +1026,63 @@ def api_agent_config():
     return jsonify({"ok": True, "agent": read_agent_config(), "message": "Synapse Agent settings saved!"})
 
 
+@app.route("/api/attendance", methods=["GET", "POST"])
+def api_attendance():
+    import csv
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime
+
+    if not DIGICLI_EXE.exists():
+        return jsonify({"ok": False, "error": "digiagent-cli.exe not found"}), 404
+    res = subprocess.run(
+        [str(DIGICLI_EXE), "config", "get", "BuiltinDirectory/NetworkObjects"],
+        capture_output=True, text=True, timeout=6, creationflags=0x08000000,
+    )
+    try:
+        objs = json.loads(res.stdout or "[]")
+    except Exception:
+        objs = []
+
+    hosts = [o for o in objs if o.get("Type") in (3, "Host") and o.get("HostAddress")]
+
+    def _probe(h: dict[str, Any]) -> dict[str, Any]:
+        ip = str(h.get("HostAddress", "")).strip()
+        online = False
+        try:
+            with socket.create_connection((ip, 11100), timeout=0.6):
+                online = True
+        except OSError:
+            pass
+        return {
+            "name": h.get("Name", ip),
+            "ip": ip,
+            "online": online,
+        }
+
+    with ThreadPoolExecutor(max_workers=24) as pool:
+        results = list(pool.map(_probe, hosts))
+
+    now = datetime.now()
+    csv_path = DATA_DIR / f"attendance_{now:%Y-%m-%d}.csv"
+    write_header = not csv_path.exists()
+    with open(csv_path, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if write_header:
+            w.writerow(["timestamp", "name", "ip", "status"])
+        ts = now.strftime("%Y-%m-%d %H:%M:%S")
+        for r in results:
+            w.writerow([ts, r["name"], r["ip"], "Online" if r["online"] else "Offline"])
+
+    online_count = sum(1 for r in results if r["online"])
+    return jsonify({
+        "ok": True,
+        "total": len(results),
+        "online": online_count,
+        "offline": len(results) - online_count,
+        "csv_path": str(csv_path),
+        "hosts": results,
+    })
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=APP_PORT, debug=False, threaded=True)
