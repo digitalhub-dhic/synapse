@@ -105,6 +105,7 @@ Stop-Service -Name "DigiAgentService" -Force -ErrorAction SilentlyContinue
 Stop-Process -Name "digiagent-server" -Force -ErrorAction SilentlyContinue
 Stop-Process -Name "digiagent-worker" -Force -ErrorAction SilentlyContinue
 Stop-Process -Name "digiagent-master" -Force -ErrorAction SilentlyContinue
+Stop-Process -Name "DigiClient","SynapseAgent","digiagent-cli" -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 1
 
 # Swap binaries
@@ -144,6 +145,31 @@ if (Test-Path "C:\ProgramData\DigiAgent") {
 
 # Cleanup staging
 Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+
+# Ensure firewall port 11100 and Key File auth are active
+netsh.exe advfirewall firewall add rule name="Synapse DigiAgent TCP 11100" dir=in action=allow protocol=TCP localport=11100 >$null 2>&1
+if (Test-Path "$targetDir\digiagent-cli.exe") {
+    & "$targetDir\digiagent-cli.exe" config set Authentication/Method 1 >$null 2>&1
+}
+
+# Enforce blocker_policy.json domains in Windows hosts file
+$blockerSrc = "\\$serverHost\public\Synapse\4-Auto-Updater\Payload\blocker_policy.json"
+if (Test-Path $blockerSrc) {
+    try {
+        $bp = Get-Content $blockerSrc -Raw | ConvertFrom-Json
+        if ($bp.enabled -and $bp.blocked_domains) {
+            $hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
+            $hostsText = Get-Content $hostsPath -Raw -ErrorAction SilentlyContinue
+            foreach ($dom in $bp.blocked_domains) {
+                $d = $dom.Trim()
+                if ($d -and ($hostsText -notmatch [regex]::Escape($d))) {
+                    Add-Content -Path $hostsPath -Value "0.0.0.0 $d" -Encoding ASCII
+                }
+            }
+            ipconfig /flushdns >$null 2>&1
+        }
+    } catch {}
+}
 
 # Restart service
 sc.exe config DigiAgentService start= auto >$null 2>&1

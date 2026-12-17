@@ -1,4 +1,4 @@
-﻿QMainWindow, QWidget#centralWidget {
+QMainWindow, QWidget#centralWidget {
     background-color: transparent;
 }
 QToolBar#headerToolBar {
@@ -21,14 +21,14 @@ QToolBar#headerToolBar QToolButton {
 QToolBar {
     background-color: rgba(10, 14, 12, 0.22);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 5px 14px;
+    padding: 4px 14px;
     spacing: 3px;
 }
 QToolBar#toolBar {
     background-color: rgba(10, 14, 12, 0.22);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    min-height: 47px;
-    max-height: 47px;
+    min-height: 45px;
+    max-height: 45px;
 }
 QToolBar QToolButton#qt_toolbar_ext_button {
     qproperty-visible: false;
@@ -45,8 +45,8 @@ QToolBar QToolButton#qt_toolbar_ext_button {
 }
 
 QToolBar#mainToolBar QToolButton, QToolBar#toolBar QToolButton {
-    background-color: transparent;
-    border: none;
+    background-color: rgba(16, 20, 24, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 8px;
     color: #E4E8EE;
     font-weight: 600;
